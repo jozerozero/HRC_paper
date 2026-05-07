@@ -1,0 +1,2157 @@
+\clearpage
+\appendix
+  \textit{\large Supplement to}\\ \ \\
+      % {\Large \bf ``\texorpdfstring{\raisebox{-1mm}{\includegraphics[scale=0.45]{figures/icon.pdf}}}{NSCtrl}: Causal Temporal Representation Learning with Nonstationary Dynamics''}\
+      {\Large \bf ``Learning the Structure of Nonlinear Latent Variable Models via Hessian Rank Constraint''}\
+\newcommand{\beginsupplement}{%
+	% \setcounter{table}{0}
+	\renewcommand{\thetable}{A\arabic{table}}%
+
+        \setcounter{equation}{0}
+	\renewcommand{\theequation}{A\arabic{equation}}%
+	
+	% \setcounter{figure}{0}
+	\renewcommand{\thefigure}{A\arabic{figure}}%
+	
+	\setcounter{algorithm}{0}
+	\renewcommand{\thealgorithm}{A\arabic{algorithm}}%
+	
+	\setcounter{section}{0}\renewcommand{\theHsection}{A\arabic{section}}%
+
+    \setcounter{theorem}{0}
+    \renewcommand{\thetheorem}{A\arabic{theorem}}%
+
+    \setcounter{corollary}{0}
+    \renewcommand{\thecorollary}{A\arabic{corollary}}%
+
+        \setcounter{lemma}{0}
+    \renewcommand{\thelemma}{A\arabic{lemma}}%
+
+    % Add any other environments as needed
+}
+
+\beginsupplement
+{\large Appendix organization:}
+
+\DoToC 
+\clearpage
+
+\section{Related Works}
+\label{app:related_works}
+\subsection{Causal discovery}
+Causal discovery studies how causal relations can be inferred from observational or interventional data, and has been widely investigated in machine learning, statistics, and scientific discovery \citep{glymour2019review,huang2020causal,zhu2019causal,pearl2009causality}. Most classical methods are built on graphical assumptions such as the causal Markov condition \citep{hausman1999independence} and faithfulness \citep{zhalama2017weakening}. Under these assumptions, constraint-based methods use conditional independence tests to recover a Markov equivalence class of DAGs, with PC-style algorithms being representative examples \citep{glymour2019review,spirtes2016causal,zhang2012kernel}. Other methods formulate causal discovery as score-based search or continuous optimization over DAGs \citep{huang2018generalized,ng2024score,montagna2023scalable,li2025strong,yin2024optimization}. A common limitation of many such methods is the causal sufficiency assumption, which excludes unobserved common causes among measured variables \citep{spirtes2000discovery,ling2025local,cai2023causal,forre2018constraint}. In practice, this assumption is often too strong, since latent variables can induce dependencies among observed variables and make the observed causal structure ambiguous. FCI and its variants address this issue by allowing latent confounders and representing the remaining uncertainty over causal structures \citep{spirtes2000causation,pearl2000causality,zhang2008completeness,colombo2012learning,akbari2021recursive,mokhtarian2025recursive}. However, these methods primarily describe causal relations among observed variables. They do not, in general, identify the latent variables themselves or recover causal relations among them, which is the focus of latent-variable causal discovery.
+
+\subsection{Causal discovery among latent variables}
+
+A central goal in latent-variable causal discovery is to recover causal relations among latent variables \citep{huang2022latent,dong2023versatile}. This problem is often studied in measurement-model settings \citep{xie2023causal,markham2020measurement}, where observed variables serve as indicators or descendants of latent causes. Beyond detecting latent confounding, one aims to locate the latent variables, determine their dimensions, and learn their causal structure. Since this structure is not identifiable without additional assumptions, existing methods exploit various statistical signatures. Rank-based methods use tetrad constraints or low-rank cross-covariance matrices to identify pure measurement clusters or infer the number of latent variables that d-separate two measured sets \citep{silva2006learning,kummerfeld2016causal,huang2022latent,xie2022identification,dong2023versatile}. Other methods rely on higher-order moments \citep{shimizu2009estimation,cai2019triad,xie2020generalized,adams2021identification,chen2022identification}, matrix decomposition \citep{anandkumar2013learning,chen2025identification}, copula formulations \citep{cui2018learning}, multi-domain information \citep{zeng2021causal,li2023causal,sturma2023unpaired,zhang2024causal}, or mixture-based oracles \citep{kivva2021learning,kivva2022identifiability}. Despite their identifiability guarantees, many of these methods assume linear measurements, discrete latent variables, or other restrictive structures, which may not hold when observations are generated through nonlinear mechanisms.
+
+Recent work has extended latent causal discovery to nonlinear measurement models. \cite{kong2023identification} study nonlinear latent hierarchical structures but require latent variables to be deterministic functions of measured variables. \cite{prashant2025differentiable} use the Jacobian rank of conditional expectation mappings to identify separating latent sets and learn the structure through differentiable optimization. Recent work has also generalized tetrad constraints to nonlinear models for testing conditional independence given a single latent variable \citep{ying2025generalized}, whereas our goal is to identify latent dimensions, locate latent variables, and recover their causal relations. Our work instead uses the cross-Hessian rank of the observed log-density, providing a nonlinear rank criterion that can be incorporated into existing clustering and PC-style latent discovery procedures.
+
+\subsection{Causal representation learning}
+
+Our work is also related to causal representation learning, which aims to recover latent variables from observed data \citep{scholkopf2021toward,ahuja2023interventional,brehmer2022weakly}. Many causal representation learning methods build on ideas from nonlinear independent component analysis (ICA) \citep{khemakhem2020variational,hyvarinen2019nonlinear}, where identifiability of latent factors is obtained under additional assumptions such as auxiliary variables \citep{khemakhem2020variational,zhang2024causal}, temporal dependence \citep{hyvarinen2019nonlinear}, sparsity \citep{xu2024sparsity,lachapelle2024nonparametric,lachapelle2022partial}, or nonstationarity \citep{yao2022temporally}. Other CRL approaches use interventions \citep{ahuja2023interventional,varici2023score}, multiple environments \citep{zhang2024causal}, or weak supervision \citep{shen2022weakly} to learn causally meaningful representations. These works share our interest in latent variables behind observations, but they mainly focus on representation recovery or disentanglement \citep{locatello2020sober,reddy2022causally}. In contrast, our goal is to locate latent variables and recover causal relations among them from observational data. Moreover, while ICA-based approaches often assume independent latent sources \citep{lee1998independent,hyvarinen2013independent,hyvarinen2001independent}, our setting allows latent variables to be causally dependent.
+
+\section{Notation Description}
+\label{app:notation}
+This section collects the main notations used in the theorem proofs for clarity and consistency.
+\begin{table}[htp!]
+\caption{List of main notations, explanations, and corresponding values.}
+\centering
+\small
+\begin{tabular}{p{0.22\textwidth} p{0.43\textwidth} p{0.27\textwidth}}
+\toprule
+$\textbf{Notation}$ & $\textbf{Explanation}$ & $\textbf{Support / Value}$ \\
+\midrule
+$\textbf{Graph and Variables}$ & & \\
+\midrule
+$G=(V,E)$ & directed acyclic graph with node set $V$ and edge set $E$ & $V=L\cup X$ \\
+$L=\{L_i\}_{i=1}^{n}$ & set of latent variables & $L\in\mathbb{R}^{n}$ \\
+$X=\{X_j\}_{j=1}^{m}$ & set of observed variables & $X\in\mathbb{R}^{m}$ \\
+$n,m$ & numbers of latent and observed variables, respectively & $n,m\in\mathbb{N}^{+}$ \\
+$A,B$ & two disjoint groups of observed variables & $A,B\subseteq X$, $A\cap B=\emptyset$ \\
+$Q$ & conditioning set of latent variables & $Q\subseteq L\setminus\{L_i,L_j\}$, $|Q|=q$ \\
+$C_k$ & pure cluster corresponding to latent variable $L_k$ & $C_k\subseteq X$ \\
+\midrule
+$\textbf{Structural Model}$ & & \\
+\midrule
+$L_i=f_{L_i}(\mathrm{Pa}(L_i),\epsilon_{L_i})$ 
+& structural equation for latent variable $L_i$ 
+& $\mathrm{Pa}(L_i)\subseteq L$ \\
+$X_j=f_{X_j}(\mathrm{Pa}(X_j),\epsilon_{X_j})$ 
+& structural equation for observed variable $X_j$ 
+& $\mathrm{Pa}(X_j)\subseteq V$ \\
+$\mathrm{Pa}(\cdot)$ & parent set of a variable in $G$ & / \\
+$\epsilon_{L_i},\epsilon_{X_j}$ & independent noise terms of $L_i$ and $X_j$ & / \\
+$p(X),p(X\mid L),p(L\mid X)$ 
+& observed density, conditional density, and latent posterior density 
+& / \\
+\midrule
+$\textbf{Local Linearity and Scores}$ & & \\
+\midrule
+$\frac{\partial \log p(A\mid L)}{\partial A},
+\frac{\partial \log p(B\mid L)}{\partial B}$ 
+& conditional score functions of $A$ and $B$ 
+& $\in\mathbb{R}^{|A|}$ and $\mathbb{R}^{|B|}$ \\
+$u_A(A),u_B(B)$ 
+& intercept terms in the local linearity assumption 
+& $u_A\in\mathbb{R}^{|A|}$, $u_B\in\mathbb{R}^{|B|}$ \\
+$V_A(A),V_B(B)$ 
+& slope matrices in the local linearity assumption 
+& $V_A\in\mathbb{R}^{|A|\times n}$, $V_B\in\mathbb{R}^{|B|\times n}$ \\
+$\mathrm{Cov}_{L\mid X}(L,L)$ 
+& posterior covariance matrix of latent variables given $X$ 
+& $\in\mathbb{R}^{n\times n}$ \\
+$\mathbb{E}_{L\mid X}[\cdot]$ 
+& posterior expectation with respect to $p(L\mid X)$ 
+& / \\
+\midrule
+$\textbf{Cross-Hessian Rank Constraint}$ & & \\
+\midrule
+$H_{A,B}$ 
+& cross-Hessian block of the observed log-density between $A$ and $B$ 
+& $H_{A,B}=\frac{\partial^2\log p(X)}{\partial A\partial B^\top}$ \\
+$\mathrm{rank}(H_{A,B})$ 
+& rank of the cross-Hessian block 
+& $\leq \min\{|A|,|B|\}$ \\
+$\mathrm{rank}(H_{A,B})=n$ 
+& HRC condition identifying an $n$-dimensional separating latent set 
+& $A\perp\!\!\!\perp B\mid L$, $L\in\mathbb{R}^{n}$ \\
+$\widehat H_{A,B}$ 
+& empirical cross-Hessian estimated from samples 
+& $\widehat H_{A,B}=\frac{\partial^2\log \widehat p(X)}{\partial A\partial B^\top}$ \\
+$E$ 
+& empirical cross-Hessian error matrix 
+& $E=\widehat H_{A,B}-H_{A,B}$ \\
+$\alpha$ 
+& high-probability error threshold for $\|E\|_2$ 
+& $\|\widehat H_{A,B}-H_{A,B}\|_2\leq\alpha$ \\
+$\sigma_j(\cdot),\mathrm{SVD}_{\alpha}(\cdot)$ 
+& singular values and hard-thresholded SVD operator 
+& retain singular values $>\alpha$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% \clearpage
+
+\section{Definitions}
+\label{def:measurement_model}
+\begin{definition}[Measurement Model]
+Given a latent variable model $\mathcal{G} = (V, E)$ with vertex set $V = L \cup X$, the subgraph containing all vertices in $V$, and all and only those edges directed into the observed vertices in $X$, is called the \textbf{measurement model} of $\mathcal{G}$ \citep{silva2006learning}.
+\end{definition}
+
+
+
+\clearpage
+\section{Proof}
+
+% \begin{theorem}
+% \label{app:the1}
+% \textbf{(Identifiability of Number of the Latent Variables)} Suppose there are two groups of observed variables $\mathrm{X}=\{A, B\}, A\cap B=\emptyset$, and $|A|>n, |B|>n$, which are generated from latent variables $\mathrm{L}$. Moreover, $A$ is conditionally independent of $B$ given $\mathrm{L}$. We further make the following assumptions:
+% \begin{itemize}
+% \item A1 \textbf{(Positive and Continuous Density)}: The joint distribution of $\mathrm{X}, \mathrm{L}$ and their marginal and conditional densities are positive and continuous.
+% 11q\item A2 \textbf{(Local Linearity)}: Let $s_i(X_i, \mathrm{L}) = \frac{\partial \ln p(X_i|\mathrm{L})}{\partial X_i}$ be the exact score function induced by the non-linear data generation process. In the local vicinity $[ \dot{\mathrm{L}} - \delta, \dot{\mathrm{L}} + \delta ]$ around an expansion point $\dot{\mathrm{L}}$, where $\delta$ is the neighborhood of $\dot{\mathrm{L}}$ we define the local linear approximation of the score function as:
+% $$s_i(X_i, \mathrm{L}) = \mathbf{u}_i(X_i) + \mathbf{V}_i(X_i)\mathrm{L},$$
+% where the slope $\mathbf{u}_i(X_i)$ and the intercept $\mathbf{V}_i(X_i)$ are given by the first-order Taylor expansion at $\dot{\mathrm{L}}$:
+% $$\mathbf{V}_i(X_i) \triangleq \frac{\partial s_i(X_i, \dot{\mathrm{L}})}{\partial \mathrm{L}},$$$$\mathbf{u}_i(X_i) \triangleq s_i(X_i, \dot{\mathrm{L}}) - \frac{\partial s_i(X_i, \dot{\mathrm{L}})}{\partial \mathrm{L}} \dot{\mathrm{L}} = s_i(X_i, \dot{\mathrm{L}}) - \mathbf{V}_i(X_i)\dot{\mathrm{L}}.$$
+% \end{itemize}
+% Then the number of latent variables $n$ equals the rank of the Cross-Hessian $\mathbf{H}_{A,B}$.
+% \end{theorem}
+% \begin{proof}
+%     We first consider the first-order derivative of $\ln p(\mathrm{X})$ w.r.t. $X_i$ as follows:
+% \begin{equation}
+% % \small
+% \label{equ:1}
+% \frac{\partial \ln p(\mathrm{X})}{\partial X_i} = \frac{1}{p(\mathrm{X})}\cdot\frac{\partial p(\mathrm{X})}{\partial X_i} = \frac{1}{p(\mathrm{X})}\cdot\frac{\partial \int p(\mathrm{X}|\mathrm{L})p(\mathrm{L})d{\mathrm{L}}}{\partial X_i}=\frac{1}{p(\mathrm{X})}\int \frac{\partial p(\mathrm{X}|\mathrm{L})p(\mathrm{L})}{\partial X_i}d{\mathrm{L}}
+% \end{equation}
+% Since $\frac{\partial p(\mathrm{X}|\mathrm{L})}{\partial X_i}=p(\mathrm{X}|\mathrm{L})\frac{\partial \ln p(\mathrm{X}|\mathrm{L})} {\partial X_i}$, Equation (\ref{equ:1}) can be further rewritten as:
+% \begin{equation}
+% % \small
+% \label{equ:2}
+% \frac{\partial \ln p(\mathrm{X})}{\partial X_i} = \frac{1}{p(\mathrm{X})}\int p(\mathrm{X}|\mathrm{L})p(\mathrm{L})\frac{\partial \ln p(\mathrm{X}|\mathrm{L})}{\partial X_i}d{\mathrm{L}} 
+% \end{equation}
+% And we further have:
+% \begin{equation}
+% % \small
+% \label{equ:3}
+% \frac{\partial p(\mathrm{X})}{\partial X_i} = \int p(\mathrm{X}|\mathrm{L})p(\mathrm{L})\frac{\partial \ln p(\mathrm{X}|\mathrm{L})}{\partial X_i}d{\mathrm{L}} 
+% \end{equation}
+
+% Then we further consider the second-order derivative w.r.t. $X_i, X_j, i\neq j$, which are shown as follows:
+% \begin{equation}
+% % \small
+% \label{equ:4}
+% \frac{\partial^2 \ln p(\mathrm{X})}{\partial X_i \partial X_j} = \frac{\partial}{\partial X_j}\Big(\frac{\frac{\partial p(\mathrm{X})}{\partial X_i}}{p(\mathrm{X})}\Big) = \frac{p(\mathrm{X})\frac{\partial^2 p(\mathrm{X})}{\partial X_i\partial X_j} - \frac{\partial p(\mathrm{X})}{\partial X_i}\cdot\frac{\partial p(\mathrm{X})}{\partial X_j}}{(p(\mathrm{X}))^2}
+% \end{equation}
+
+% We further consider the second-order derivative w.r.t. $X_i\in A, X_j\in B$ as follows:
+% \begin{equation}
+% % \small
+% \label{equ:5}
+% \begin{split}
+% \frac{\partial^2 p(\mathrm{X})}{\partial X_i \partial X_j} &= \int \frac{\partial}{\partial X_j}\Big(p(\mathrm{X}|\mathrm{L})\cdot\frac{\partial \ln p(\mathrm{X}|\mathrm{L})}{\partial X_i}\Big)p(\mathrm{L})d{\mathrm{L}}\\&=\int\Big( p(\mathrm{X}|\mathrm{L})\cdot\frac{\partial \ln p(\mathrm{X}|\mathrm{L})}{\partial X_j}\cdot\frac{\partial \ln p(\mathrm{X}|\mathrm{L})}{\partial X_i} + p(\mathrm{X}|\mathrm{L})\cdot\frac{\partial^2 \ln p(\mathrm{X}|\mathrm{L})}{\partial X_i\partial X_j}\Big)p(\mathrm{L})d\mathrm{L}\\&=\int p(\mathrm{X}|\mathrm{L})p(\mathrm{L})\Big(\frac{\partial \ln p(\mathrm{X}|\mathrm{L})}{\partial X_j}\cdot\frac{\partial \ln p(\mathrm{X}|\mathrm{L})}{\partial X_i} + \frac{\partial^2 \ln p(\mathrm{X}|\mathrm{L})}{\partial X_i \partial X_j} \Big)d\mathrm{L}
+% \end{split}
+% \end{equation}
+
+% By combining Equations (\ref{equ:3}), (\ref{equ:4}), and (\ref{equ:5}), we have
+% \begin{equation}
+% \label{equ:7}
+% % \small
+% \begin{split}
+% &\frac{\partial^2 \ln p(\mathrm{X})}{\partial X_i \partial X_j} = \frac{\partial}{\partial X_j}\Big(\frac{\frac{\partial p(\mathrm{X})}{\partial X_i}}{p(\mathrm{X})}\Big) = \frac{\frac{\partial^2 p(\mathrm{X})}{\partial X_i\partial X_j}}{p(\mathrm{X})} - \frac{ \frac{\partial p(\mathrm{X})}{\partial X_i}\cdot\frac{\partial p(\mathrm{X})}{\partial X_j}}{(p(\mathrm{X}))^2}
+% \\=&\int p(\mathrm{L}|\mathrm{X})\Big(\frac{\partial \ln p(\mathrm{X}|\mathrm{L})}{\partial X_j}\cdot\frac{\partial \ln p(\mathrm{X}|\mathrm{L})}{\partial X_i} + \frac{\partial^2 \ln p(\mathrm{X}|\mathrm{L})}{\partial X_i \partial X_j} \Big)d\mathrm{L}-\int p(\mathrm{L}|\mathrm{X})\frac{\partial \ln p(\mathrm{X}|\mathrm{L})}{\partial X_i}d\mathrm{L} \int p(\mathrm{L}|\mathrm{X})\frac{\partial \ln p(\mathrm{X}|\mathrm{L})}{\partial X_j}d\mathrm{L}\\=&
+% \mathbb{E}_{p(\mathrm{L}|\mathrm{X})}\Big[\frac{\partial^2 \ln p(\mathrm{X}|\mathrm{L})}{\partial X_i \partial X_j}\Big] + \Bigg(\mathbb{E}_{p(\mathrm{L}|\mathrm{X})}\Big[\frac{\partial \ln p(\mathrm{X}|\mathrm{L})}{\partial X_i}\cdot\frac{\partial \ln p(\mathrm{X}|\mathrm{L})}{\partial X_j} \Big] - \mathbb{E}_{p(\mathrm{L}|\mathrm{X})}\Big[\frac{\partial\ln p(\mathrm{X}|\mathrm{L})}{\partial X_i}\Big]\cdot\mathbb{E}_{p(\mathrm{L}|\mathrm{X})}\Big[\frac{\partial\ln p(\mathrm{X}|\mathrm{L})}{\partial X_j}\Big]\Bigg).
+% \end{split}
+% \end{equation}
+% Since conditioned on $\mathrm{L}$, observed variables in $A$ and $B$ are independent, $\mathbb{E}_{p(\mathrm{L}|\mathrm{X})}\Big[\frac{\partial^2 \ln p(\mathrm{X}|\mathrm{L})}{\partial X_i \partial X_j}\Big]=0$. Finally, we have:
+% \begin{equation}
+% \begin{split}
+%      H_{A,B} =& \text{Cov}_{\mathrm{L}|\mathrm{X}}\Big(\frac{\partial \ln p(\mathrm{X}|\mathrm{L})}{\partial \mathrm{A}}, \frac{\partial \ln p(\mathrm{X}|\mathrm{L})}{\partial \mathrm{B}}\Big)\\=&\mathbb{E}_{\mathrm{L}|\mathrm{X}}\Bigg[\Big(\frac{\partial \ln p(\mathrm{X}|\mathrm{L})}{\partial \mathrm{A}}-\mathbb{E}_{\mathrm{L}|\mathrm{X}}\Big[\frac{\partial \ln p(\mathrm{X}|\mathrm{L})}{\partial A}\Big]\Big)\Big(\frac{\partial \ln p(\mathrm{X}|\mathrm{L})}{\partial \mathrm{X}}-\mathbb{E}_{\mathrm{L}|\mathrm{X}}\Big[\frac{\partial \ln p(\mathrm{X}|\mathrm{L})}{\partial B}\Big]\Big)^{\top}\Bigg]
+% \end{split}
+% \end{equation}
+
+% \yujia{The issue is not with the previous identity, which is exact, assuming differentiation under the integral sign is justified. The concern starts here: Assumption A2 is introduced as a local first-order approximation around $\dot{\mathrm{L}}$, but the proof now uses it as if $\frac{\partial \ln p(\mathrm{X}\mid \mathrm{L})}{\partial A}$ and $\frac{\partial \ln p(\mathrm{X}\mid \mathrm{L})}{\partial B}$ were exactly affine in $\mathrm{L}$. This would only justify an approximate decomposition with Taylor remainder terms, not an exact equality for $\mathbf{H}_{A,B}$ or its rank.}
+
+% According to Assumption 2 (Local Linearity), the partial derivatives of the conditional log-likelihood with respect to subsets $A$ and $B$ take the following forms:
+% \begin{equation}
+% \begin{split}
+%     \frac{\partial \ln p(\mathrm{X}|\mathrm{L})}{\partial A} &= \mathbf{u}_A(A) + \mathbf{V}_A(A) \mathrm{L}, \\
+%     \frac{\partial \ln p(\mathrm{X}|\mathrm{L})}{\partial B} &= \mathbf{u}_B(B) + \mathbf{V}_B(B) \mathrm{L},
+% \end{split}
+% \end{equation}
+% where $\mathbf{u}_A(A)\in \mathbb{R}^{|A|}, \mathbf{u}_B(B)\in \mathbb{R}^{|B|}, \mathbf{V}_A(A)\in \mathbb{R}^{|A|\times n}, \mathbf{V}_B(B)\in \mathbb{R}^{|B|\times n}$, and $\mathrm{L}\in \mathbb{R}^{n\times 1}$.
+
+
+% \yujia{There is a mismatch between the assumption and the quantity used here. Assumption A2 is stated for $s_i(X_i,\mathrm{L})=\partial \ln p(X_i\mid \mathrm{L})/\partial X_i$, whereas the proof now uses $\partial \ln p(\mathrm{X}\mid \mathrm{L})/\partial X_i$. These are equal only under a stronger conditional factorization such as $p(\mathrm{X}\mid \mathrm{L})=\prod_i p(X_i\mid \mathrm{L})$, or if A2 is restated directly for $\partial \ln p(\mathrm{X}\mid \mathrm{L})/\partial X_i$. The current assumption $A\perp B\mid \mathrm{L}$ is not sufficient for this substitution. We might need the assumption of variable-wise conditional independence.}
+
+% Sequentially, we further have:
+% \begin{equation}
+% \begin{split}
+%     \frac{\partial \ln p(\mathrm{X}|\mathrm{L})}{\partial \mathrm{A}}-\mathbb{E}_{\mathrm{L}|\mathrm{X}}\Big[\frac{\partial \ln p(\mathrm{X}|\mathrm{L})}{\partial A}\Big] =& \mathbf{u}_A(A) + \mathbf{V}_A(A)\mathrm{L} - \mathbb{E}_{\mathrm{L}|\mathrm{X}}\Big[\mathbf{u}_A(A) + \mathbf{V}_A(A)\mathrm{L}\Big] \\=&\mathbf{u}_A(A) + \mathbf{V}_A(A) \mathrm{L} - \mathbf{u}_A(A) - \mathbf{V}_A(A)\mathbb{E}_{\mathrm{L}|\mathrm{X}}[\mathrm{L}]\\=&\mathbf{V}_A(A)(\mathrm{L} - \mathbb{E}_{\mathrm{L}|\mathrm{X}}[\mathrm{L}]).
+% \end{split}
+% \end{equation}
+% Similarly, we have:
+% \begin{equation}
+%     \frac{\partial \ln p(\mathrm{X}|\mathrm{L})}{\partial \mathrm{B}}-\mathbb{E}_{\mathrm{L}|\mathrm{X}}\Big[\frac{\partial \ln p(\mathrm{X}|\mathrm{L})}{\partial B}\Big] = \mathbf{V}_B(B)(\mathrm{L} - \mathbb{E}_{\mathrm{L}|\mathrm{X}}[\mathrm{L}]).
+% \end{equation}
+% Finally, we have:
+% \begin{equation}
+% \begin{split}
+%     H_{A,B} =& \mathbb{E}_{\mathrm{L}|\mathrm{X}}\Bigg[\Big(\mathbf{V}_A(A)(L - \mathbb{E}_{\mathrm{L}|\mathrm{X}}[\mathrm{L}])\Big)\Big(\mathbf{V}_B(B)(\mathrm{L} - \mathbb{E}_{\mathrm{L}|\mathrm{X}}[\mathrm{L}])\Big)\Bigg]\\=& \mathbf{V}_A(A)\text{Cov}\Big(\mathrm{L},\mathrm{L}\Big)\mathbf{V}_B(B)^{\top}
+% \end{split}
+% \end{equation}
+% Under Assumption A1 (Positive and Continuous Density), the posterior distribution $p(\mathrm{L}|\mathrm{X})$ does not degenerate into a single deterministic point (i.e., there is remaining uncertainty in the latent space). This implies that the $n$ components of the latent variables $\mathrm{L}$ are linearly independent under the posterior, making $\text{Cov}\Big(\mathrm{L},\mathrm{L}\Big)$ strictly positive definite. Thus:
+% \begin{equation}
+% \text{Rank}\Bigg(\text{Cov}\Big(\mathrm{L},\mathrm{L}\Big)\Bigg) = n.
+% \end{equation}
+
+% \yujia{This implication might not be correct as stated. A non-degenerate posterior does not imply that $\mathrm{Cov}(\mathrm{L}\mid \mathrm{X})$ is full rank or positive definite. The posterior may still be supported on a lower-dimensional subspace. For example, if $L_1=Z$ and $L_2=Z$ with $Z$ random, then $p(\mathrm{L}\mid \mathrm{X})$ may have remaining uncertainty without being a point mass, but $\mathrm{Cov}(\mathrm{L}\mid \mathrm{X})$ has rank $1<2$. A separate nondegeneracy assumption is needed here.}
+
+% As long as the observed subsets $A$ and $B$ are sufficiently informative (i.e., their dimensions are greater than or equal to $n$) and the observation-specific transformations $\mathbf{V}_A(A)$ and $\mathbf{V}_B(B)$ are non-degenerate (having full column rank $n$), we can apply the rank properties of matrix multiplication. For a full-rank $n \times n$ inner matrix bounded by full-column-rank transformation matrices, the rank of the resulting product is entirely determined by the inner matrix:
+% \begin{equation}
+%     \text{rank}(\mathbf{H}_{A,B}) = \text{rank}\Bigg( \mathbf{V}_A(A)\text{Cov}\Big(\mathrm{L},\mathrm{L}\Big)\mathbf{V}_B(B)^{\top} \Bigg) = \text{Rank}\Bigg(\text{Cov}\Big(\mathrm{L},\mathrm{L}\Big)\Bigg) = n.
+% \end{equation}
+
+
+% \yujia{These full-column-rank conditions on $\mathbf{V}_A(A)$ and $\mathbf{V}_B(B)$ are essential for concluding $\operatorname{rank}(\mathbf{H}_{A,B})=n$, but they are not part of the theorem statement. As written, the proof establishes the result only under additional nondegeneracy assumptions that should be stated explicitly in the theorem.}
+% \end{proof}
+
+% \clearpage
+\subsection{Proof of Theorem 1}
+\label{app:the1}
+\begin{theorem}[\textbf{Identifiability of Latent Dimensions}]
+% \label{app:the1}
+Let $A$ and $B$ be two disjoint groups of observed variables with $|A|,|B|\ge n$, and $\mathrm{L}\in\mathbb{R}^n$ be latent variables that d-separates $A$ and $B$ in $\mathcal{G}$. Under Assumptions 1-3, the dimension of latent variables equals the rank of the Cross-Hessian, i.e., 
+\begin{equation}
+\small
+    \text{Rank}(\mathbf{H}_{A,B})=n, \quad \mathbf{H}_{A,B} = \frac{\partial^2 \ln p(\mathrm{X})}{\partial A \partial B^{\top}}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+We first consider the first-order derivative of $\ln p(\mathrm{X})$ w.r.t. the subset $A$:
+\begin{equation}
+\label{equ:1}
+\frac{\partial \ln p(\mathrm{X})}{\partial A} = \frac{1}{p(\mathrm{X})}\cdot\frac{\partial p(\mathrm{X})}{\partial A} = \frac{1}{p(\mathrm{X})}\cdot\frac{\partial \int p(\mathrm{X}|\mathrm{L})p(\mathrm{L})d{\mathrm{L}}}{\partial A}=\frac{1}{p(\mathrm{X})}\int p(\mathrm{X}|\mathrm{L})p(\mathrm{L})\frac{\partial \ln p(\mathrm{X}|\mathrm{L})}{\partial A}d{\mathrm{L}}
+\end{equation}
+This directly gives:
+\begin{equation}
+\label{equ:3}
+\frac{\partial p(\mathrm{X})}{\partial A} = \int p(\mathrm{X}|\mathrm{L})p(\mathrm{L})\frac{\partial \ln p(\mathrm{X}|\mathrm{L})}{\partial A}d{\mathrm{L}}
+\end{equation}
+
+Next, we consider the second-order derivative (Cross-Hessian) w.r.t. subsets $A$ and $B$:
+\begin{equation}
+\label{equ:4}
+\mathbf{H}_{A,B} = \frac{\partial^2 \ln p(\mathrm{X})}{\partial A \partial B^{\top}} = \frac{\partial}{\partial B^{\top}}\Big(\frac{\frac{\partial p(\mathrm{X})}{\partial A}}{p(\mathrm{X})}\Big) = \frac{p(\mathrm{X})\frac{\partial^2 p(\mathrm{X})}{\partial A\partial B^{\top}} - \frac{\partial p(\mathrm{X})}{\partial A}\cdot\frac{\partial p(\mathrm{X})}{\partial B^{\top}}}{(p(\mathrm{X}))^2}
+\end{equation}
+Expanding the term $\frac{\partial^2 p(\mathrm{X})}{\partial A \partial B^{\top}}$:
+\begin{equation}
+\label{equ:5}
+\begin{split}
+\frac{\partial^2 p(\mathrm{X})}{\partial A \partial B^{\top}} &= \int \frac{\partial}{\partial B^{\top}}\Big(p(\mathrm{X}|\mathrm{L})\cdot\frac{\partial \ln p(\mathrm{X}|\mathrm{L})}{\partial A}\Big)p(\mathrm{L})d{\mathrm{L}}\\&=\int p(\mathrm{X}|\mathrm{L})p(\mathrm{L})\Big(\frac{\partial \ln p(\mathrm{X}|\mathrm{L})}{\partial A}\frac{\partial \ln p(\mathrm{X}|\mathrm{L})}{\partial B^{\top}} + \frac{\partial^2 \ln p(\mathrm{X}|\mathrm{L})}{\partial A \partial B^{\top}} \Big)d\mathrm{L}
+\end{split}
+\end{equation}
+
+By substituting Equations (\ref{equ:3}) and (\ref{equ:5}) into Equation (\ref{equ:4}), we obtain:
+\begin{equation}
+\label{equ:7}
+\mathbf{H}_{A,B} = \mathbb{E}_{p(\mathrm{L}|\mathrm{X})}\Big[\frac{\partial^2 \ln p(\mathrm{X}|\mathrm{L})}{\partial A \partial B^{\top}}\Big] + \text{Cov}_{\mathrm{L}|\mathrm{X}}\Big(\frac{\partial \ln p(\mathrm{X}|\mathrm{L})}{\partial A}, \frac{\partial \ln p(\mathrm{X}|\mathrm{L})}{\partial B}\Big).
+\end{equation}
+
+Since $A$ and $B$ are conditionally independent given $\mathrm{L}$, we have $p(\mathrm{X}|\mathrm{L}) = p(A|\mathrm{L})p(B|\mathrm{L})$. Taking the logarithm yields $\ln p(\mathrm{X}|\mathrm{L}) = \ln p(A|\mathrm{L}) + \ln p(B|\mathrm{L})$. Consequently, the cross-derivative is exactly zero:
+\begin{equation}
+    \mathbb{E}_{p(\mathrm{L}|\mathrm{X})}\Big[\frac{\partial^2 \ln p(\mathrm{X}|\mathrm{L})}{\partial A \partial B^{\top}}\Big] = \mathbf{0}.
+\end{equation}
+Furthermore, this conditional independence implies $\frac{\partial \ln p(\mathrm{X}|\mathrm{L})}{\partial A} = \frac{\partial \ln p(A|\mathrm{L})}{\partial A}$ and $\frac{\partial \ln p(\mathrm{X}|\mathrm{L})}{\partial B} = \frac{\partial \ln p(B|\mathrm{L})}{\partial B}$. Thus, the Cross-Hessian simplifies to:
+\begin{equation}
+\mathbf{H}_{A,B} = \text{Cov}_{\mathrm{L}|\mathrm{X}}\Big(\frac{\partial \ln p(A|\mathrm{L})}{\partial A}, \frac{\partial \ln p(B|\mathrm{L})}{\partial B}\Big).
+\end{equation}
+
+According to Assumption A2, the partial derivatives are affine in $\mathrm{L}$. Centering these derivatives by subtracting their conditional expectations yields:
+\begin{equation}
+\begin{split}
+    \frac{\partial \ln p(A|\mathrm{L})}{\partial A}-\mathbb{E}_{\mathrm{L}|\mathrm{X}}\Big[\frac{\partial \ln p(A|\mathrm{L})}{\partial A}\Big] &= \mathbf{u}_A(A) + \mathbf{V}_A(A)\mathrm{L} - \mathbb{E}_{\mathrm{L}|\mathrm{X}}\Big[\mathbf{u}_A(A) + \mathbf{V}_A(A)\mathrm{L}\Big] \\
+    &= \mathbf{V}_A(A)(\mathrm{L} - \mathbb{E}_{\mathrm{L}|\mathrm{X}}[\mathrm{L}]).
+\end{split}
+\end{equation}
+Similarly for $B$:
+\begin{equation}
+    \frac{\partial \ln p(B|\mathrm{L})}{\partial B}-\mathbb{E}_{\mathrm{L}|\mathrm{X}}\Big[\frac{\partial \ln p(B|\mathrm{L})}{\partial B}\Big] = \mathbf{V}_B(B)(\mathrm{L} - \mathbb{E}_{\mathrm{L}|\mathrm{X}}[\mathrm{L}]).
+\end{equation}
+
+Substituting these into the covariance matrix:
+\begin{equation}
+\begin{split}
+    \mathbf{H}_{A,B} &= \mathbb{E}_{\mathrm{L}|\mathrm{X}}\Bigg[\Big(\mathbf{V}_A(A)(\mathrm{L} - \mathbb{E}_{\mathrm{L}|\mathrm{X}}[\mathrm{L}])\Big)\Big(\mathbf{V}_B(B)(\mathrm{L} - \mathbb{E}_{\mathrm{L}|\mathrm{X}}[\mathrm{L}])\Big)^{\top}\Bigg]\\
+    &= \mathbf{V}_A(A)\text{Cov}_{\mathrm{L}|\mathrm{X}}(\mathrm{L},\mathrm{L})\mathbf{V}_B(B)^{\top}.
+\end{split}
+\end{equation}
+
+
+% \textbf{1. Upper Bound ($\operatorname{rank}(\mathbf{H}_{A,B}) \leq n^*$):}
+By the properties of matrix rank, the rank of a product cannot exceed the rank of its factors. Thus, for any $L \in \mathcal{S}$:
+\begin{equation}
+    \operatorname{rank}(\mathbf{H}_{A,B}) \le \operatorname{rank}(\text{Cov}_{\mathrm{L}|\mathrm{X}}(\mathrm{L},\mathrm{L})) = \dim(L).
+\end{equation}
+Since this holds for all $L \in \mathcal{S}$, it follows that $\operatorname{rank}(\mathbf{H}_{A,B}) \le \min_{L \in \mathcal{S}} \dim(L) = n^*$.
+
+
+
+% \textbf{2. Identification ($\operatorname{rank}(\mathbf{H}_{A,B}) = n^*$):}
+Under Assumption 1 (Rank Faithfulness), the rank of the Cross-Hessian must be strictly entailed by the graph structure. Combined with the regularity and non-degeneracy conditions in Assumption 2, the minimum dimension $n^*$ defines the structural bottleneck of information flow between $A$ and $B$. Faithfulness ensures that no accidental cancellations occur, thus:
+\begin{equation}
+    \operatorname{rank}(\mathbf{H}_{A,B}) = n^*.
+\end{equation}
+This completes the proof.
+
+% Based on Assumption A3, the posterior covariance $\text{Cov}_{\mathrm{L}|\mathrm{X}}(\mathrm{L},\mathrm{L})$ is non-degenerate and strictly positive definite, which guarantees that $\text{Rank}(\text{Cov}_{\mathrm{L}|\mathrm{X}}(\mathrm{L},\mathrm{L})) = n$. 
+
+% % Finally, under Assumption A4, the block transformation matrices $\mathbf{V}_A(A)$ and $\mathbf{V}_B(B)$ have full column rank $n$. According to the rank properties of matrix multiplication, multiplying a full-rank $n \times n$ inner matrix by ful
+% % of the inner matrix:
+% % \begin{equation}
+% %     \text{rank}(\mathbf{H}_{A,B}) = \text{rank}\Bigg( \mathbf{V}_A(A)\text{Cov}_{\mathrm{L}|\mathrm{X}}(\mathrm{L},\mathrm{L})\mathbf{V}_B(B)^{\top} \Bigg) = \text{Rank}\Big(\text{Cov}_{\mathrm{L}|\mathrm{X}}(\mathrm{L},\mathrm{L})\Big) = n.
+% % \end{equation}
+% % This completes the proof.
+% Finally, let
+% \begin{equation}
+%     \Sigma_{L|X}:=\operatorname{Cov}_{L|X}(L,L).
+% \end{equation}
+% By Equation (A10),
+% \begin{equation}
+%     H_{A,B}=V_A(A)\,\Sigma_{L|X}\,V_B(B)^\top .
+% \end{equation}
+% Since \(V_A(A)\) and \(V_B(B)\) both have full column rank \(n\), there exist
+% left inverses \(M_A\in\mathbb R^{n\times |A|}\) and \(M_B\in\mathbb R^{n\times |B|}\)
+% such that
+% \begin{equation}
+%     M_A V_A(A)=I_n,\qquad M_B V_B(B)=I_n.
+% \end{equation}
+% Hence,
+% \begin{equation}
+%     \Sigma_{L|X}=M_A H_{A,B} M_B^\top.
+% \end{equation}
+% Therefore,
+% \begin{equation}
+%     n=\operatorname{rank}(\Sigma_{L|X})
+% \le \operatorname{rank}(H_{A,B})
+% \le \operatorname{rank}(\Sigma_{L|X})=n.
+% \end{equation}
+% Thus,
+% \begin{equation}
+%     \operatorname{rank}(H_{A,B})=n.
+% \end{equation}
+\end{proof}
+
+% \begin{proof}
+% We first consider the first-order derivative of $\ln p(\mathrm{X})$ w.r.t. the subset $A$:
+% \begin{equation}
+% \label{equ:1}
+% \frac{\partial \ln p(\mathrm{X})}{\partial A} = \frac{1}{p(\mathrm{X})}\cdot\frac{\partial p(\mathrm{X})}{\partial A} = \frac{1}{p(\mathrm{X})}\cdot\frac{\partial \int p(\mathrm{X}|\mathrm{L})p(\mathrm{L})d{\mathrm{L}}}{\partial A}=\frac{1}{p(\mathrm{X})}\int p(\mathrm{X}|\mathrm{L})p(\mathrm{L})\frac{\partial \ln p(\mathrm{X}|\mathrm{L})}{\partial A}d{\mathrm{L}}
+% \end{equation}
+% This directly gives the integral expression for $\frac{\partial p(\mathrm{X})}{\partial A}$. Next, we consider the second-order derivative (Cross-Hessian) w.r.t. subsets $A$ and $B$:
+% \begin{equation}
+% \label{equ:4}
+% \mathbf{H}_{A,B} = \frac{\partial^2 \ln p(\mathrm{X})}{\partial A \partial B^{\top}} = \frac{p(\mathrm{X})\frac{\partial^2 p(\mathrm{X})}{\partial A\partial B^{\top}} - \frac{\partial p(\mathrm{X})}{\partial A}\cdot\frac{\partial p(\mathrm{X})}{\partial B^{\top}}}{(p(\mathrm{X}))^2}
+% \end{equation}
+% Expanding the term $\frac{\partial^2 p(\mathrm{X})}{\partial A \partial B^{\top}}$ and substituting the derivatives, we obtain the general Cross-Hessian decomposition:
+% \begin{equation}
+% \label{equ:7}
+% \mathbf{H}_{A,B} = \mathbb{E}_{p(\mathrm{L}|\mathrm{X})}\Big[\frac{\partial^2 \ln p(\mathrm{X}|\mathrm{L})}{\partial A \partial B^{\top}}\Big] + \text{Cov}_{\mathrm{L}|\mathrm{X}}\Big(\frac{\partial \ln p(\mathrm{X}|\mathrm{L})}{\partial A}, \frac{\partial \ln p(\mathrm{X}|\mathrm{L})}{\partial B}\Big).
+% \end{equation}
+
+% Let $\mathcal{S}$ be the set of all latent variable sets that d-separate $A$ and $B$ in $\mathcal{G}$. For any $L \in \mathcal{S}$, $A$ and $B$ are conditionally independent given $L$, causing the first term in Eq. (\ref{equ:7}) to vanish. According to Assumption 3 (Local Linearity), the conditional scores are affine in $L$. Centering these derivatives simplifies the Cross-Hessian for any $L \in \mathcal{S}$ to:
+% \begin{equation}
+%     \mathbf{H}_{A,B} = \mathbf{V}_A(A)\,\text{Cov}_{\mathrm{L}|\mathrm{X}}(\mathrm{L},\mathrm{L})\,\mathbf{V}_B(B)^{\top}.
+% \end{equation}
+
+% \textbf{1. Upper Bound ($\operatorname{rank}(\mathbf{H}_{A,B}) \leq n^*$):}
+% By the properties of matrix rank, the rank of a product cannot exceed the rank of its factors. Thus, for any $L \in \mathcal{S}$:
+% \begin{equation}
+%     \operatorname{rank}(\mathbf{H}_{A,B}) \le \operatorname{rank}(\text{Cov}_{\mathrm{L}|\mathrm{X}}(\mathrm{L},\mathrm{L})) = \dim(L).
+% \end{equation}
+% Since this holds for all $L \in \mathcal{S}$, it follows that $\operatorname{rank}(\mathbf{H}_{A,B}) \le \min_{L \in \mathcal{S}} \dim(L) = n^*$.
+
+
+
+% \textbf{2. Identification ($\operatorname{rank}(\mathbf{H}_{A,B}) = n^*$):}
+% Under Assumption 1 (Rank Faithfulness), the rank of the Cross-Hessian must be strictly entailed by the graph structure. Combined with the regularity and non-degeneracy conditions in Assumption 2, the minimum dimension $n^*$ defines the structural bottleneck of information flow between $A$ and $B$. Faithfulness ensures that no accidental cancellations occur, thus:
+% \begin{equation}
+%     \operatorname{rank}(\mathbf{H}_{A,B}) = n^*.
+% \end{equation}
+% This completes the proof.
+% \end{proof}
+
+\subsection{Proof of Corollary 1.1}
+\label{app:cor1}
+\begin{corollary}
+\textbf{(Identifiability of Number of the Latent Variables under Linear Gaussian Case)} 
+Let $A$ and $B$ be two disjoint groups of observed variables generated from a latent set $\mathrm{L} \in \mathbb{R}^n$ under a linear model with Gaussian independent noise. Suppose that $A$ and $B$ are conditionally independent given $\mathrm{L}$, and that the regularity and non-degeneracy conditions in Assumption \ref{assump:regularity} hold. Then, the number of latent variables $n$ equals the rank of the Cross-Hessian $\mathbf{H}_{A,B} = \frac{\partial^2 \ln p(\mathrm{X})}{\partial A \partial B^{\top}}$.
+\end{corollary}
+
+\begin{proof}
+The linear Gaussian measurement model can be formulated as:
+\begin{equation}
+    A = \Lambda_A \mathrm{L} + \epsilon_A, \quad B = \Lambda_B \mathrm{L} + \epsilon_B
+\end{equation}
+where $\epsilon_A \sim \mathcal{N}(0, \Sigma_A)$ and $\epsilon_B \sim \mathcal{N}(0, \Sigma_B)$ denote independent Gaussian noise terms.
+
+First, we verify that this model satisfies the Local Linearity condition (Assumption 3). For the observed group $A$, given $\mathrm{L}$, its conditional distribution is $p(A|\mathrm{L}) = \mathcal{N}(\Lambda_A \mathrm{L}, \Sigma_A)$. The conditional log-density function is given by:
+\begin{equation}
+    \ln p(A|\mathrm{L}) = -\frac{1}{2} (A - \Lambda_A \mathrm{L})^\top \Sigma_A^{-1} (A - \Lambda_A \mathrm{L}) + \text{const}
+\end{equation}
+Taking the first-order partial derivative with respect to $A$ (i.e., the conditional score function) yields:
+\begin{equation}
+    \frac{\partial \ln p(A|\mathrm{L})}{\partial A} = -\Sigma_A^{-1} (A - \Lambda_A \mathrm{L}) = -\Sigma_A^{-1} A + (\Sigma_A^{-1} \Lambda_A) \mathrm{L}
+\end{equation}
+This result perfectly aligns with the affine structure $u_A(A) + V_A(A)\mathrm{L}$ required by Assumption 3, where:
+\begin{equation}
+    u_A(A) = -\Sigma_A^{-1} A, \quad V_A(A) = \Sigma_A^{-1} \Lambda_A
+\end{equation}
+Similarly, for the observed group $B$, the condition is exactly satisfied with $V_B(B) = \Sigma_B^{-1} \Lambda_B$.
+
+Since the linear Gaussian model precisely satisfies the Local Linearity assumption globally, and the premises assume the conditional independence and regularity conditions, we can directly apply the conclusion of Theorem 1. According to the Cross-Hessian decomposition:
+\begin{equation}
+    \mathbf{H}_{A,B} = V_A(A) \text{Cov}_{\mathrm{L}|\mathrm{X}}(\mathrm{L}, \mathrm{L}) V_B(B)^\top
+\end{equation}
+Under the regularity and non-degeneracy conditions (Assumption 2), the posterior covariance matrix $\text{Cov}_{\mathrm{L}|\mathrm{X}}(\mathrm{L}, \mathrm{L})$ has rank $n$, and the observation matrices $V_A(A)$ and $V_B(B)$ have full column rank $n$. Therefore, the rank of the matrix product is preserved, yielding:
+\begin{equation}
+    \text{Rank}(\mathbf{H}_{A,B}) = n
+\end{equation}
+% This completes the proof.
+\end{proof}
+
+
+\subsection{Proof of Theorem 2}
+\begin{theorem}[\textbf{Cross-Hessian Rank Constraints}]
+Let $A$ and $B$ be two disjoint groups of observed variables with $|A|, |B| > n$, generated by a nonlinear process satisfying Assumptions 1--3. Then $A$ and $B$ are d-separated by a set of latent variables with minimum dimension $n^*$ if and only if the corresponding Cross-Hessian matrix has rank $n^*$, i.e., $\operatorname{rank}(\mathbf{H}_{A,B}) = n^*$.
+\end{theorem}
+
+\begin{proof}
+The proof establishes the equivalence in two parts: necessity (d-separation implies rank $n^*$) and sufficiency (rank $n^*$ implies d-separation).
+
+\paragraph{Necessity ($\Rightarrow$):} 
+Assume that $A$ and $B$ are d-separated by a latent set $L$ with minimum dimension $n^*$. By the properties of d-separation, $A$ and $B$ are conditionally independent given $L$. Following the Cross-Hessian decomposition, this conditional independence ensures that the expected value of the conditional mixed derivatives vanishes. 
+
+Under the Local Linearity condition (Assumption 3), the conditional scores are affine in $L$. For the minimum d-separating set $L^* \in \mathbb{R}^{n^*}$, the Cross-Hessian factorizes as:
+\begin{equation}
+    \mathbf{H}_{A,B} = V_A(A) \operatorname{Cov}_{L^*|X}(L^*,L^*) V_B(B)^\top
+\end{equation}
+where $V_A(A) \in \mathbb{R}^{|A| \times n^*}$ and $V_B(B) \in \mathbb{R}^{|B| \times n^*}$. According to the Regularity and Non-degeneracy conditions (Assumption 2), $\operatorname{Cov}_{L^*|X}(L^*,L^*)$ is strictly positive definite with rank $n^*$, and the transformation matrices have full column rank $n^*$. Since the rank of a matrix product is bounded by its inner dimension, and these factors are non-degenerate, it strictly follows that $\operatorname{rank}(\mathbf{H}_{A,B}) = n^*$.
+
+\paragraph{Sufficiency ($\Leftarrow$):} 
+Assume $\operatorname{rank}(\mathbf{H}_{A,B}) = n^*$. We must prove that there exists a latent set of dimension $n^*$ that d-separates $A$ and $B$. We proceed by contradiction.
+
+
+
+Suppose $A$ and $B$ are not d-separated by any latent set of dimension $n^*$. This implies the existence of at least one active trek connecting $A$ and $B$ that bypasses the $n^*$-dimensional bottleneck. Such an unblocked trek creates a supplementary functional dependence between the observed groups, effectively increasing the dimension of the information flow. 
+
+Under the **Cross-Hessian Rank Faithfulness (Assumption 1)**, any such structural dependence in the graph $\mathcal{G}$ must be reflected as a rank constraint in the distribution $p$. Faithfulness ensures that the rank of the Cross-Hessian is strictly determined by the minimum bottleneck in the graph. Therefore, the existence of an additional independent pathway necessitates that the rank of the Cross-Hessian be strictly greater than $n^*$, i.e., $\operatorname{rank}(\mathbf{H}_{A,B}) \geq n^* + 1$. This directly contradicts the premise $\operatorname{rank}(\mathbf{H}_{A,B}) = n^*$. Thus, a latent set of dimension $n^*$ must d-separate $A$ and $B$.
+\end{proof}
+% \begin{theorem}[\textbf{Cross-Hessian Rank Constraints}]
+% % \label{thm:cross-hessian-constraints}
+% Let $A$ and $B$ be two disjoint groups of observed variables with $|A|,|B|>n$, generated by a nonlinear process satisfying Assumptions 1--3. Then $A$ and $B$ are d-separated by an $n$-dimensional latent variables $\mathrm{L}\in\mathbb{R}^n$ if and only if the corresponding Cross-Hessian matrix has rank $n$, i.e., $\operatorname{rank}(\mathbf{H}_{A,B})=n.$
+% \end{theorem}
+% \begin{proof}
+% The proof proceeds by establishing the equivalence in two parts: necessity (if d-separation holds, the rank is exactly $n$) and sufficiency (if the rank is exactly $n$, d-separation must hold).
+
+% \paragraph{Necessity ($\Rightarrow$):} 
+% Assume that $A$ and $B$ are d-separated by the $n$-dimensional latent variable $L$. This d-separation implies that the observed groups $A$ and $B$ are conditionally independent given $L$. Following the general Cross-Hessian decomposition, this conditional independence ensures that the direct mixed derivative term of the conditional log-density vanishes. 
+
+% Under the Local Linearity condition (Assumption 3), the conditional score functions of $A$ and $B$ are affine in $L$. By subtracting their posterior expectations, the Cross-Hessian matrix can be exactly factorized as:
+% \begin{equation}
+%     \mathbf{H}_{A,B} = V_A(A) \operatorname{Cov}_{L|X}(L,L) V_B(B)^\top
+% \end{equation}
+% where $V_A(A) \in \mathbb{R}^{|A| \times n}$ and $V_B(B) \in \mathbb{R}^{|B| \times n}$ are the slope matrices, and $\operatorname{Cov}_{L|X}(L,L) \in \mathbb{R}^{n \times n}$ is the posterior covariance matrix of the latent variables. 
+
+% According to the Regularity and Non-degeneracy conditions (Assumption 2), the posterior distribution retains strictly positive uncertainty, making the covariance matrix $\operatorname{Cov}_{L|X}(L,L)$ strictly positive definite with full rank $n$. Furthermore, the observation-specific transformation matrices $V_A(A)$ and $V_B(B)$ are non-degenerate, meaning both have full column rank $n$. Since multiplying by full-column-rank matrices does not reduce the rank of the core matrix, it strictly follows that $\operatorname{rank}(\mathbf{H}_{A,B}) = n$.
+
+% \paragraph{Sufficiency ($\Leftarrow$):} 
+% Assume that $\operatorname{rank}(\mathbf{H}_{A,B}) = n$. We must prove that the $n$-dimensional latent variable $L$ strictly d-separates $A$ and $B$. We proceed by contradiction.
+
+% Suppose that $A$ and $B$ are not completely d-separated given $L$. This implies the existence of at least one active trek connecting some variable in $A$ to some variable in $B$ that is not blocked by $L$. This unblocked trek creates a supplementary channel of mutual information between the observed groups $A$ and $B$ that perfectly bypasses the $n$-dimensional bottleneck provided by $L$. 
+
+% In the context of the Cross-Hessian matrix $\mathbf{H}_{A,B}$, this supplementary functional dependence introduces an additional, linearly independent dimension to the matrix. The local variations between $A$ and $B$ would then be driven by the $n$ dimensions of $L$ plus at least one additional dimension emerging from the direct unblocked path. 
+
+% Under the Cross-Hessian Faithfulness (Assumption 1) and the Positive and Smooth Densities condition (Assumption 2), exact numerical cancellations of these functional dependencies occur with probability zero
+% \yujia{Under faithfulness, there will be no cancellations. Probability zero suggests it will still happen, which might not be what we want}. 
+% Consequently, this additional active pathway guarantees that the rank of the Cross-Hessian must be strictly greater than $n$, i.e., $\operatorname{rank}(\mathbf{H}_{A,B}) \geq n+1$.
+% \yujia{I got the intuition, but I feel that there is a small gap between the hessian faithfulness and the condition we need here. And rank constraint needs to be defined in that assumption too.}
+
+% This directly contradicts our premise that $\operatorname{rank}(\mathbf{H}_{A,B}) = n$. Therefore, no such unblocked trek can exist, and we conclude that $L$ perfectly d-separates all variables in $A$ from all variables in $B$.
+% \end{proof}
+% \begin{theorem}
+% \textbf{(Cross-Hessian Constraints)} Let $S = \{X_1, X_2, X_3, X_4\}$ be a set of four observed variables generated by a non-linear process satisfying assumptions A1 and A2. Assume that any pair of variables in $S$ are marginally dependent (i.e., $X_i \not\perp\!\!\!\perp X_j$, or equivalently $\mathbf{H}_{X_i, X_j} \neq \mathbf{0}$, for all $i \neq j$). The variables in $S$ are d-separated by exactly one shared latent variable $L$ if and only if for all three disjoint partitions of $S$ into pairs $A$ and $B$, where $|A|=|B|=2$, the rank of their respective Cross-Hessian matrices is exactly 1. Specifically, this requires:
+% \begin{equation}
+%     \text{rank}(\mathbf{H}_{\{X_1, X_2\}, \{X_3, X_4\}}) = \text{rank}(\mathbf{H}_{\{X_1, X_3\}, \{X_2, X_4\}}) = \text{rank}(\mathbf{H}_{\{X_1, X_4\}, \{X_2, X_3\}}) = 1
+% \end{equation}
+% \end{theorem}
+% \begin{proof}
+% According to Theorem \ref{app:the1}, since $\text{rank}(\mathbf{H}_{\{X_1, X_2\}, \{X_3, X_4\}}) = 1$, $\{X_1, X_2\}$ and $\{X_3, X_4\}$ are generated by only one latent variable, we call it $L_1$. Similarly, from $\text{rank}(\mathbf{H}_{\{X_1, X_3\}, \{X_2, X_4\}}) = 1$, we have $\{X_1, X_3\}$ and $\{X_2, X_4\}$ are generated by only one latent variable $L_2$. We will show that $L_1 = L_2$ by contradiction.
+
+% We assume $L_1 \neq L_2$. By our marginal dependence hypothesis, there is an active trek linking $X_1$ and $X_4$. Since $L_1$ d-separates $\{X_1, X_2\}$ from $\{X_3, X_4\}$, this trek must pass through $L_1$. Similarly, since $L_2$ d-separates $\{X_1, X_3\}$ from $\{X_2, X_4\}$, the exact same trek must also pass through $L_2$.
+
+% Let us denote this shared trek as $T$, connecting $X_1$ to $X_4$ through both $L_1$ and $L_2$. Without loss of generality, assume the spatial order of nodes on this trek defines three subtreks: $T_0$ (from $X_1$ to $L_1$), $T_1$ (from $L_1$ to $L_2$), and $T_2$ (from $L_2$ to $X_4$). Furthermore, because $L_2$ intercepts all treks between $X_1$ and $X_2$, and $X_2$ is marginally dependent on the other variables, there must exist some trek $T_{X_2, L_2}$ connecting $X_2$ directly or indirectly to $L_2$. Depending on how this trek routes through the graph, we have the following two scenarios:
+
+% \paragraph{(i) $T_{X_2, L_2}$ passes through $L_1$ first.}
+% If the path from $X_2$ to $L_2$ goes through $L_1$, the segment from $X_2$ to $L_1$ must explicitly be directed towards $L_1$ (i.e., $X_2 \rightarrow \dots \rightarrow L_1$). If the arrows pointed away from $L_1$ (i.e., $L_1 \rightarrow \dots \rightarrow X_2$), we would inadvertently form a trek connecting $X_1$ and $X_2$ (via $X_1 \leftarrow \dots \leftarrow L_1 \rightarrow \dots \rightarrow X_2$) that perfectly bypasses $L_2$. This violates the premise that $L_2$ must block all paths between $X_1$ and $X_2$. 
+
+% By the same logic, $T_0$ must also be directed towards $L_1$ ($X_1 \rightarrow \dots \rightarrow L_1$). Because a valid trek cannot contain a collider ($\rightarrow \bullet \leftarrow$), the path exiting $L_1$ towards $X_4$ must flow strictly downstream. This forces $T_1$ to be a directed path from $L_1$ to $L_2$, making $L_1$ an ancestor of $L_2$.
+
+% Now, since $L_2$ must intercept all treks between $X_1$ and $X_2$, $L_2$ itself must be an ancestor of at least one of them. Let us assume $L_2$ is an ancestor of $X_1$ (i.e., $L_2 \rightarrow \dots \rightarrow X_1$). Because the graph is a Directed Acyclic Graph (DAG), this directed path from $L_2$ to $X_1$ cannot pass through $L_1$, because $L_1$ is already an ancestor of $L_2$ (passing through it would create a cycle). Consequently, we have just constructed a new trek: $X_1 \leftarrow \dots \leftarrow L_2 \rightarrow \dots \rightarrow X_4$.
+% Contradiction: This new trek connects $X_1$ and $X_4$ but completely bypasses $L_1$, destroying $L_1$'s required status as a d-separator for $\{X_1, X_2\}$ and $\{X_3, X_4\}$.
+
+% \paragraph{(ii) $T_{X_2, L_2}$ does not pass through $L_1$.}
+% This case behaves as a topological mirror to Case (i). The path connecting $X_2$ to $L_2$ must be directed towards $L_2$ ($X_2 \rightarrow \dots \rightarrow L_2$). If it pointed away from $L_2$, it would form a trek connecting $X_2$ and $X_4$ that bypasses $L_1$, violating $L_1$'s bottleneck status.Similarly, $T_2$ must be directed towards $L_2$ ($X_4 \rightarrow \dots \rightarrow L_2$). To avoid a collider at $L_2$, the connecting subtrek $T_1$ must flow backward from $L_2$ to $L_1$ ($L_2 \rightarrow \dots \rightarrow L_1$), making $L_2$ an ancestor of $L_1$.
+% Using the exact same acyclic reasoning as above, $L_1$ must be an ancestor of $X_2$ or $X_4$. If $L_1$ is an ancestor of $X_2$, the path $L_1 \rightarrow \dots \rightarrow X_2$ avoids $L_2$. This forms a trek $X_1 \leftarrow \dots \leftarrow L_1 \rightarrow \dots \rightarrow X_2$.
+% Contradiction: This trek connects $X_1$ and $X_2$ but bypasses $L_2$, violating $L_2$'s required status as a d-separator.
+
+% Therefore, we prove that $L_1 = L_2$, implying there is strictly only one shared latent variable behind $\{X_1, X_2, X_3, X_4\}$.
+
+% From the previous steps, we have established that $L_1 = L_2$. For simplicity, let us denote this single latent variable as $L$. Since $L$ serves as the bottleneck (d-separator) for both partitions, we know that $L$ lies on every trek connecting any pair of elements in $\{X_1, X_2, X_3, X_4\}$.To successfully prove that $L$ d-separates all nodes in $S$, we must show that $L$ is never a collider (i.e., $\rightarrow L \leftarrow$) on any path connecting them. If $L$ intercepts all treks and is not a collider, it perfectly blocks all information flow when conditioned upon, achieving full d-separation.We proceed by contradiction. Assume there is a pair, say $X_1$ and $X_2$, such that $L$ acts as a collider on a trek between them. This implies there is a trek originating from $X_1$ with an arrowhead into $L$, and another from $X_2$ with an arrowhead into $L$. We evaluate the only two topological possibilities for the paths extending out of $L$:
+
+% \paragraph{(iii) No outgoing treks from $L$.}
+% Suppose there is no trek pointing out of $L$ to $X_1$, nor any trek pointing out of $L$ to $X_2$. Since $L$ lies on every trek between $X_1$ and $X_2$, every possible trek connecting them would force $L$ to act as a collider.  Because a path with a collider inherently blocks dependency, this implies there is no active trek between $X_1$ and $X_2$, meaning they are marginally independent ($\mathbf{H}_{X_1, X_2} = \mathbf{0}$). This directly contradicts our initial hypothesis that all pairs in $S$ are marginally dependent.
+
+% \paragraph{(iv) Existence of an outgoing trek from $L$.}
+% To avoid the marginal independence contradiction from Case (iii), there must be a trek pointing out of $L$ to at least one of the variables. Without loss of generality, assume there is a directed path from $L$ to $X_2$ (i.e., $L \rightarrow \dots \rightarrow X_2$). Recall that $L$ acts as the valid choke point for the partition $\{X_1, X_3\}$ vs. $\{X_2, X_4\}$. A topological rule of a choke point is that it must consistently reside on one specific side of a trek's source, either always on the $\{X_1, X_3\}$ side or always on the $\{X_2, X_4\}$ side. We have identified a trek: $X_1 \rightarrow \dots \rightarrow L \rightarrow \dots \rightarrow X_2$. Here, $L$ is clearly not on the $\{X_1, X_3\}$ side of the source (the source is towards $X_1$, and the path flows through $L$ into $X_2$). Thus, to remain a valid choke point, $L$ must strictly reside on the $\{X_2, X_4\}$ side for all treks connecting the two sets. By symmetry, assume there is also a trek out of $L$ pointing to $X_3$ (i.e., $L \rightarrow \dots \rightarrow X_3$). Since we originally assumed a trek from $X_2$ into $L$, let $S$ be the source of this trek (meaning $S \rightarrow \dots \rightarrow X_2$ and $S \rightarrow \dots \rightarrow L$). This allows us to trace a new combined trek from $X_3$ to $X_2$: $X_3 \leftarrow \dots \leftarrow L \leftarrow \dots \leftarrow S \rightarrow \dots \rightarrow X_2$. On this new trek, the source is $S$, and $L$ sits on the path between $S$ and $X_3$. This places $L$ on the $\{X_1, X_3\}$ side of this specific trek. This directly contradicts our previous deduction that $L$ must strictly be on the $\{X_2, X_4\}$ side. 
+
+% Therefore, the assumption that $L$ can be a collider inevitably leads to a contradiction in all cases. Since $L$ lies on every trek between any pair in $S$ and is never a collider, $L$ perfectly d-separates all nodes in $\{X_1, X_2, X_3, X_4\}$.
+% \end{proof}
+
+% \clearpage
+\subsection{Proof of Theorem 3}
+\begin{lemma}
+\label{lemma:popo}
+% Popoviciu, Tiberiu. "Sur les équations algébriques ayant toutes leurs racines réelles." Mathematica 9.129-145 (1935): 20.
+% https://en.wikipedia.org/wiki/Popoviciu%27s_inequality_on_variances
+(\textbf{Popoviciu's Inequality}) Let $m_1$ and $m_2$ be upper and lower bounds on the values of any random variable with a particular probability distribution. Then Popoviciu's inequality states:
+\begin{equation}
+\text{Var}(\mathrm{X})\leq \frac{(m_1 - m_2)^2}{4}.
+\end{equation}
+This equality holds precisely when half of the probability is concentrated at each of the two bounds.
+\end{lemma}
+
+\begin{lemma}
+\label{lemma:ray}
+(\textbf{Rayleigh-Ritz theorem}) Let $A \in \mathbb{R}^{n\times n}$ is a symmetric matrix. Then its eigenvectors are the critical points of the Rayleigh quotient, which is the function $F:\mathbb{R}^n \backslash \{\mathbf{0}\}\rightarrow \mathbb{R}$:
+\begin{equation}
+    F(\mathbf{d}) = \frac{\mathbf{d}^{\top}A\mathbf{d}}{\mathbf{d}^{\top}\mathbf{d}}, ||\mathbf{d}||\neq 0,
+\end{equation}
+and its eigenvalues are its values at such critical points, i.e. the largest eigenvalues $\lambda_{\text{max}}=\max_{||\mathbf{d}||\neq 0}\frac{\mathbf{d}^{\top}A\mathbf{d}}{\mathbf{d}^{\top}\mathbf{d}}$ and the smallest eigenvalues $\lambda_{\text{min}}=\min_{||\mathbf{d}||\neq 0}\frac{\mathbf{d}^{\top}A\mathbf{d}}{\mathbf{d}^{\top}\mathbf{d}}$.
+\end{lemma}
+
+% \begin{lemma}
+% \label{lemma:cauchy}
+% (\textbf{Cauchy-Schwarz Inequality}) Let $X$ and $Y$ be random variables. Then the covariance inequality is given by:
+% \begin{equation}
+%     \text{Cov}(X,Y)^2\leq \text{Var}(X)\text{Var}(Y)
+% \end{equation}
+% \end{lemma}
+% \begin{definition}
+% (\textbf{Frobenius norm}.) The Frobenius norm of a matrix $A\in \mathbb{R}^{m \times n}$ are defined as:
+
+% \end{definition}
+\begin{lemma}
+\label{equ:f_norm}
+Given a matrix $A\in \mathbb{R}^{m\times n}$, its spectral norm $||A||_2$ and Frobenius norm $||A||_F$ satisfy the following inequality:
+\begin{equation}
+||A||_2\leq ||A||_F
+\end{equation}
+\end{lemma}
+\begin{proof}
+We first let the $r$ singular value of $A$ be $\psi_1 \geq \psi_2 \geq \cdots \geq 0$. Since the spectral norm of $A$ is the largest singular value, i.e., $||A||_2=\psi_1$. And the Frobenius norm of $A$ is defined as follows:
+    \begin{equation}
+        ||A||_F = \sqrt{\sum_{i=1}^m\sum_{j=1}^{n}a_{ij}^2} = \sqrt{\sum_{i=1}^{\min\{m,n\}}\psi_i^2}.
+    \end{equation}
+Therefore, we have:
+\begin{equation}
+    (\psi_1)^2 \leq \psi_1^2 + \cdots + \psi_r^2 \Longrightarrow \psi_1 \leq \sqrt{\sum_{i=1}^{\min\{m,n\}}\psi_i^2} \Longrightarrow ||A||_2\leq ||A||_F
+\end{equation}    
+\end{proof}
+
+% \begin{lemma}
+% https://www.stat.cmu.edu/~arinaldo/Teaching/36709/S19/Scribed_Lectures/Mar5_Tim.pdf
+% https://arxiv.org/pdf/1501.01571 page15
+% \label{lemma:cov_bound}
+% \textbf{(Spectral Norm Bound on Covariance Estimation Error)} Let $L^{(1)},\cdots,L^{(K)}$ be independent, centered random vectors in $\mathbb{R}^n$. Suppose that, for all $k\in \{1,\cdots, K\}$, and $||L^{k}||_2\leq \sqrt{B}$ almost everywhere for some $B>0$. Then for all $t\geq 0$,
+% \begin{equation}
+%     p(||\hat{\text{Cov}}(\mathrm{L},\mathrm{L}) - {\text{Cov}}(\mathrm{L},\mathrm{L})||_2\geq t)\leq 2n \exp\Big(\frac{-Kt^2}{2B||{\text{Cov}}(\mathrm{L},\mathrm{L})||_2+2t/3}\Big).
+% \end{equation}
+% By inverting this tail bound (solving for $  t  $ such that the right-hand side equals $  \eta  $), we obtain the following explicit high-probability bound:
+% \begin{equation}
+%     ||\hat{\text{Cov}}(\mathrm{L},\mathrm{L}) - {\text{Cov}}(\mathrm{L},\mathrm{L})||_2\leq \sqrt{\frac{8B||{\text{Cov}}(\mathrm{L},\mathrm{L})||_2\ln(2n/\eta)}{K}} + \frac{8B\ln(2n/\eta)}{3K}
+% \end{equation}
+% \end{lemma}
+
+\begin{theorem}
+% \label{the:error_bound}
+\textbf{(Error Bound of the Empirical Cross-Hessian)} Let $\hat{\mathbf{H}}_{A,B}$ be the empirical cross-Hessian matrix and $\mathbf{H}_{A,B}$ be the ideal rank-n matrix evaluated under perfect local linearity. The estimation error matrix is defined as $E = \hat{\mathbf{H}}_{A,B} - \mathbf{H}_{A,B}$. We further assume that:
+\begin{itemize}[leftmargin=*]
+\item \textbf{(A4 Hessian Lipschitz Continuity.)} Given a specific $\dot{\mathbf{L}}$ with radius $\delta$, the score function $s_i(\mathbf{X}, \mathbf{L}) = \frac{\partial \ln p(\mathbf{X}|\mathbf{L})}{\partial X_i}$ has a locally Lipschitz continuous Hessian. Specifically, for any $\mathbf{L}^{(1)}, \mathbf{L}^{(2)} \in \mathcal{B}(\dot{\mathbf{L}}, \delta)$, there exists a positive \text{Hessian Lipschitz constant} $M_i$ such that:
+\begin{equation}
+\small
+||\nabla^2_{\mathbf{L}} s_i(X_i, \mathbf{L}^{(1)}) - \nabla^2_{\mathbf{L}} s_i(X_i, \mathbf{L}^{(2)})||_2 \leq M_i ||\mathbf{L}^{(1)} - \mathbf{L}^{(2)}||_2.
+\end{equation}
+\item \textbf{(A5 Bounded Local Sampling.)} The $K$ Monte-Carlo samples $\{{\mathbf{L}^{(k)}}|_{k=1}^K\}$ used for empirical estimation are drawn within the local vicinity $\mathcal{B}(\dot{\mathrm{L}}, \delta)$.
+% $[ \dot{\mathbf{L}} - \delta, \dot{\mathbf{L}} + \delta ]$. 
+Thus, the maximum squared $L_2$ norm of the centered samples is strictly bounded by $4\delta^2$.
+\end{itemize}
+Let $\tilde{C}_A = [\kappa_i + \frac{1}{3}\delta M_i]_{i \in A}$ and $\tilde{C}_B = [\kappa_j + \frac{1}{3}\delta M_j]_{j \in B}$ denote the local curvature vectors, where $\kappa_i = ||\nabla^2_{\mathbf{L}} s_i(X_i, \dot{\mathbf{L}})||_2$ is denote the \text{intrinsic curvature} at $\dot{\mathbf{L}}$. For any confidence level $\eta \in (0,1)$, with probability at least $1-\eta$, the spectral norm of the error matrix $E$ is strictly bounded by a threshold $\alpha$, given exactly by:
+\begin{equation}
+\small
+\begin{split}
+    ||E||_2 \le \alpha \triangleq &\underbrace{\|V_A\|_2\|V_B\|_2\,\varepsilon_{\mathrm{MC}}(K,\eta)}_{\textbf{Monte-Carlo Estimation Error Bound}}+ \underbrace{\frac{\delta^3}{2} \left( ||\mathbf{V}_A||_2 ||\tilde{C}_B||_2 + ||\mathbf{V}_B||_2 ||\tilde{C}_A||_2 \right) + \frac{\delta^4}{4} ||\tilde{C}_A||_2 ||\tilde{C}_B||_2}_{\textbf{Non-linear Taylor Truncation Error Bound}},
+\end{split}
+\end{equation}
+where \(\varepsilon_{\mathrm{MC}}(K,\eta)\to 0\) as \(K\to\infty\).
+\end{theorem}
+\begin{proof}
+
+From this point onward, quantities with hats denote empirical Monte-Carlo
+approximations induced by the finite latent sample
+\(\{L^{(k)}\}_{k=1}^K\).
+In particular,
+\begin{equation}
+    \hat p(X):=\frac{1}{K}\sum_{k=1}^K p(X\mid L^{(k)})
+\end{equation}
+denotes the empirical approximation to the true marginal density \(p(X)\),
+and
+\begin{equation}
+    \hat H_{A,B}:=\frac{\partial^2 \log \hat p(X)}{\partial A\,\partial B^\top}
+\end{equation}
+denotes the corresponding empirical cross-Hessian. Likewise, \(\hat{\mathrm{Cov}}(\cdot,\cdot)\) denotes empirical covariance quantities computed from the Monte-Carlo samples.
+
+By contrast, quantities without hats refer to the exact model
+objects under the true latent-variable model. In particular, \(p(X)\) is the
+true marginal density, \(H_{A,B}\) is the ideal cross-Hessian under perfect
+local linearity, and \(\mathrm{Cov}(L,L)\) denotes the corresponding exact
+covariance term. Finally, the conditional density \(p(X\mid L^{(k)})\) is not hatted, because it is evaluated under the original conditional model at a sampled
+latent point \(L^{(k)}\), rather than being itself approximated.
+% We first derive the empirical cross-Hessian $\hat{H}_{A,B}$. To transition to the empirical setting, we approximate the marginal probability $p(\mathrm{X})$ using $K$ samples $L^{(1)}, \dots, L^{(K)}$. The marginal probability becomes $\hat{p}(\mathrm{X}) = \frac{1}{K}\sum_{k=1}^K p(\mathrm{X}|L^{(k)})$. 
+
+The proof can be separated into 3 steps.
+
+\textbf{Step1: Estimated Error Decomposition}
+
+We first consider the first-order derivative of $\ln \hat{p}(\mathrm{X})$ w.r.t. the variable $X_i$:
+\begin{equation}
+    \frac{\partial \ln \hat{p}(\mathrm{X})}{\partial X_i} = \frac{1}{\hat{p}(\mathrm{X})}\cdot\frac{\partial \hat{p}(\mathrm{X})}{\partial X_i} = \frac{1}{\hat{p}(\mathrm{X})}\cdot\frac{\partial \Big(\frac{1}{K}\sum_{k=1}^K p(\mathrm{X}|L^{(k)})\Big)}{\partial X_i}=\frac{1}{\hat{p}(\mathrm{X})}\frac{1}{K}\sum_{k=1}^K p(\mathrm{X}|L^{(k)})\frac{\partial \ln p(\mathrm{X}|L^{(k)})}{\partial X_i}
+\end{equation}
+Defining the empirical weight as $w(\mathrm{X},L^{(k)}) = \frac{p(\mathrm{X}|L^{(k)})}{\sum_{m=1}^Kp(\mathrm{X}|L^{(m)})}$, we consider the first-order derivative as follows:
+\begin{equation}
+    \frac{\partial \hat{p}(\mathrm{X})}{\partial X_i} = \frac{1}{K}\sum_{k=1}^K p(\mathrm{X}|L^{(k)})\frac{\partial \ln p(\mathrm{X}|L^{(k)})}{\partial X_i}.
+\end{equation}
+Next, we consider the second-order derivative (Cross-Hessian) w.r.t. variables $X_i\in A$ and $X_j \in B$:
+\begin{equation}
+    \hat{H}_{ij} = \frac{\partial^2 \ln \hat{p}(\mathrm{X})}{\partial X_i \partial X_j} = \frac{\partial}{\partial X_j}\Big(\frac{\frac{\partial \hat{p}(\mathrm{X})}{\partial X_i}}{\hat{p}(\mathrm{X})}\Big) = \frac{\hat{p}(\mathrm{X})\frac{\partial^2 \hat{p}(\mathrm{X})}{\partial X_i\partial X_j} - \frac{\partial \hat{p}(\mathrm{X})}{\partial X_i}\cdot\frac{\partial \hat{p}(\mathrm{X})}{\partial X_j}}{(\hat{p}(\mathrm{X}))^2}
+\end{equation}
+Expanding the term $\frac{\partial^2 \hat{p}(\mathrm{X})}{\partial X_i \partial X_j}$ and we have:
+\begin{equation}
+\begin{split}
+\frac{\partial^2 \hat{p}(\mathrm{X})}{\partial X_i \partial X_j} &= \frac{1}{K}\sum_{k=1}^K \frac{\partial}{\partial X_j}\Big(p(\mathrm{X}|L^{(k)})\cdot\frac{\partial \ln p(\mathrm{X}|L^{(k)})}{\partial X_i}\Big)\\&=\frac{1}{K}\sum_{k=1}^K p(\mathrm{X}|L^{(k)})\Big(\frac{\partial \ln p(\mathrm{X}|L^{(k)})}{\partial X_i}\frac{\partial \ln p(\mathrm{X}|L^{(k)})}{\partial X_j} + \frac{\partial^2 \ln p(\mathrm{X}|L^{(k)})}{\partial X_i \partial X_j} \Big)
+\end{split}
+\end{equation}
+By substituting the first and second derivatives back into the equation for $\hat{H}_{ij}$ and applying the weight definition $w(\mathrm{X},L^{(k)})$, we further have:
+\begin{equation}
+\begin{split}
+\hat{H}_{ij} =& \sum_{k=1}^K w(\mathrm{X}, L^{(k)})\Big[\frac{\partial^2 \ln p(\mathrm{X}|L^{(k)})}{\partial X_i \partial X_j}\Big] \\&+ \Bigg[ \sum_{k=1}^K w(\mathrm{X},L^{(k)})\Big(\frac{\partial \ln p(\mathrm{X}|L^{(k)})}{\partial X_i}\frac{\partial \ln p(\mathrm{X}|L^{(k)})}{\partial X_j}\Big) - \Big(\sum_{k=1}^K w(\mathrm{X},L^{(k)})\frac{\partial \ln p(\mathrm{X}|L^{(k)})}{\partial X_i}\Big)\Big(\sum_{m=1}^K w(\mathrm{X},L^{(m)})\frac{\partial \ln p(\mathrm{X}|L^{(m)})}{\partial X_j}\Big) \Bigg].
+\end{split}
+\end{equation}
+Since $X_i\in A$ and $X_j\in B$ , and $A  \perp\!\!\!\perp B |\mathrm{L}^{(k)}$, the cross-derivative is exactly zero:
+\begin{equation}
+    \sum_{k=1}^K w(\mathrm{X}, L^{(k)})\Big[\frac{\partial^2 \ln p(\mathrm{X}|L^{(k)})}{\partial X_i \partial X_j}\Big] = \mathbf{0}
+\end{equation}
+Finally, we have
+\begin{equation}
+% \smal
+\label{equ:h_ij}
+\hat{H}_{ij} = \sum_{k=1}^K w(\mathrm{X}, L^{(k)})\Bigg(\Big(\frac{\partial \ln p(\mathrm{X}|\mathrm{L}^{(k)})}{\partial X_i}-
+\sum_{m=1}^K w(\mathrm{X},L^{(m)})\frac{\partial \ln p(\mathrm{X}|\mathrm{L}^{(m)})}{\partial X_i}\Big)\Big(\frac{\partial \ln p(\mathrm{X}|\mathrm{L}^{(k)})}{\partial X_j}-\sum_{m=1}^K w(\mathrm{X},L^{(m)})\frac{\partial \ln p(\mathrm{X}|\mathrm{L}^{(m)})}{\partial X_j}\Big)\Bigg),
+\end{equation}
+where $w(\mathrm{X},L^{(k)}) = \frac{p(\mathrm{X}|L^{(k)})}{\sum_{m=1}^Kp(\mathrm{X}|L^{(m)})}$.
+Sequentially, we use Taylor's Formula and have:
+\begin{equation}
+    \frac{\partial \ln p(\mathrm{X}|L^{(k)})}{\partial X_i} = \mathbf{u}_i(X_i) + \mathbf{V}_i(X_i)\mathrm{L}^{(k)} + R_i^{(k)},
+\end{equation}
+where $R_i^{(k)}$ denotes the Taylor remainder term. Therefore, we further have:
+\begin{equation}
+\begin{split}
+&\frac{\partial \ln p(\mathrm{X}|\mathrm{L}^{(k)})}{\partial X_i}-
+\sum_{m=1}^K w(\mathrm{X},L^{(m)})\frac{\partial \ln p(\mathrm{X}|\mathrm{L}^{(m)})}{\partial X_i} \\=& \mathbf{u_i}(X_i) + \mathbf{V}_i(X_i)\mathrm{L}^{(k)} + R_i^{(k) } - \sum_{m=1}^K\Big(w(\mathrm{X},L^{(m)})(\mathbf{u}_i(X_i) + \mathbf{V}_i(X_i)\mathrm{L}^{(m)} + R_i^{(m)})\Big)\\=&\mathbf{V}_i(X_i)\Big(\mathrm{L}^{(k)} - \overline{\mathrm{L}}\Big) + R_i^{(k)} - \overline{R}_i,
+\end{split}
+\end{equation}
+where $\overline{L} = \sum_{m=1}^Kw(\mathrm{X}, L^{(m)})\mathrm{L}^{(m)}$ and $\overline{R}_i = \sum_{m=1}^K w(\mathrm{X},L^{(m)})R_i^{(m)}$. As a result, Equation (\ref{equ:h_ij}) can be:
+\begin{equation}
+% \tiny
+\begin{split}
+\hat{H}_{ij}=& \sum_{k=1}^K w(\mathrm{X}, L^{(k)})\Bigg(\Big(\frac{\partial \ln p(\mathrm{X}|\mathrm{L}^{(k)} )}{\partial X_i}-
+\sum_{m=1}^K w(\mathrm{X},L^{(m)})\frac{\partial \ln p(\mathrm{X}|\mathrm{L}^{(m)} )}{\partial X_i}\Big)\Big(\frac{\partial \ln p(\mathrm{X}|\mathrm{L}^{(k)})}{\partial X_j}-\sum_{m=1}^K w(\mathrm{X},L^{(m)})\frac{\partial \ln p(\mathrm{X}|\mathrm{L}^{(m)})}{\partial X_j}\Big)\Bigg)\\=&\sum_{k=1}^K w(\mathrm{X},L^{(k)}) \Big( \mathbf{V}_i(X_i)(L^{(k)} - \overline{\mathrm{L}}) + (R_i^{(k)} - \overline{R}_i) \Big) \Big( \mathbf{V}_j(X_j)(L^{(k)} - \overline{\mathrm{L}}) + (R_j^{(k)} - \overline{R}_j) \Big)\\=&\sum_{k=1}^K w(\mathrm{X},L^{(k)}) \Bigg(\mathbf{V}_i(X_i)  (L^{(k)} - \overline{\mathrm{L}})(L^{(k)} - \overline{\mathrm{L}})^{\top} \mathbf{V}_j(X_j)^{\top}
+ + \mathbf{V}_i(X_i) (L^{(k)} - \overline{\mathrm{L}})(R_j^{(k)} - \overline{R}_j) \
+ \\&\quad\quad\quad\quad\quad\quad\quad\quad+ \mathbf{V}_j(X_j) (L^{(k)} - \overline{\mathrm{L}})(R_i^{(k)} - \overline{R}_i) \
+ + (R_i^{(k)} - \overline{R}_i)(R_j^{(k)} - \overline{R}_j) \Bigg)\\=&\mathbf{V}_i(X_i)\hat{\operatorname{Cov}}(\mathrm{L},\mathrm{L})\mathbf{V}_j(X_j)^{\top}
++\mathbf{V}_i(X_i)\hat{\operatorname{Cov}}(\mathrm{L},R_j)
++\hat{\operatorname{Cov}}(R_i,\mathrm{L})\mathbf{V}_j(X_j)^{\top}
++\hat{\operatorname{Cov}}(R_i,R_j).
+\end{split}
+\end{equation}
+And we further have:
+\begin{equation}
+    \hat{H}_{A,B} = \mathbf{V}_A(A)\hat{\text{Cov}}\Big(\mathrm{L},\mathrm{L}\Big)\mathbf{V}_B(B)^{\top} + \mathbf{V}_A\hat{\text{Cov}}\Big(\mathrm{L},R_B\Big) + \hat{\text{Cov}}\Big(R_A, \mathrm{L}\Big)\mathbf{V}_B^{\top} + \hat{\text{Cov}}\Big(R_A,R_B\Big).
+\end{equation}
+So we can formulate the error term between the theoretical cross-Hessian and the empirical cross-Hessian as:
+\begin{equation}
+\begin{split}
+    E = \hat{H}_{A,B} - H_{A,B} = &\underbrace{\mathbf{V}_A(A)\Bigg(\hat{\text{Cov}}\Big(\mathrm{L},\mathrm{L}\Big) - \text{Cov}\Big(\mathrm{L},\mathrm{L}\Big)\Bigg)\mathbf{V}_B(B)^{\top}}_{E_{\text{MC}}} + \\ &\underbrace{\mathbf{V}_A\hat{\text{Cov}}\Big(\mathrm{L},R_B\Big) + \hat{\text{Cov}}\Big(R_A,\mathrm{L}\Big)\mathbf{V}_B^{\top} + \hat{\text{Cov}}\Big(R_A,R_B\Big)}_{E_{\text{Taylor}}},
+\end{split}
+\end{equation}
+where $E_{\text{MC}}$ denotes the Monte-Carlo estimation error and $E_{\text{Taylor}}$ denotes the Taylor truncation error.
+
+\textbf{Step2: Bounding the Non-linear Truncation Error.}
+According to the Taylor formula, the remainder term can be denoted as:
+\begin{equation}
+\label{equ:23}
+\begin{split}
+    R_i^{(k)} =& s_i(X_i, \mathrm{L}^{(k)}) - \Big( \mathbf{u}_i(X_i) + \mathbf{V}_i(X_i)\mathrm{L}^{(k)} \Big)\\=& s_i(X_i, \mathrm{L}^{(k)}) - \Big( s_i(X_i, \dot{\mathrm{L}}) - \mathbf{V}_i(X_i)\dot{\mathrm{L}} + \mathbf{V}_i(X_i)\mathrm{L}^{(k)} \Big)\\=&s_i(X_i, \mathrm{L}^{(k)}) - s_i(X_i, \dot{\mathrm{L}}) - \mathbf{V}_i(X_i)(\mathrm{L}^{(k)} - \dot{\mathrm{L}})\\=&s_i(X_i, \mathrm{L}^{(k)}) - s_i(X_i, \dot{\mathrm{L}}) - \frac{\partial s_i(X_i, \dot{\mathrm{L}})}{\partial \mathrm{L}}(\mathrm{L}^{(k)} - \dot{\mathrm{L}}).
+\end{split}
+\end{equation}
+According to the fundamental theorem of calculus, we further have:
+\begin{equation}
+\begin{split}
+    s_i(X_i, \mathrm{L}^{(k)}) - s_i(X_i, \dot{\mathrm{L}}) =& \int_{\dot{\mathrm{L}}}^{\mathrm{L}^{(k)}}\frac{\partial s_i(X_i, l)}{\partial \mathrm{L}}d l\\
+    \frac{\partial s_i(X_i, \dot{\mathrm{L}})}{\partial \mathrm{L}}(\mathrm{L}^{(k)} - \dot{\mathrm{L}}) =& \frac{\partial s_i(X_i, \dot{\mathrm{L}})}{\partial \mathrm{L}}\int_{\dot{\mathrm{L}}}^{\mathrm{L}^{(k)}} 1 d l =\int_{\dot{\mathrm{L}}}^{\mathrm{L}^{(k)}} \frac{\partial s_i(X_i, \dot{\mathrm{L}})}{\partial \mathrm{L}} d l.
+\end{split}
+\end{equation}
+Therefore, Equation (\ref{equ:23}) can be rewritten as follows:
+\begin{equation}
+    R_i^{(k)} = \int_{\dot{\mathrm{L}}}^{\mathrm{L}^{(k)}}\frac{\partial s_i(X_i, l)}{\partial \mathrm{L}}d l - \int_{\dot{\mathrm{L}}}^{\mathrm{L}^{(k)}} \frac{\partial s_i(X_i, \dot{\mathrm{L}})}{\partial \mathrm{L}} d l = \int_{\dot{\mathrm{L}}}^{\mathrm{L}^{(k)}} \Big(\frac{\partial s_i(X_i, l)}{\partial \mathrm{L}} - \frac{\partial s_i(X_i, \dot{\mathrm{L}})}{\partial \mathrm{L}} \Big)dl.
+\end{equation}
+Sequentially, we take the absolute value of both sides of the aforementioned equation. To be rigorous with vector integrals, we use the Cauchy–Schwarz inequality and represent the magnitude using the $L_2$ norm:
+\begin{equation}
+|R_i^{(k)}| = \Bigg|\int_{\dot{\mathbf{L}}}^{\mathbf{L}^{(k)}} \Big(\frac{\partial s_i(X_i, l)}{\partial \mathbf{L}} - \frac{\partial s_i(X_i, \dot{\mathbf{L}})}{\partial \mathbf{L}} \Big)d l\Bigg| \leq \int_{\dot{\mathbf{L}}}^{\mathbf{L}^{(k)}}\Big\| \frac{\partial s_i(X_i, l)}{\partial \mathbf{L}} - \frac{\partial s_i(X_i, \dot{\mathbf{L}})}{\partial \mathbf{L}} \Big\|_2 \|d l\|_2.
+\end{equation}
+Sequentially, we further use the fundamental theorem of calculus and have:
+\begin{equation}
+    \frac{\partial s_i(X_i, l)}{\partial \mathbf{L}} - \frac{\partial s_i(X_i, \dot{\mathbf{L}})}{\partial \mathbf{L}} = \int^{l}_{\dot{\mathbf{L}}}\frac{\partial^2 s_i(X_i,l')}{(\partial L)^2}dl'.
+\end{equation}
+Moreover, by using the Triangle Inequality and assumption A5, we further have:
+\begin{equation}
+\begin{split}
+    \Big\|\frac{\partial^2 s_i(X_i,l')}{(\partial L)^2}\Big\|_2 &= \Big\|\frac{\partial^2 s_i(X_i,l')}{(\partial L)^2} - \frac{\partial^2 s_i(X_i,\dot{\mathbf{L}})}{(\partial L)^2}+\frac{\partial^2 s_i(X_i,\dot{\mathbf{L}})}{(\partial L)^2}\Big\|_2 \\&\leq \Big\|\frac{\partial^2 s_i(X_i,l')}{(\partial L)^2} - \frac{\partial^2 s_i(X_i,\dot{\mathbf{L}})}{(\partial L)^2}\Big\|_2 + \Big\|\frac{\partial^2 s_i(X_i,\dot{\mathbf{L}})}{(\partial L)^2}\Big\|_2 \\&= M_i\|l'-\dot{\mathbf{L}}\|_2 + \kappa_i.
+\end{split}
+\end{equation}
+As a result, we let $\phi = ||l' - \dot{\mathbf{L}}||_2$ and have
+\begin{equation}
+\begin{split}
+    \Big\| \frac{\partial s_i(X_i, l)}{\partial \mathbf{L}} - \frac{\partial s_i(X_i, \dot{\mathbf{L}})}{\partial \mathbf{L}} \Big\|_2 = \Big\|\int_{\dot{\mathbf{L}}}^{l}\frac{\partial^2 s_i(X_i,l')}{(\partial \mathbf{L})^2}dl'\Big\|_2 &\leq  \int^{{l}}_{\dot{\mathbf{L}}} \Big\| \nabla^2_{\mathbf{L}} s_i(X_i,{l}') \Big\|_2 \|d{l}'\|_2 \\
+    &\leq \int_0^{\|{l} - \dot{\mathbf{L}}\|_2} (M_i \phi + \kappa_i) d\phi \\
+    &= \frac{1}{2} M_i \|{l} - \dot{\mathbf{L}}\|_2^2 + \kappa_i \|{l} - \dot{\mathbf{L}}\|_2.
+\end{split}   
+\end{equation}
+Sequentially, we substitute this bounded gradient difference into the outer integral for $|R_i^{(k)}|$. Similarly, we parameterize the outer integration path using the distance $\psi = \|\mathbf{l} - \dot{\mathbf{L}}\|_2$, and have:
+\begin{equation}
+    \begin{split}
+    |R_i^{(k)}| &\leq \Bigg| \int_{\dot{\mathbf{L}}}^{\mathbf{L}^{(k)}} \Big( \frac{1}{2} M_i \|l - \dot{\mathbf{L}}\|_2^2 + \kappa_i \|l - \dot{\mathbf{L}}\|_2 \Big) \|d l\|_2 \Bigg| \\
+    &\leq \int_0^{\|\mathbf{L}^{(k)} - \dot{\mathbf{L}}\|_2} \Big( \frac{1}{2} M_i \psi^2 + \kappa_i \psi \Big) d\psi \\
+    &= \Big( \frac{1}{6} M_i \psi^3 + \frac{1}{2} \kappa_i \psi^2 \Big) \Bigg|_0^{\|\mathbf{L}^{(k)} - \dot{\mathbf{L}}\|_2} \\
+    &= \frac{1}{6} M_i \|\mathbf{L}^{(k)} - \dot{\mathbf{L}}\|_2^3 + \frac{1}{2} \kappa_i \|\mathbf{L}^{(k)} - \dot{\mathbf{L}}\|_2^2.
+\end{split}
+\end{equation}
+Finally, according to Assumption A6, the samples $\mathbf{L}^{(k)}$ are bounded within a local vicinity of radius $\delta$, ensuring that $\|\mathbf{L}^{(k)} - \dot{\mathbf{L}}\|_2 \leq \delta$. Thus, the remainder is strictly bounded by:
+\begin{equation}
+    |R_i^{(k)}| \leq \frac{1}{6} M_i \delta^3 + \frac{1}{2} \kappa_i \delta^2 = \frac{\delta^2}{2} \Big( \kappa_i + \frac{1}{3} M_i \delta \Big).
+\end{equation}
+By defining $\tilde{C}_i = \kappa_i + \frac{1}{3} M_i \delta$, we establish:
+\begin{equation}
+\label{equ:40}
+    |R_i^{(k)}| \leq \tilde{C}_i \frac{\delta^2}{2}.
+\end{equation}
+Then we further bound each term of the Taylor truncation error. Specifically, we let $\mathbb{d}\in \mathbb{R}^{n \times 1}$ is a n-dimensional unit vector in any direction, so the projection variance of the covariance matrix $\hat{\text{Cov}}(\mathrm{L},\mathrm{L})$ in this direction is:
+\begin{equation}
+    \mathbf{d}^{\top}\hat{\text{Cov}}_{\mathbf{L}|\mathbf{X}}(\mathrm{L},\mathrm{L})\mathbf{d} = \hat{\text{Cov}}_{\mathbf{L}|\mathbf{X}}(\mathbf{d}^{\top}\mathrm{L},\mathrm{L}\mathbf{d})=\hat{\text{Var}}(\mathbf{d}^{\top}\mathrm{L}),
+\end{equation}
+where $\mathbf{d}^{\top}\mathrm{L}\in\mathbb{R}$ represents the projection of the latent variable $\mathrm{L}$ onto the direction $\mathbf{d}$. Since all $\mathrm{L}^{(k)}$ are confined within a sphere of radius $\delta$, the maximum distance between any two points in space does not exceed $2\delta$. Therefore, on the one-dimensional projection $\mathbf{d}^T\mathrm{L}^{(k)}$, the maximum length of the interval of values for the random variable is also $2\delta$. According to Popoviciu’s Inequality (As shown in Lemma \ref{lemma:popo}), we have:
+\begin{equation}
+    \mathbf{d}^{\top}\hat{\text{Cov}}_{\mathbf{L}|\mathbf{X}}(\mathrm{L},\mathrm{L})\mathbf{d} \leq \frac{(2\delta)^2}{4} = \delta^2
+\end{equation}
+Since the spectral norm of $\hat{\text{Cov}}(\mathrm{L},\mathrm{L})$ equals to its maximum eigenvalue, by using the Rayleigh-Ritz theorem (As shown in Lemma \ref{lemma:ray}), we have:
+\begin{equation}
+    ||\hat{\text{Cov}}(\mathrm{L},\mathrm{L})||_2 = \lambda_{\text{max}}(\hat{\text{Cov}}(\mathrm{L},\mathrm{L})) = \max_{||d||=1}\frac{\mathbf{d}^{\top}\hat{\text{Cov}}(\mathrm{L},\mathrm{L})\mathbf{d}}{\mathbf{d}^{\top}\mathbf{d}}\leq \delta^2.
+\end{equation}
+
+Then we further bound $\hat{\text{Cov}}(R_A, R_B)$. By using the Cauchy-Schwarz inequality for vectors, we have:
+\begin{equation}
+\begin{split}
+    |\hat{\text{Cov}}(R_i, R_j)|^2 &= \left| \sum_{k=1}^K w_k (R_i^{(k)} - \overline{R}_i)(R_j^{(k)} - \overline{R}_j) \right|^2 = \left| \sum_{k=1}^K \Big(\sqrt{w_k}(R_i^{(k)} - \overline{R}_i)\Big) \Big(\sqrt{w_k}(R_j^{(k)} - \overline{R}_j)\Big) \right|^2\\ &\leq  \left( \sum_{k=1}^K \Big(\sqrt{w_k}(R_i^{(k)} - \overline{R}_i)\Big)^2 \right) \left( \sum_{k=1}^K \Big(\sqrt{w_k}(R_j^{(k)} - \overline{R}_j)\Big)^2 \right) = \hat{\text{Var}}(R_i) \hat{\text{Var}}(R_j) = \hat{\sigma}_{R_i}^2 \hat{\sigma}_{R_j}^2,
+\end{split}
+\end{equation}
+implying
+\begin{equation}
+\label{equ:36}
+    |\hat{\text{Cov}}(R_i, R_j)| \leq \hat{\sigma}_{R_i} \hat{\sigma}_{R_j}.
+\end{equation}
+Moreover, we have:
+\begin{equation}
+    \hat{\sigma}_{R_i}^2 = \sum_{k=1}^K w_k(R_i^{(k)} - \overline{R}_i)^2 \leq \sum_{k=1}^K w_k(R_i^{(k)})^2 \leq \sum_{k=1}^K w_k(\max_{k}|R_i^{(k)}|)^2 = (\max_{k}|R_i^{(k)}|)^2,
+\end{equation}
+implying $\hat{\sigma}_{R_i} \leq \max_{k}|R_i^{(k)}|$. By further combining Equation (\ref{equ:40}), we have:
+\begin{equation}
+\label{equ:38}
+    \hat{\sigma}_{R_i}\leq \tilde{C_i}\frac{\delta^2}{2}.
+\end{equation}
+Similarly, we also have:
+\begin{equation}
+\label{equ:39}
+    \hat{\sigma}_{R_j}\leq \tilde{C_j}\frac{\delta^2}{2}.
+\end{equation}
+By combining Equations (\ref{equ:36}), (\ref{equ:38}), and (\ref{equ:39}), we have:
+\begin{equation}
+    |\hat{\text{Cov}}(R_i, R_j)| \leq \hat{\sigma}_{R_i} \hat{\sigma}_{R_j} \leq (\tilde{C_i} \delta^2)(\tilde{C_j} \delta^2) = \tilde{C_i} \tilde{C_j} \frac{\delta^4}{4}.
+\end{equation}
+Then, we use Lemma \ref{equ:f_norm} and have:
+\begin{equation}
+    ||\hat{\text{Cov}}(R_A, R_B)||_2\leq ||\hat{\text{Cov}}(R_A, R_B)||_F = \sqrt{\sum_{i=1}^{|A|}\sum_{j=1}^{|B|}\hat{\text{Cov}}(R_i, R_j)^2} \leq \frac{\delta^4}{4}\sqrt{\sum_{i=1}^{|A|}\tilde{C_i}^2\sum_{j=1}^{|B|} \tilde{C_j}^2 } = \frac{\delta^4}{4}||\tilde{C}_A||_2||\tilde{C}_B||_2.
+\end{equation}
+We further bound $\hat{\text{Cov}}(\mathrm{L},R_A)$ and $\hat{\text{Cov}}(\mathrm{L},R_B)$. According to the definition of the Frobenius norm, we have:
+\begin{equation}
+\label{equ:cov_L_RA_F} ||\hat{\text{Cov}}(\mathrm{L}, R_A)||_F = \sqrt{ \sum_{i=1}^{m_A} ||\hat{\text{Cov}}(\mathrm{L}, R_i)||_2^2 }
+.\end{equation}
+Moreover, for the column vector $\hat{\text{Cov}}(\mathrm{L}, R_i) \in \mathbb{R}^{n \times 1}$, we can express its $L_2$ norm via its dual representation (i.e., its maximum projection onto a unit vector $\mathbf{d} \in \mathbb{R}^{n \times 1}$):
+\begin{equation} 
+||\hat{\text{Cov}}(\mathrm{L}, R_i)||_2 = \max_{||\mathbf{d}||_2=1} \mathbf{d}^\top \hat{\text{Cov}}(\mathrm{L}, R_i) = \max_{||\mathbf{d}||_2=1} \hat{\text{Cov}}(\mathbf{d}^\top\mathrm{L}, R_i),
+\end{equation}
+where $\mathbf{d}\in \mathbb{R}^{n\times 1} $. By using the Cauchy-Schwarz inequality for vectors, we have:
+\begin{equation}
+\begin{split}
+|\hat{\text{Cov}}(\mathbf{d}^{\top}\mathrm{L}, R_i)|^2 =& \left|\sum_{k=1}^K w_k(\mathbf{d}^{\top}L^{(k)} - \overline{\mathbf{d}^{\top}\mathrm{L}})(R_i^{(k)} - \overline{R}_i)\right|^2 = \left|\sum_{k=1}^K \Big(\sqrt{w_k}(\mathbf{d}^{\top}L^{(k)} - \overline{\mathbf{d}^{\top}\mathrm{L}})\Big)\Big(\sqrt{w_k}(R_i^{(k)} - \overline{R}_i)\Big)\right|^2\\\leq& \Bigg(\sum_{k=1}^K\Big(\sqrt{w_k}(\mathbf{d}^{\top}L^{(k)} - \overline{\mathbf{d}^{\top}\mathrm{L}})\Big)^2\Bigg)\Bigg(\sum_{k=1}^K\Big(\sqrt{w_k}(R_i^{(k)} - \overline{R}_i)\Big)^2\Bigg) = \sigma_{\mathbf{d}^{\top}\mathrm{L}}^2\sigma_{R_i}^2,
+\end{split}
+\end{equation}
+implying:
+\begin{equation}
+    \hat{\text{Cov}}(\mathbf{d}^{\top}\mathrm{L}, R_i)\leq \sigma_{\mathbf{d}^{\top}\mathrm{L}}\sigma_{R_i}.
+\end{equation}
+By leveraging Popoviciu’s Inequality (As shown in Lemma \ref{lemma:popo}), we have:
+\begin{equation}
+    \hat{\sigma}_{\mathbf{d}^\top\mathrm{L}} = \sqrt{\mathbf{d}^\top\hat{\text{Cov}}(\mathrm{L},\mathrm{L})\mathbf{d}} \leq \delta.
+\end{equation}
+By combining Equation (\ref{equ:38}), we have:
+\begin{equation}
+    \hat{\text{Cov}}(\mathbf{d}^{\top}\mathrm{L}, R_i)\leq \tilde{C_i}\frac{\delta^3}{2}.
+\end{equation}
+We further leverage Lemma \ref{equ:f_norm} and have:
+\begin{equation} \begin{split} 
+||\hat{\text{Cov}}(\mathrm{L}, R_B)||_2 &\leq ||\hat{\text{Cov}}(\mathrm{L}, R_B)||_F = \sqrt{ \sum_{i=1}^{m_B} ||\hat{\text{Cov}}(\mathrm{L}, R_i)||^2_2 } \leq \sqrt{ \sum_{i=1}^{m_B} \left( \tilde{C_i} \frac{\delta^3}{2} \right)^2 } = \frac{\delta^3}{2} \sqrt{ \sum_{i=1}^{m_B} \tilde{C_i}^2 } = \frac{\delta^3}{2} ||\tilde{C}_B||_2.
+\end{split} \end{equation}
+Similarly, we have:
+\begin{equation}
+    ||\hat{\text{Cov}}(R_A,\mathrm{L})||_2 \leq \frac{\delta^3}{2} ||\tilde{C}_A||_2
+\end{equation}
+\textbf{Step 3: Bounding the Total Estimation Error $E$.}
+We are now ready to establish the upper bound for the spectral norm of the total estimation error matrix $E = E_{\text{MC}} + E_{\text{Taylor}}$. By applying the triangle inequality and the sub-multiplicativity of the spectral norm ($||AB||_2 \leq ||A||_2 ||B||_2$), the norm of the Taylor truncation error $E_{\text{Taylor}}$ can be bounded as follows:
+\begin{equation}\begin{split}
+||E_{\text{Taylor}}||_2 &= ||\mathbf{V}_A\hat{\text{Cov}}\Big(\mathrm{L},R_B\Big) + \hat{\text{Cov}}\Big(R_A,\mathrm{L}\Big)\mathbf{V}_B^{\top} + \hat{\text{Cov}}\Big(R_A,R_B\Big)||_2 \\&\leq ||\mathbf{V}_A||_2 ||\hat{\text{Cov}}(\mathrm{L},R_B)||_2 + ||\hat{\text{Cov}}(R_A,\mathrm{L})||_2 ||\mathbf{V}_B||_2 + ||\hat{\text{Cov}}(R_A,R_B)||_2.
+\end{split}
+\end{equation}
+By substituting the bounds derived in Step 2 into the aforementioned inequality, we have:
+\begin{equation}
+\label{equ:bound_E_Taylor}
+||E_{\text{Taylor}}||_2 \leq \frac{\delta^3}{2} \Big( ||\mathbf{V}_A||_2 ||\tilde{C}_B||_2 + ||\mathbf{V}_B||_2 ||\tilde{C}_A||_2 \Big) + \frac{\delta^4}{4} ||\tilde{C}_A||_2 ||\tilde{C}_B||_2.
+\end{equation}
+
+% For the Monte-Carlo estimation error $E_{\text{MC}}$, we can use Lemma \ref{lemma:cov_bound} and have:
+% \begin{equation}
+% \label{equ:bound_E_MC}
+% ||E_{\text{MC}}||_2 = ||\mathbf{V}_A \Big( \hat{\text{Cov}}(\mathrm{L},\mathrm{L}) - \text{Cov}(\mathrm{L},\mathrm{L}) \Big) \mathbf{V}_B^{\top} ||_2 \leq ||\mathbf{V}_A||_2 ||\mathbf{V}_B||_2 \cdot \Big(\sqrt{\frac{8D||{\text{Cov}}(\mathrm{L},\mathrm{L})||_2\ln(2n/\eta)}{K}} + \frac{8D\ln(2n/\eta)}{3K}\Big),
+% \end{equation}
+% where $D$ is a constant.
+% For the Monte-Carlo estimation error $E_{\text{MC}}$, we invoke Lemma \ref{lemma:cov_bound}. According to Assumption A4, the latent samples are bounded within a local vicinity of radius $\delta$, ensuring that the maximum $L_2$ norm of the centered samples is strictly bounded by $2\delta$. Consequently, we can set the maximum variance parameter in Lemma \ref{lemma:cov_bound} exactly as $B = (2\delta)^2 = 4\delta^2$. By applying the sub-multiplicativity of the spectral norm, we obtain:
+% \begin{equation}
+% \label{equ:bound_E_MC}
+% \begin{aligned}
+% ||E_{\text{MC}}||_2 &= \Big|\Big|\mathbf{V}_A \Big( \hat{\text{Cov}}(\mathbf{L},\mathbf{L}) - \text{Cov}(\mathbf{L},\mathbf{L}) \Big) \mathbf{V}_B^{\top} \Big|\Big|_2 \\
+% &\leq ||\mathbf{V}_A||_2 ||\mathbf{V}_B^{\top}||_2 \cdot \Big|\Big|\hat{\text{Cov}}(\mathbf{L},\mathbf{L}) - \text{Cov}(\mathbf{L},\mathbf{L})\Big|\Big|_2 \\
+% &\leq ||\mathbf{V}_A||_2 ||\mathbf{V}_B||_2 \cdot \Bigg(\sqrt{\frac{32\delta^2||\text{Cov}(\mathbf{L},\mathbf{L})||_2\ln(2n/\eta)}{K}} + \frac{32\delta^2\ln(2n/\eta)}{3K}\Bigg).
+% \end{aligned}
+% \end{equation}
+
+% For the Monte-Carlo estimation error \(E_{\mathrm{MC}}\), we can use the results on Monte-Carlo covariance estimation in the spectral norm under bounded support \citep[Example 1.6.3]{tropp2015introduction}, with probability at least $1-\eta$,
+% \begin{equation}
+%     \left\|\hat{\operatorname{Cov}}(L,L)-\operatorname{Cov}(L,L)\right\|_2
+% \le \varepsilon_{\mathrm{MC}}(K,\eta),
+% \end{equation}
+% where \(\varepsilon_{\mathrm{MC}}(K,\eta)\to 0\) as \(K\to\infty\).
+% Hence, by sub-multiplicativity of the spectral norm,
+% \begin{equation}
+% \label{equ:bound_E_MC}
+%     \|E_{\mathrm{MC}}\|_2
+% \le
+% \|V_A\|_2\|V_B\|_2\,\varepsilon_{\mathrm{MC}}(K,\eta).
+% \end{equation}
+
+For the Monte-Carlo estimation error \(E_{MC}\), we assume that the weighted covariance estimator is consistent, following the standard high-level treatment of simulation-based estimators and Monte-Carlo approximations \cite{geweke1989bayesian,newey1994large}. Specifically, for any confidence level
+\(\eta \in (0,1)\), there exists a deterministic function
+\(\varepsilon_{MC}(K,\eta)\) such that
+\begin{equation}
+    \left\|\widehat{\operatorname{Cov}}(L,L)-\operatorname{Cov}(L,L)\right\|_2
+\le \varepsilon_{MC}(K,\eta)
+\end{equation}
+with probability at least \(1-\eta\), where $\varepsilon_{MC}(K,\eta)\to 0 \qquad \text{as } K\to\infty.$ Hence,
+\begin{equation}
+    \|E_{MC}\|_2 \le \|V_A\|_2\|V_B\|_2\,\varepsilon_{MC}(K,\eta).
+\end{equation}
+
+Combining Equation (\ref{equ:bound_E_Taylor}) with the Monte-Carlo bound above, with probability at least $1 - \eta$, the spectral norm of the total error matrix $E$ is strictly bounded by a threshold $\alpha$:
+\begin{equation}
+||E||_2 \leq ||E_{\text{MC}}||_2 + ||E_{\text{Taylor}}||_2 \leq \alpha,\end{equation}where the threshold $\alpha$ is explicitly defined as:
+\begin{equation}
+\begin{split}
+    \alpha \triangleq \|V_A\|_2\|V_B\|_2\,\varepsilon_{\mathrm{MC}}(K,\eta) + \frac{\delta^3}{2} \Big( ||\mathbf{V}_A||_2 ||\tilde{C}_B||_2 + ||\mathbf{V}_B||_2 ||\tilde{C}_A||_2 \Big) + \frac{\delta^4}{4} ||\tilde{C}_A||_2 ||\tilde{C}_B||_2.
+\end{split}
+\end{equation}
+\end{proof}
+
+\subsection{Proof of Theorem 4}
+
+\begin{lemma}
+\label{lemma:weyl}
+\textbf{Weyl's Perturbation Theorem for Singular Values}
+Let $A, B \in \mathbb{R}^{m \times n}$ be any two matrices, and let their respective singular values be sorted in descending order such that $\psi_1(A) \geq \psi_2(A) \geq \dots \geq \psi_{\min(m,n)}(A) \geq 0$, and similarly for $B$. Then, for all indices $i \in \{1, 2, \dots, \min(m,n)\}$, the absolute difference between their $i$-th singular values is bounded by the spectral norm of their difference:
+\begin{equation}
+    |\psi_i(A) - \psi_i(B)| \leq \|A - B\|_2,
+\end{equation}
+where $\|\cdot\|_2$ denotes the matrix spectral norm, corresponding to the largest singular value.
+\end{lemma}
+
+
+% \begin{theorem}
+% \textbf{(Empirical Rank Identifiability of Latent Dimension)}. Let $\hat{H}_{A,B}$ be the empirical cross-Hessian matrix between observed subsets $A$ and $B$. Under the local linearity assumption, the error matrix $E = \hat{H}_{A,B} - H^{A,B}$ is bounded by $\|E\|_2 \leq \alpha$ with probability at least $1 - \eta$. Then, with probability at least $1 - \eta$, the singular values of $\hat{H}_{A,B}$ satisfy:
+% \begin{equation}
+% \begin{split}
+%     \textbf{Noise Thresholding: } &\sigma_{n+1}(\hat{H}_{A,B}) \leq \alpha
+%     % \textbf{Signal Preservation: } &\sigma_n(\hat{H}_{A,B}) > \alpha
+% \end{split}
+% \end{equation}
+% Consequently, applying the hard-thresholding operator $\text{SVD}_{\alpha}(\cdot)$ yields a truncated matrix $\hat{H}^{\text{trunc}}_{A,B}$ that strictly satisfies $\text{Rank}(\hat{H}^{\text{trunc}}_{A,B}) = n$.
+% \end{theorem}
+% \begin{proof}
+% % Step 1: The Exact Rank of the Ideal Matrix $H^*_{A,B}$.
+
+% % By Fisher's Identity, the true cross-Hessian matrix between sets $A$ and $B$ corresponds to the marginal cross-covariance of their score functions: $H^*_{A,B} = \text{Cov}(s_A, s_B)$.Due to the conditional independence $A \perp\!\!\!\perp B \mid \mathrm{L}$, the score functions are conditionally uncorrelated. Thus, the marginal cross-covariance is driven entirely by the latent variable $\mathrm{L}$. Substituting the perfect local linear approximations, the ideal cross-Hessian factors exactly as:$$H^*_{A,B} = \mathbf{V}_A \Sigma_{\mathrm{L}} \mathbf{V}_B^T,$$
+
+% According to Theorem A1, we have:
+% \begin{equation}
+% \begin{split}
+%     \text{Rank}(H_{A,B}) = \text{Rank}\Big(\mathbf{V}_A(A)\text{Cov}\Big(\mathrm{L},\mathrm{L}\Big)\mathbf{V}_B(B)^{\top}\Big)=n
+% \end{split}
+% \end{equation}
+
+
+% Therefore, the singular value spectrum of the ideal matrix strictly satisfies:
+% \begin{equation}
+%     \psi_1(H_{A,B}) \geq \dots \geq \psi_n(H_{A,B}) > 0 \quad \text{and} \quad \psi_{n+1}(H_{A,B}) = \psi_{n+2}(H_{A,B}) = \dots = 0.
+% \end{equation}
+% The empirical cross-Hessian is subject to finite-sample estimation variance and non-linear truncation errors. We model this formally as an additive perturbation to the ideal matrix: $\hat{H}_{A,B} = H_{A,B} + E$, where $E$ is the error.
+
+% To establish the relationship between the singular value spectra of $\hat{H}_{A,B}$ and $H_{A,B}$, we invoke Weyl's Perturbation Theorem for Singular Values (As shown in Lemma \ref{lemma:weyl}). For any two matrices of the same dimensions, Weyl's inequality guarantees that the deviation of their $k$-th singular values is bounded by the spectral norm ($L_2$ norm) of their difference. Setting $k = n+1$, we have:
+% \begin{equation}
+%     |\psi_{n+1}(\hat{H}_{A,B}) - \psi_{n+1}(H_{A,B})| \leq \|\hat{H}_{A,B} - H_{A,B}\|_2 = \|E\|_2.
+% \end{equation}
+% Since the ideal matrix $H_{A,B}$ has an exact rank of $n$. By the fundamental definition of matrix rank, all singular values beyond the $n$-th index are strictly zero. Therefore, we substitute $\psi_{n+1}(H_{A,B}) = 0$ into the inequality:
+% \begin{equation}
+%     |\psi_{n+1}(\hat{H}_{A,B}) - 0| \leq \|E\|_2.
+% \end{equation}
+% By definition, singular values are constrained to be non-negative real numbers (i.e., $\psi \geq 0$). Thus, the absolute value operation is redundant and can be dropped, simplifying the relation to a direct upper bound on the empirical noise singular value:
+% \begin{equation}
+%     \psi_{n+1}(\hat{H}_{A,B}) \leq \|E\|_2\leq \alpha.
+% \end{equation}
+
+% \end{proof}
+
+% \begin{theorem}[Empirical Rank Identifiability]
+% Let \(\hat H_{A,B}\) be the empirical cross-Hessian matrix and
+% \(H_{A,B}\) the ideal rank-\(n\) matrix. Assume that, with probability
+% at least \(1-\eta\),
+% \begin{equation}
+%     \|\hat H_{A,B}-H_{A,B}\|_2 \le \alpha,
+% \end{equation}
+% and that the \(n\)-th singular value of the ideal matrix satisfies
+% \begin{equation}
+%     \sigma_n(H_{A,B}) > 2\alpha.
+% \end{equation}
+% Then, with probability at least \(1-\eta\),
+% \begin{equation}
+%     \operatorname{rank}\!\big(\mathrm{SVD}_{\alpha}(\hat H_{A,B})\big)=n.
+% \end{equation}
+% \end{theorem}
+\begin{theorem}
+[Identifiability of Latent Dimensions under Empirical Cross-Hessian]
+% \label{the:empirical_rank_id}
+Under the assumptions of Theorem \ref{thm:latent-dimension}, let \(\alpha\) be the error threshold
+such that, with probability at least \(1-\eta\), $\|\hat{\mathbf{H}}_{A,B}-\mathbf{H}_{A,B}\|_2 \le \alpha.$ Assume in addition that the \(n\)-th singular value of the ideal matrix satisfies $ \sigma_n(\mathbf{H}_{A,B}) > 2\alpha.$
+Then, let \(\mathrm{SVD}_\alpha(\cdot)\) denote the hard-thresholded matrix obtained by
+retaining only singular values strictly larger than \(\alpha\), with probability at least \(1-\eta\),
+\begin{equation}
+\small
+    \operatorname{rank}\!\big(\mathrm{SVD}_{\alpha}(\hat{\mathbf{H}}_{A,B})\big)=n.
+\end{equation}
+
+\end{theorem}
+\begin{proof}
+By Weyl's inequality, for every \(i\),
+\begin{equation}
+    |\sigma_i(\hat H_{A,B})-\sigma_i(H_{A,B})|
+\le \|\hat H_{A,B}-H_{A,B}\|_2
+\le \alpha.
+\end{equation}
+Since \(H_{A,B}\) has exact rank \(n\), we have
+\begin{equation}
+    \sigma_{n+1}(H_{A,B})=0.
+\end{equation}
+Hence,
+\begin{equation}
+    \sigma_{n+1}(\hat H_{A,B})\le \alpha.
+\end{equation}
+
+Moreover, by Weyl's inequality, we also have:
+\begin{equation}
+    |\sigma_n(\hat{H}_{A,B}) - \sigma_n(H_{A,B})|\leq \alpha \Longrightarrow -\alpha \leq \sigma_n(\hat{H}_{A,B}) - \sigma_n(H_{A,B}) \leq \alpha \Longrightarrow \sigma_n(\hat{H}_{A,B}) \geq \sigma_n(H_{A,B}) - \alpha 
+\end{equation}
+ 
+Moreover, by the separation condition,
+\begin{equation}
+    \sigma_n(\hat H_{A,B})
+\ge \sigma_n(H_{A,B})-\alpha
+> 2\alpha-\alpha
+= \alpha.
+\end{equation}
+Therefore, under hard-thresholding at level \(\alpha\), the first \(n\)
+singular values remain above the threshold, while all singular values from
+index \(n+1\) onward are below the threshold. Consequently,
+\begin{equation}
+    \operatorname{rank}\!\big(\mathrm{SVD}_{\alpha}(\hat H_{A,B})\big)=n.
+\end{equation}
+\end{proof}
+
+
+% \clearpage
+
+
+
+% \begin{theorem}
+%     \textbf{(Generalized Cross-Hessian Constraints)} Let $\mathbf{S} = \{\mathbf{X}_1, \mathbf{X}_2, \mathbf{X}_3, \mathbf{X}_4\}$ be a set of four disjoint groups of observed variables generated by a non-linear process satisfying assumptions A1 and A2. Assume that any pair of variable groups in $\mathbf{S}$ are marginally dependent and non-degenerate. The groups of variables in $\mathbf{S}$ are d-separated by a unique shared latent variables $\mathbf{L} \in \mathbb{R}^n$ if and only if for all three disjoint partitions of $\mathbf{S}$ into pairs $\mathbf{A}$ and $\mathbf{B}$ (where $|\mathbf{A}|=|\mathbf{B}|=2$), the rank of their respective Cross-Hessian matrices is exactly $n$. Specifically, this requires:$$rank(\mathbf{H}_{\{\mathbf{X}_1, \mathbf{X}_2\}, \{\mathbf{X}_3, \mathbf{X}_4\}}) = rank(\mathbf{H}_{\{\mathbf{X}_1, \mathbf{X}_3\}, \{\mathbf{X}_2, \mathbf{X}_4\}}) = rank(\mathbf{H}_{\{\mathbf{X}_1, \mathbf{X}_4\}, \{\mathbf{X}_2, \mathbf{X}_3\}}) = n$$
+% \end{theorem}
+
+\subsection{Proof of Theorem 5}
+\label{app:the5}
+% \begin{lemma}
+% \textbf{(Uniqueness of Key Latents)} If $|M| \ge 2$, $|O| \ge 3$ and there are no entailed zero partial correlations in $O$, then: if $L_1 \in \mathrm{L}$ is a key latent for $M$ in $O$, then there can be no $L_2 \in \mathrm{L}$, $L_2 \neq L_1$, $\text{Corr}(L_2, L_1) \neq 1$, such that $L_2$ is a key latent for $M$ in $O$.
+% \end{lemma}
+
+% \begin{lemma}
+% \textbf{(1-Separable Cluster implies Swappable Cross-Hessian Rank-1 Cluster)} Under assumptions A1 and A2, if $M$ is a 1-separable cluster relative to $O$ with key latent $L$, and $|M| \ge 3$, then $M$ is a swappable Cross-Hessian rank-1 cluster.
+% \end{lemma}
+
+% \begin{proof}
+% Let $M$ be a 1-separable cluster relative to $O$ with key latent $L$, with $|M|\ge 3$. If $|O| = 3$, then $M$ is vacuously a swappable Cross-Hessian rank-1 cluster since there are no subsets of 4 variables to test. Therefore, assume $|O|\ge 4$
+
+% Since $|M|\ge 3$, we can select at least three distinct measures in $M$, denoted as $M_1, M_2$, and $M_3$. Since $|O|\ge 4$, there is at least one additional distinct variable $X \in O \setminus \{M_1, M_2, M_3\}$. Let $S = \{M_1, M_2, M_3, X\}$ be the subset of these four variables.
+
+% By the definition of a 1-separable cluster, every member of $M$ has no entailed zero partial correlations (which in our general non-linear setting implies marginal dependence, satisfying the requirement $\mathbf{H}_{i, j} \neq \mathbf{0}$) with any other variable in $O$. Furthermore, the definition requires that all variables in $M$ are independent of all variables in $O$ conditional on the key latent $L$.
+
+% In graphical terms, this means that the key latent $L$ d-separates the members of $M$ from the members of $O$. Consequently, $L$ lies on all treks between any $M_i \in M$ and $X \in O$, and similarly, $L$ d-separates the members of $M$ from each other. Thus, the variables in the set $S = \{M_1, M_2, M_3, X\}$ are d-separated by exactly one single shared latent variable $L$.
+
+% Since $S$ is generated by a non-linear measurement model satisfying assumptions A1 and A2, and the four variables in $S$ are marginally dependent and d-separated by exactly one shared latent variable $L$, we can directly apply the \textbf{Cross-Hessian Constraints Theorem}.
+
+% According to the Cross-Hessian Constraints Theorem, for the set $S$, all three disjoint partitions into pairs $A$ and $B$ (where $|A|=|B|=2$) must yield Cross-Hessian matrices of exactly rank 1. Specifically:
+% \begin{equation}
+% \text{rank}(\mathbf{H}_{\{M_1, M_2\}, \{M_3, X\}}) = \text{rank}(\mathbf{H}_{\{M_1, M_3\}, \{M_2, X\}}) = \text{rank}(\mathbf{H}_{\{M_1, X\}, \{M_2, M_3\}}) = 1
+% \end{equation}
+
+% Since $M_1, M_2, M_3 \in M$ and $X \in O$ were chosen arbitrarily, this rank-1 constraint holds for any subset of 4 variables from $O$ that contains at least 3 variables from $M$. Therefore, by definition, $M$ is a swappable Cross-Hessian rank-1 cluster.
+% \end{proof}
+
+% \begin{lemma}
+% \textbf{(Swappable Cross-Hessian Rank-1 Cluster implies 1-Separable Cluster)} Under assumptions A1 and A2, if $|O| \ge 4$ and $M$ is a swappable Cross-Hessian rank-1 cluster relative to $O$, then $M$ is a 1-separable cluster relative to $O$.
+% \end{lemma}
+% \begin{proof}
+% % This theorem is a direct consequence of the \textbf{Cross-Hessian Constraints Theorem}, mirroring the structural logic used in linear tetrad models (e.g., Lemma 9 in Silva et al., 2006) but generalized to the non-linear regime.
+% The Cross-Hessian Constraints Theorem establishes that for any set of four variables $S \subset O$, if the Cross-Hessian matrices for all three disjoint partitions of $S$ yield a rank of exactly 1, then a unique latent node entails these constraints and d-separates all elements in $S$. 
+
+% Assume $|O| \ge 4$ and $M$ is a swappable Cross-Hessian rank-1 cluster. By definition, for any subset $S \subseteq O$ of size four that contains at least three variables from $M$, its three disjoint partitions all have Cross-Hessian rank 1. Applying the Cross-Hessian Constraints Theorem to any such subset $S = \{M_1, M_2, M_3, X\}$ (where $M_i \in M$ and $X \in O \setminus M$) guarantees the existence of a unique key latent variable, $L_S$, that d-separates its members.
+
+% To show that this latent is globally unique to $M$, consider any two overlapping subsets: $S_1 = \{M_1, M_2, M_3, X\}$ and $S_2 = \{M_1, M_2, M_3, Y\}$. Since they share the subset $\{M_1, M_2, M_3\}$, the Uniqueness of Key Latents ensures that their respective latents must be identical (i.e., $L_{S1} = L_{S2}$). By iteratively extending this logic to all possible quartets containing at least three elements of $M$, it follows that a single, global key latent $L$ entails all the Cross-Hessian constraints for the entire cluster $M$. Because $L$ d-separates all variables in these combinations, it completely d-separates all members of $M$ from all other members of $O$, satisfying the definition of a 1-separable cluster.
+% \end{proof}
+
+% \begin{lemma}
+% \textbf{(Sound and Complete)} Under assumptions A1 and A2, the FOFC algorithm outputs cluster $M$ if and only if: $|M| \ge 3$, and there is a pure 1-factor measurement submodel with one latent variable using all and only those measured variables in $M$, and no other cluster $N$ such that $M \subset N$ and there is a pure 1-factor measurement submodel with one latent variable using all and only those measured variables in $N$.
+% \end{lemma}
+
+\begin{theorem}[Latent Conditional Independence via HRC]
+Assume a correctly identified pure nonlinear one-factor measurement model satisfying the assumptions of Theorem~2. Let $L_i$ and $L_j$ be two distinct latent variables, and let $Q\subseteq L\setminus\{L_i,L_j\}$ be a set of $q$ latent variables. Suppose that each latent variable in $Q$ has at least two pure indicators. Let $A$ and $B$ be disjoint observed groups constructed as above. Then
+\begin{equation}
+\small
+    L_i \perp\!\!\!\perp L_j \mid Q
+\quad\Longleftrightarrow\quad
+\mathrm{rank}(H_{A,B})=q .
+\end{equation}
+\end{theorem}
+\begin{proof}
+The proof proceeds by establishing the equivalence in two parts: necessity (if conditional independence holds, the rank is exactly $q$) and sufficiency (if the rank is exactly $q$, conditional independence must hold).
+
+We first define the dimensions of the matrices involved. Let $q = |Q|$. By construction, set $A$ contains $X_i$ (a pure measure of $L_i$) and exactly one measure for each of the $q$ latent variables in $Q$, yielding $|A| = q + 1$. Symmetrically, set $B$ contains $X_j$ (a pure measure of $L_j$) and exactly one measure for each latent in $Q$, yielding $|B| = q + 1$. Consequently, the Cross-Hessian matrix $\mathbf{H}_{A,B}$ has dimensions $(q+1) \times (q+1)$.
+
+\paragraph{Part 1: Necessity ($\Rightarrow$)}
+Assume that $L_i$ and $L_j$ are conditionally independent given $Q$, denoted as $L_i \perp\!\!\!\perp L_j \mid Q$. We must show that $\text{rank}(\mathbf{H}_{A,B}) = q$.
+
+Under the standard \textbf{Faithfulness assumption}, the statistical conditional independence $L_i \perp\!\!\!\perp L_j \mid Q$ requires that $Q$ d-separates $L_i$ and $L_j$ in the causal graph. Because the graph represents a pure measurement model, the observed variables in $A$ and $B$ are strictly leaf nodes whose dependencies are mediated entirely by their respective latent parents. Specifically, any statistical dependence between a variable in $A$ and a variable in $B$ must traverse the latent structure. Since $Q$ d-separates $L_i$ and $L_j$, it follows that every active trek connecting any variable in $A$ to any variable in $B$ must be intercepted by the $q$ latent variables in $Q$.
+
+Under the Local Linearity assumption (Assumption 3), the cross-derivatives capturing the interactions between sets $A$ and $B$ can be factorized through the bottleneck of the latent variables. The Cross-Hessian $\mathbf{H}_{A,B}$ can be decomposed using the chain rule as a product of local Jacobian matrices:
+\begin{equation}
+    \mathbf{H}_{A,B} = \mathbf{J}_{A|Q} \mathbf{M}_{Q} \mathbf{J}_{B|Q}^T
+\end{equation}
+where $\mathbf{J}_{A|Q}$ is a $(q+1) \times q$ Jacobian matrix mapping the local sensitivities of $A$ with respect to $Q$, $\mathbf{M}_{Q}$ is a $q \times q$ matrix capturing the internal cross-derivatives (or covariance structure) within the latent space of $Q$, and $\mathbf{J}_{B|Q}^T$ is a $q \times (q+1)$ Jacobian matrix for $B$.
+
+A fundamental property of linear algebra dictates that the rank of a matrix product is bounded by the minimum inner dimension of its constituent matrices. Thus, $\text{rank}(\mathbf{H}_{A,B}) \leq q$. Because $A$ and $B$ each contain exactly $q$ pure, non-degenerate measures of the variables in $Q$, the component Jacobian matrices $\mathbf{J}_{A|Q}$ and $\mathbf{J}_{B|Q}$ maintain full column rank $q$, and the core matrix $\mathbf{M}_{Q}$ maintains full rank $q$. Therefore, the $q$ pathways are fully identifiable and active, which rigorously establishes that $\text{rank}(\mathbf{H}_{A,B}) = q$.
+
+\paragraph{Part 2: Sufficiency ($\Leftarrow$)} Assume that $\text{rank}(\mathbf{H}_{A,B}) = q$. We must prove that $L_i \perp\!\!\!\perp L_j \mid Q$. We prove this by contradiction.
+
+Suppose that $L_i$ and $L_j$ are not conditionally independent given $Q$ (i.e., $L_i \not\perp\!\!\!\perp L_j \mid Q$). By the contrapositive of the \text{Causal Markov Condition}, this statistical dependence implies that $L_i$ and $L_j$ are not d-separated given $Q$ in the causal graph. Consequently, there exists at least one active trek connecting $L_i$ and $L_j$ that is not blocked by $Q$. Because $X_i \in A$ is a pure measure of $L_i$ and $X_j \in B$ is a pure measure of $L_j$, this unblocked trek creates a supplementary channel of mutual information between $X_i$ and $X_j$ that bypasses the variables in $Q$. 
+
+In the context of the Cross-Hessian $\mathbf{H}_{A,B}$, this supplementary functional dependence introduces an additional, linearly independent dimension to the matrix. Under the \text{Cross-Hessian Faithfulness} (Assumption 1) and the Positive and Continuous Density assumptions, exact numerical cancellations of these functional dependencies occur with probability zero. Consequently, this additional active pathway guarantees that $\text{rank}(\mathbf{H}_{A,B}) \geq q + 1$. This directly contradicts our premise that $\text{rank}(\mathbf{H}_{A,B}) = q$. Therefore, no such unblocked trek can exist, meaning $Q$ strictly d-separates $L_i$ and $L_j$, which in turn guarantees $L_i \perp\!\!\!\perp L_j \mid Q$ by the Causal Markov Condition.
+\end{proof}
+% \begin{proof}
+% The proof proceeds by establishing the equivalence in two parts: necessity (if d-separation holds, the rank is exactly $q$) and sufficiency (if the rank is exactly $q$, d-separation must hold).
+
+% We first define the dimensions of the matrices involved. Let $q = |Q|$. By construction, set $A$ contains $X_i$ (a pure measure of $L_i$) and exactly one measure for each of the $q$ latent variables in $Q$, yielding $|A| = q + 1$. Symmetrically, set $B$ contains $X_j$ (a pure measure of $L_j$) and exactly one measure for each latent in $Q$, yielding $|B| = q + 1$. Consequently, the Cross-Hessian matrix $\mathbf{H}_{A,B}$ has dimensions $(q+1) \times (q+1)$.
+
+% \paragraph{Part 1: Necessity ($\Rightarrow$)}
+% Assume that $L_i$ and $L_j$ are conditionally independent given $Q$, denoted as $L_i \perp\!\!\!\perp L_j \mid Q$. We must show that $\text{rank}(\mathbf{H}_{A,B}) = q$.
+
+% Because the graph represents a pure measurement model, the observed variables in $A$ and $B$ are strictly leaf nodes whose dependencies are mediated entirely by their respective latent parents. Specifically, any statistical dependence between a variable in $A$ and a variable in $B$ must traverse the latent structure. Since $Q$ d-separates $L_i$ and $L_j$, it follows that every active trek connecting any variable in $A$ to any variable in $B$ must be intercepted by the $q$ latent variables in $Q$.
+
+% Under the Local Linearity assumption (A3), the cross-derivatives capturing the interactions between sets $A$ and $B$ can be factorized through the bottleneck of the latent variables. The Cross-Hessian $\mathbf{H}_{A,B}$ can be decomposed using the chain rule as a product of local Jacobian matrices:
+% \begin{equation}
+%     \mathbf{H}_{A,B} = \mathbf{J}_{A|Q} \mathbf{M}_{Q} \mathbf{J}_{B|Q}^T
+% \end{equation}
+% where $\mathbf{J}_{A|Q}$ is a $(q+1) \times q$ Jacobian matrix mapping the local sensitivities of $A$ with respect to $Q$, $\mathbf{M}_{Q}$ is a $q \times q$ matrix capturing the internal cross-derivatives (or covariance structure) within the latent space of $Q$, and $\mathbf{J}_{B|Q}^T$ is a $q \times (q+1)$ Jacobian matrix for $B$.
+
+% A fundamental property of linear algebra dictates that the rank of a matrix product is bounded by the minimum inner dimension of its constituent matrices. Thus, $\text{rank}(\mathbf{H}_{A,B}) \leq q$. Because $A$ and $B$ each contain exactly $q$ pure, non-degenerate measures of the variables in $Q$, the component Jacobian matrices $\mathbf{J}_{A|Q}$ and $\mathbf{J}_{B|Q}$ maintain full column rank $q$, and the core matrix $\mathbf{M}_{Q}$ maintains full rank $q$. Therefore, the $q$ pathways are fully identifiable and active, which rigorously establishes that $\text{rank}(\mathbf{H}_{A,B}) = q$.
+
+% \paragraph{Part 2: Sufficiency ($\Leftarrow$)} Assume that $\text{rank}(\mathbf{H}_{A,B}) = q$. We must prove that $L_i \perp\!\!\!\perp L_j \mid Q$. We prove it by contradiction.
+
+% Suppose that $L_i$ and $L_j$ are not d-separated given $Q$ (i.e., $L_i \not\perp\!\!\!\perp L_j \mid Q$ \yujia{d-seperation is not equivalent to conditional independence. Under what condition does it hold? Some faithfulness?}). This implies the existence of at least one trek connecting $L_i$ and $L_j$ that is not blocked by $Q$. Because $X_i \in A$ is a pure measure of $L_i$ and $X_j \in B$ is a pure measure of $L_j$, this unblocked trek creates a supplementary channel of mutual information between $X_i$ and $X_j$ that bypasses the variables in $Q$. In the context of the Cross-Hessian $\mathbf{H}_{A,B}$, this supplementary functional dependence introduces an additional, linearly independent dimension to the matrix. The local variations between $A$ and $B$ are now driven by the $q$ dimensions of $Q$ plus at least one additional dimension emerging from the direct unblocked path between $L_i$ and $L_j$.
+
+% Due to the Positive and Continuous Density assumption (A1), exact numerical cancellations of these functional dependencies occur with probability zero. Consequently, this additional active pathway guarantees that $\text{rank}(\mathbf{H}_{A,B}) \geq q + 1$. This directly contradicts our premise that $\text{rank}(\mathbf{H}_{A,B}) = q$. Therefore, no such unblocked trek can exist, and we conclude that $Q$ strictly d-separates $L_i$ and $L_j$.
+% \end{proof}
+
+\subsection{Proof of Theorem 6}
+\label{app:the6}
+\begin{theorem}[Correctness of HRC-PC]
+Suppose the data are generated from a nonlinear latent variable model satisfying the assumptions of the HRC rank characterization, and suppose that the latent DAG satisfies the Markov and faithfulness assumptions. Suppose further that the first-stage clustering step recovers the correct pure measurement model, that the required pure indicators are available for the surrogate construction above, and that the empirical cross-Hessian rank test is consistent. Then, in the large-sample limit, HRC-PC returns the correct Markov equivalence class of the causal graph among the recovered latent variables.
+\end{theorem}
+\begin{proof}
+By assumption, the first-stage clustering step correctly recovers the pure measurement model, meaning the set of latent variables and their corresponding pure indicators are accurately identified. Given that sufficient pure indicators are available, for any pair of targeted latent variables $L_i, L_j$ and any conditioning set $Q \subseteq L \setminus \{L_i, L_j\}$, we can properly construct the disjoint observed groups $A$ and $B$ to serve as surrogate variables.
+
+According to Theorem~5, under the population distribution, the cross-Hessian rank constraint $\mathrm{rank}(\mathbf{H}_{A,B}) = |Q|$ is strictly equivalent to the latent conditional independence $L_i \perp\!\!\!\perp L_j \mid Q$. Because the empirical cross-Hessian rank test is assumed to be consistent, the error probabilities for incorrectly retaining or rejecting rank constraints vanish asymptotically. Consequently, in the large-sample limit, the empirical HRC test yields a consistent statistical oracle for conditional independence queries within the unobserved latent space.
+
+It is a standard theoretical result in causal discovery that PC-style constraint-based algorithms are sound and complete for reconstructing the Markov Equivalence Class (MEC) of a directed acyclic graph, provided they are equipped with a consistent conditional independence oracle and the true graph satisfies the Causal Markov and Faithfulness assumptions \citep{spirtes2000causation}. Since the latent DAG inherently satisfies both graphical assumptions by premise, executing the PC search procedure guided by the HRC rank test accurately identifies the true skeleton and $v$-structures among the latent variables. Therefore, HRC-PC returns the correct MEC of the latent causal graph.
+\end{proof}
+
+\section{Further Discussion on Assumptions}
+
+\subsection{Discussion on the Regularity and Non-degeneracy Conditions}
+\label{app:regular_non_degeneracy_condition}
+\subsubsection{Discussion on the Non-degenerate Latent Prior Condition}
+
+
+
+To better understand the importance of Assumption~\ref{assump:regularity}-(ii), we consider a simple
+linear Gaussian example for the causal relation between two latent variables, which is shown in Figure \ref{fig:posterior-nondegenerate}. Let the separating latent set be
+\begin{equation}
+    \mathrm{L}=(L_1,L_2)^\top .
+\end{equation}
+The Hessian-rank characterization depends directly on the posterior covariance of the separating latent set.
+Under conditional independence and local linearity, the cross-Hessian admits the decomposition
+\begin{equation}
+    \mathbf{H}_{A,B}
+=
+\mathbf V_A(A)\,
+\mathrm{Cov}_{L\mid X}(L,L)\,
+\mathbf V_B(B)^\top .
+\end{equation}
+Therefore, Assumption~\ref{assump:regularity}-(ii) requires that the posterior covariance
+$\mathrm{Cov}_{ \mathrm{L}\mid X}( \mathrm{L}, \mathrm{L})$ does not lose any latent direction. In the two-dimensional case considered here,
+this means
+\begin{equation}
+    \mathrm{Cov}_{\mathrm{L}\mid X}(\mathrm{L},\mathrm{L})\succ 0,
+\qquad
+\mathrm{rank}\!\left(\mathrm{Cov}_{\mathrm{L}\mid X}(\mathrm{L},\mathrm{L})\right)=2.
+\end{equation}
+
+\begin{figure}[h]
+\centering
+
+\begin{subfigure}{0.48\linewidth}
+\centering
+\scalebox{0.52}{
+\begin{tikzpicture}[
+    >={Stealth[length=3.5mm,width=2.4mm]},
+    line width=0.9pt,
+    latent/.style={
+        draw,
+        circle,
+        minimum size=11mm,
+        inner sep=0pt,
+        font=\Large\bfseries
+    },
+    obs/.style={
+        draw,
+        circle,
+        minimum size=11mm,
+        inner sep=0pt,
+        fill=gray!20,
+        font=\Large\bfseries
+    },
+    groupbox/.style={
+        draw,
+        rounded corners,
+        dashed,
+        inner sep=6pt
+    },
+    edgelabel/.style={
+        midway,
+        above,
+        font=\large,
+        fill=white,
+        inner sep=1pt
+    }
+]
+
+% latent variables
+\node[latent] (L1) at (0,0) {$L_1$};
+\node[latent] (L2) at (6.0,0) {$L_2$};
+
+% observed variables for L1
+\node[obs] (X1) at (-2.0,-2.4) {$X_1$};
+\node[obs] (X2) at (0,-2.4) {$X_2$};
+\node[obs] (X3) at (2.0,-2.4) {$X_3$};
+
+% observed variables for L2
+\node[obs] (X4) at (4.0,-2.4) {$X_4$};
+\node[obs] (X5) at (6.0,-2.4) {$X_5$};
+\node[obs] (X6) at (8.0,-2.4) {$X_6$};
+
+% stochastic latent edge
+\draw[->] (L1) -- node[edgelabel] {$L_2=aL_1+\epsilon_2$} (L2);
+
+% latent to observed
+\draw[->] (L1) -- (X1);
+\draw[->] (L1) -- (X2);
+\draw[->] (L1) -- (X3);
+
+\draw[->] (L2) -- (X4);
+\draw[->] (L2) -- (X5);
+\draw[->] (L2) -- (X6);
+
+% group boxes
+\node[
+    groupbox,
+    fit=(X1)(X2)(X3),
+    label={[font=\Large]below:{$A=\{X_1,X_2,X_3\}$}}
+] {};
+
+\node[
+    groupbox,
+    fit=(X4)(X5)(X6),
+    label={[font=\Large]below:{$B=\{X_4,X_5,X_6\}$}}
+] {};
+
+\end{tikzpicture}
+}
+\caption{Stochastic linear relation.}
+\label{fig:posterior-nondegenerate-stochastic}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\linewidth}
+\centering
+\scalebox{0.52}{
+\begin{tikzpicture}[
+    >={Stealth[length=3.5mm,width=2.4mm]},
+    line width=0.9pt,
+    latent/.style={
+        draw,
+        circle,
+        minimum size=11mm,
+        inner sep=0pt,
+        font=\Large\bfseries
+    },
+    obs/.style={
+        draw,
+        circle,
+        minimum size=11mm,
+        inner sep=0pt,
+        fill=gray!20,
+        font=\Large\bfseries
+    },
+    groupbox/.style={
+        draw,
+        rounded corners,
+        dashed,
+        inner sep=6pt
+    },
+    edgelabel/.style={
+        midway,
+        above,
+        font=\large,
+        fill=white,
+        inner sep=1pt
+    }
+]
+
+% latent variables
+\node[latent] (L1) at (0,0) {$L_1$};
+\node[latent] (L2) at (6.0,0) {$L_2$};
+
+% observed variables for L1
+\node[obs] (X1) at (-2.0,-2.4) {$X_1$};
+\node[obs] (X2) at (0,-2.4) {$X_2$};
+\node[obs] (X3) at (2.0,-2.4) {$X_3$};
+
+% observed variables for L2
+\node[obs] (X4) at (4.0,-2.4) {$X_4$};
+\node[obs] (X5) at (6.0,-2.4) {$X_5$};
+\node[obs] (X6) at (8.0,-2.4) {$X_6$};
+
+% deterministic latent edge
+\draw[->] (L1) -- node[edgelabel] {$L_2=aL_1+b$} (L2);
+
+% latent to observed
+\draw[->] (L1) -- (X1);
+\draw[->] (L1) -- (X2);
+\draw[->] (L1) -- (X3);
+
+\draw[->] (L2) -- (X4);
+\draw[->] (L2) -- (X5);
+\draw[->] (L2) -- (X6);
+
+% group boxes
+\node[
+    groupbox,
+    fit=(X1)(X2)(X3),
+    label={[font=\Large]below:{$A=\{X_1,X_2,X_3\}$}}
+] {};
+
+\node[
+    groupbox,
+    fit=(X4)(X5)(X6),
+    label={[font=\Large]below:{$B=\{X_4,X_5,X_6\}$}}
+] {};
+
+\end{tikzpicture}
+}
+\caption{Deterministic linear relation.}
+\label{fig:posterior-nondegenerate-deterministic}
+\end{subfigure}
+
+\vspace{-5pt}
+\caption{Two latent-variable graphs with the same observed measurement structure but different latent stochasticity under a linear Gaussian illustration. 
+(a) $L_2=aL_1+\epsilon_2$ with non-degenerate exogenous noise $\epsilon_2$, so the posterior over $(L_1,L_2)$ can retain two independent directions. 
+(b) $L_2=aL_1+b$ is a deterministic function of $L_1$, so the two latent nodes contain only one intrinsic stochastic degree of freedom.}
+\label{fig:posterior-nondegenerate}
+% \vspace{-15pt}
+\end{figure}
+
+We now compare two cases in Figure \ref{fig:posterior-nondegenerate}: a stochastic linear relation, where $L_2$ receives its own exogenous noise, and a
+deterministic linear relation, where $L_2$ is completely determined by $L_1$.
+
+First, consider the stochastic linear relation
+\begin{equation}
+    L_2=aL_1+\epsilon_2,
+\qquad
+\epsilon_2\sim \mathcal N(0,\sigma_2^2),
+\qquad
+\sigma_2^2>0.
+\end{equation}
+Here $\epsilon_2$ represents an additional exogenous source of variation for $L_2$. Thus, although $L_1$
+causally affects $L_2$, the variable $L_2$ is not fully determined by $L_1$. After conditioning on the observed
+variables $X$, Assumption~\ref{assump:regularity}-(ii) requires that the posterior uncertainty over
+$(L_1,L_2)$ still retains two independent directions:
+\begin{equation}
+    \mathrm{Cov}_{\mathrm{L}\mid X}
+\begin{pmatrix}
+L_1\\
+L_2
+\end{pmatrix}
+\succ 0,
+\qquad
+\mathrm{rank}\!\left(
+\mathrm{Cov}_{\mathrm{L}\mid X}
+\begin{pmatrix}
+L_1\\
+L_2
+\end{pmatrix}
+\right)=2.
+\end{equation}
+If the observation matrices $\mathbf V_A(A)$ and $\mathbf V_B(B)$ both have full column rank two, then
+multiplication by these matrices does not reduce the rank. Hence
+\begin{equation}
+    \mathrm{rank}(\mathbf{H}_{A,B})
+=
+\mathrm{rank}\!\left(
+\mathbf V_A(A)\,
+\mathrm{Cov}_{\mathrm{L}\mid X}(\mathrm{L},\mathrm{L})\,
+\mathbf V_B(B)^\top
+\right)
+=
+2.
+\end{equation}
+Therefore, in the stochastic linear case, the cross-Hessian rank correctly recovers the two-dimensional
+separating the latent set.
+
+In contrast, consider the deterministic linear relation
+\begin{equation}
+    L_2=aL_1+b.
+\end{equation}
+This deterministic relation still holds after conditioning on the observed variables $X$. Hence, under the
+posterior distribution, all uncertainty in the latent vector
+\begin{equation}
+    \mathrm{L}=
+\begin{pmatrix}
+L_1\\
+L_2
+\end{pmatrix}
+\end{equation}
+comes from the single scalar variable $L_1$. Since $b$ is a constant, it does not contribute to the posterior
+covariance. Therefore,
+\begin{equation}
+    \mathrm{Cov}_{\mathrm{L}\mid X}(\mathrm{L},\mathrm{L})
+=
+\mathrm{Cov}_{\mathrm{L}\mid X}
+\begin{pmatrix}
+L_1\\
+L_2
+\end{pmatrix}
+=
+\mathrm{Cov}_{\mathrm{L}\mid X}
+\begin{pmatrix}
+L_1\\
+aL_1+b
+\end{pmatrix}.
+\end{equation}
+Expanding this covariance gives
+\begin{equation}
+    \mathrm{Cov}_{\mathrm{L}\mid X}(\mathrm{L},\mathrm{L})
+=
+\begin{pmatrix}
+\mathrm{Var}_{L_1\mid X}(L_1)
+&
+a\,\mathrm{Var}_{L_1\mid X}(L_1)
+\\
+a\,\mathrm{Var}_{L_1\mid X}(L_1)
+&
+a^2\,\mathrm{Var}_{L_1\mid X}(L_1)
+\end{pmatrix}.
+\end{equation}
+Equivalently,
+\begin{equation}
+    \mathrm{Cov}_{\mathrm{L}\mid X}(\mathrm{L},\mathrm{L})
+=
+\mathrm{Var}_{L_1\mid X}(L_1)
+\begin{pmatrix}
+1\\
+a
+\end{pmatrix}
+\begin{pmatrix}
+1 & a
+\end{pmatrix}.
+\end{equation}
+This is an outer-product matrix, so whenever $\mathrm{Var}_{L_1\mid X}(L_1)>0$, we have
+\begin{equation}
+    \mathrm{rank}\!\left(\mathrm{Cov}_{\mathrm{L}\mid X}(\mathrm{L},\mathrm{L})\right)=1.
+\end{equation}
+Thus, the posterior covariance is not positive definite, and Assumption~\ref{assump:regularity}-(ii) is violated.
+Substituting this degenerate posterior covariance into the cross-Hessian decomposition yields
+\begin{equation}
+    \mathrm{rank}(\mathbf{H}_{A,B})
+=
+\mathrm{rank}\!\left(
+\mathbf V_A(A)\,
+\mathrm{Cov}_{\mathrm{L}\mid X}(\mathrm{L},\mathrm{L})\,
+\mathbf V_B(B)^\top
+\right)
+\leq
+\mathrm{rank}\!\left(\mathrm{Cov}_{\mathrm{L}\mid X}(\mathrm{L},\mathrm{L})\right)
+=
+1.
+\end{equation}
+If the remaining one-dimensional latent direction is visible to both observed groups, then the inequality is
+tight and
+\begin{equation}
+    \mathrm{rank}(\mathbf{H}_{A,B})=1.
+\end{equation}
+
+This example shows that the cross-Hessian rank reflects the effective stochastic dimension retained by the
+posterior distribution of the separating latent set. In the stochastic relation
+$L_2=aL_1+\epsilon_2$ with $\sigma_2^2>0$, the posterior can retain two latent directions, and under
+Assumption~\ref{assump:regularity}-(ii) the cross-Hessian rank is two. In the deterministic relation
+$L_2=aL_1+b$, the two latent nodes collapse into a one-dimensional posterior subspace, so the cross-Hessian
+rank is one. Hence Assumption~\ref{assump:regularity}-(ii) rules out deterministic collapse and ensures that
+the Hessian rank identifies the latent dimension rather than only a lower-dimensional deterministic manifold.
+
+\subsubsection{Informative Observation Condition}
+We further discuss the informative observation condition in Assumption~\ref{assump:regularity}-(iii).
+Under conditional independence, the cross-Hessian can be written as
+\begin{equation}
+    H_{A,B}
+=
+\mathbf V_A(A)\,
+\mathrm{Cov}_{L\mid X}(L,L)\,
+\mathbf V_B(B)^\top .
+\end{equation}
+Assumption~\ref{assump:regularity}-(iii) requires both $\mathbf V_A(A)$ and $\mathbf V_B(B)$ to have
+full column rank $n$. This means that both observed groups must collectively contain information about all
+directions of the separating latent set $L\in\mathbb R^n$. If one group is insensitive to some latent direction,
+then the rank of $H_{A,B}$ may be smaller than $n$ even when the separating latent set itself is
+$n$-dimensional.
+
+Importantly, this requirement is imposed on each observed group as a whole. It does not require every
+observed variable to depend on every latent variable. For example, when $L=(L_1,L_2)^\top$, group $A$
+may contain one variable mainly measuring $L_1$ and another mainly measuring $L_2$. This is sufficient
+as long as the variables in $A$ together span both latent directions. What is excluded is the case where an
+entire group, say $B$, only responds to $L_1$ and carries no information about $L_2$; then
+$\mathbf V_B(B)$ has rank one, and the cross-Hessian rank cannot recover the full two-dimensional latent set.
+
+Figure~\ref{fig:informative-observation} illustrates this distinction. In both graphs, the separating latent set is
+$L=\{L_1,L_2\}$. In Figure~\ref{fig:informative-observation-good}, each observed group contains information
+about both $L_1$ and $L_2$. In contrast, in Figure~\ref{fig:informative-observation-bad}, group $A$ is
+informative about both latent directions, but group $B$ is only affected by $L_1$. Therefore, group $B$ is
+insensitive to the $L_2$ direction, and the cross-Hessian rank cannot recover the full two-dimensional latent set.
+
+\begin{figure}[h]
+\centering
+
+\begin{subfigure}{0.48\linewidth}
+\centering
+\scalebox{0.50}{
+\begin{tikzpicture}[
+    >={Stealth[length=3.5mm,width=2.4mm]},
+    line width=0.9pt,
+    latent/.style={
+        draw,
+        circle,
+        minimum size=11mm,
+        inner sep=0pt,
+        font=\Large\bfseries
+    },
+    obs/.style={
+        draw,
+        circle,
+        minimum size=11mm,
+        inner sep=0pt,
+        fill=gray!20,
+        font=\Large\bfseries
+    },
+    groupbox/.style={
+        draw,
+        rounded corners,
+        dashed,
+        inner sep=6pt
+    }
+]
+
+% latent variables
+\node[latent] (L1) at (0,0) {$L_1$};
+\node[latent] (L2) at (7.2,0) {$L_2$};
+
+% observed variables in A
+\node[obs] (X1) at (-2.4,-2.4) {$X_1$};
+\node[obs] (X2) at (0,-2.4) {$X_2$};
+\node[obs] (X3) at (2.4,-2.4) {$X_3$};
+
+% observed variables in B
+\node[obs] (X4) at (4.8,-2.4) {$X_4$};
+\node[obs] (X5) at (7.2,-2.4) {$X_5$};
+\node[obs] (X6) at (9.6,-2.4) {$X_6$};
+
+% latent to observed: A informative about both
+\draw[->] (L1) -- (X1);
+\draw[->] (L2) -- (X2);
+\draw[->] (L1) -- (X3);
+\draw[->] (L2) -- (X3);
+
+% latent to observed: B informative about both
+\draw[->] (L1) -- (X4);
+\draw[->] (L2) -- (X5);
+\draw[->] (L1) -- (X6);
+\draw[->] (L2) -- (X6);
+
+% group boxes
+\node[
+    groupbox,
+    fit=(X1)(X2)(X3),
+    label={[font=\Large]below:{$A=\{X_1,X_2,X_3\}$}}
+] {};
+
+\node[
+    groupbox,
+    fit=(X4)(X5)(X6),
+    label={[font=\Large]below:{$B=\{X_4,X_5,X_6\}$}}
+] {};
+
+\end{tikzpicture}
+}
+\caption{Both groups are informative.}
+\label{fig:informative-observation-good}
+\end{subfigure}
+\hfill
+\begin{subfigure}{0.48\linewidth}
+\centering
+\scalebox{0.50}{
+\begin{tikzpicture}[
+    >={Stealth[length=3.5mm,width=2.4mm]},
+    line width=0.9pt,
+    latent/.style={
+        draw,
+        circle,
+        minimum size=11mm,
+        inner sep=0pt,
+        font=\Large\bfseries
+    },
+    obs/.style={
+        draw,
+        circle,
+        minimum size=11mm,
+        inner sep=0pt,
+        fill=gray!20,
+        font=\Large\bfseries
+    },
+    groupbox/.style={
+        draw,
+        rounded corners,
+        dashed,
+        inner sep=6pt
+    }
+]
+
+% latent variables
+\node[latent] (L1) at (0,0) {$L_1$};
+\node[latent] (L2) at (7.2,0) {$L_2$};
+
+% observed variables in A
+\node[obs] (X1) at (-2.4,-2.4) {$X_1$};
+\node[obs] (X2) at (0,-2.4) {$X_2$};
+\node[obs] (X3) at (2.4,-2.4) {$X_3$};
+
+% observed variables in B
+\node[obs] (X4) at (4.8,-2.4) {$X_4$};
+\node[obs] (X5) at (7.2,-2.4) {$X_5$};
+\node[obs] (X6) at (9.6,-2.4) {$X_6$};
+
+% latent to observed: A informative about both
+\draw[->] (L1) -- (X1);
+\draw[->] (L2) -- (X2);
+\draw[->] (L1) -- (X3);
+\draw[->] (L2) -- (X3);
+
+% latent to observed: B only informative about L1
+\draw[->] (L1) -- (X4);
+\draw[->] (L1) -- (X5);
+\draw[->] (L1) -- (X6);
+
+% group boxes
+\node[
+    groupbox,
+    fit=(X1)(X2)(X3),
+    label={[font=\Large]below:{$A=\{X_1,X_2,X_3\}$}}
+] {};
+
+\node[
+    groupbox,
+    fit=(X4)(X5)(X6),
+    label={[font=\Large]below:{$B=\{X_4,X_5,X_6\}$}}
+] {};
+
+\end{tikzpicture}
+}
+\caption{Group $B$ is insensitive to $L_2$.}
+\label{fig:informative-observation-bad}
+\end{subfigure}
+
+% \vspace{-5pt}
+\caption{Illustration of the informative observation condition. In both graphs, the separating latent set is
+$L=\{L_1,L_2\}$. In (a), both observed groups collectively respond to both latent directions, so the
+corresponding transformation matrices can have full column rank two. In (b), group $B$ only responds to
+$L_1$ and is insensitive to $L_2$, so $\mathbf V_B(B)$ has rank one and the cross-Hessian rank cannot recover
+the full two-dimensional latent set.}
+\label{fig:informative-observation}
+% \vspace{-10pt}
+\end{figure}
+
+To make this point explicit, consider the special case of a linear Gaussian measurement model:
+\begin{equation}
+    A=\Lambda_A L+\epsilon_A,
+\qquad
+B=\Lambda_B L+\epsilon_B,
+\end{equation}
+where $L=(L_1,L_2)^\top$, $\epsilon_A\sim \mathcal N(0,\Omega_A)$, and
+$\epsilon_B\sim \mathcal N(0,\Omega_B)$. Then
+\begin{equation}
+    \frac{\partial \log p(A\mid L)}{\partial A}
+=
+-\Omega_A^{-1}A+\Omega_A^{-1}\Lambda_A L,
+\qquad
+\frac{\partial \log p(B\mid L)}{\partial B}
+=
+-\Omega_B^{-1}B+\Omega_B^{-1}\Lambda_B L.
+\end{equation}
+Thus, in this special case,
+\begin{equation}
+    \mathbf V_A(A)=\Omega_A^{-1}\Lambda_A,
+\qquad
+\mathbf V_B(B)=\Omega_B^{-1}\Lambda_B.
+\end{equation}
+Since $\Omega_A$ and $\Omega_B$ are positive definite noise covariance matrices, multiplication by
+$\Omega_A^{-1}$ or $\Omega_B^{-1}$ does not change column rank. Therefore,
+\begin{equation}
+    \mathrm{rank}(\mathbf V_A(A))=\mathrm{rank}(\Lambda_A),
+\qquad
+\mathrm{rank}(\mathbf V_B(B))=\mathrm{rank}(\Lambda_B).
+\end{equation}
+
+In the informative case, suppose, for example, that
+\begin{equation}
+    \Lambda_A
+=
+\begin{pmatrix}
+\alpha_1 & 0\\
+0 & \alpha_2\\
+\alpha_3 & \alpha_4
+\end{pmatrix},
+\qquad
+\Lambda_B
+=
+\begin{pmatrix}
+\beta_1 & 0\\
+0 & \beta_2\\
+\beta_3 & \beta_4
+\end{pmatrix},
+\end{equation}
+where the columns of both matrices are linearly independent. Then
+\begin{equation}
+    \mathrm{rank}(\mathbf V_A(A))=
+\mathrm{rank}(\mathbf V_B(B))=2.
+\end{equation}
+If Assumption~\ref{assump:regularity}-(ii) also holds, so that
+\begin{equation}
+    \mathrm{rank}\!\left(\mathrm{Cov}_{L\mid X}(L,L)\right)=2,
+\end{equation}
+then
+\begin{equation}
+    \mathrm{rank}(H_{A,B})
+=
+\mathrm{rank}\!\left(
+\mathbf V_A(A)\,
+\mathrm{Cov}_{L\mid X}(L,L)\,
+\mathbf V_B(B)^\top
+\right)
+=
+2.
+\end{equation}
+Hence, the cross-Hessian rank correctly recovers the two-dimensional separating latent set.
+
+In contrast, suppose group $B$ is insensitive to $L_2$, for example
+\begin{equation}
+    \Lambda_B
+=
+\begin{pmatrix}
+\beta_1 & 0\\
+\beta_2 & 0\\
+\beta_3 & 0
+\end{pmatrix}.
+\end{equation}
+Then
+\begin{equation}
+    \mathrm{rank}(\mathbf V_B(B))=\mathrm{rank}(\Lambda_B)=1.
+\end{equation}
+Even if group $A$ is fully informative and the posterior covariance of $L$ is full rank, we still have
+\begin{equation}
+    \mathrm{rank}(H_{A,B})
+=
+\mathrm{rank}\!\left(
+\mathbf V_A(A)\,
+\mathrm{Cov}_{L\mid X}(L,L)\,
+\mathbf V_B(B)^\top
+\right)
+\leq
+\mathrm{rank}(\mathbf V_B(B))
+=
+1.
+\end{equation}
+Thus the cross-Hessian rank is at most one, although the true separating latent set is two-dimensional. This
+rank reduction is caused by the measurement side, not by the absence of a second latent variable. Therefore,
+Assumption~\ref{assump:regularity}-(iii) rules out cases where one observed group fails to carry information
+about some latent directions.
+
+\subsection{Discussion on the Local Linearity Conditions}
+\label{app:local_linearity}
+
+We now discuss the local linearity condition in Assumption~\ref{assump:local-linearity}. Unlike the
+regularity and non-degeneracy conditions in Assumption~\ref{assump:regularity}, this is a functional
+condition on the conditional log-density. Specifically, it assumes that the conditional score functions of
+the observed groups with respect to the observed variables are affine in the separating latent variables:
+\begin{equation}
+    \frac{\partial \log p(A\mid L)}{\partial A} = u_A(A)+\mathbf V_A(A)L, \qquad \frac{\partial \log p(B\mid L)}{\partial B} = u_B(B)+\mathbf V_B(B)L.
+\end{equation}
+Importantly, this is not a linearity assumption on the measurement functions from latent variables to
+observed variables. It does not require $A$ or $B$ to be linear functions of $L$, nor does it require the
+measurement mapping to be invertible. Instead, it only requires the conditional score
+$\partial_A \log p(A\mid L)$ and $\partial_B \log p(B\mid L)$ to be affine functions of $L$ locally or
+exactly. Thus, the assumption constrains the shape of the conditional log-density derivatives, rather than
+the structural equations themselves.
+
+This condition is needed because it is the step that turns the general cross-Hessian decomposition into a
+rank-controlled matrix product. Under conditional independence between $A$ and $B$ given $L$, the
+direct mixed derivative term vanishes, and the cross-Hessian is determined by the posterior covariance of the two conditional scores:
+\begin{equation}
+    H_{A,B} = \mathrm{Cov}_{L\mid X} \left( \frac{\partial \log p(X\mid L)}{\partial A}, \frac{\partial \log p(X\mid L)}{\partial B} \right).
+\end{equation}
+If the conditional scores are affine in $L$, then subtracting their posterior means removes the intercept
+terms and leaves
+\begin{equation}
+    \frac{\partial \log p(A\mid L)}{\partial A} - \mathbb E_{L\mid X} \left[ \frac{\partial \log p(A\mid L)}{\partial A} \right] = \mathbf V_A(A) \left( L-\mathbb E_{L\mid X}[L] \right),
+\end{equation}
+and similarly,
+\begin{equation}
+    \frac{\partial \log p(B\mid L)}{\partial B} - \mathbb E_{L\mid X} \left[ \frac{\partial \log p(B\mid L)}{\partial B} \right] = \mathbf V_B(B) \left( L-\mathbb E_{L\mid X}[L] \right).
+\end{equation}
+Therefore,
+\begin{equation}
+    H_{A,B} = \mathbf V_A(A)\, \mathrm{Cov}_{L\mid X}(L,L)\, \mathbf V_B(B)^\top .
+\end{equation}
+This is the key low-rank structure used in Theorem~\ref{thm:latent-dimension}. Without the local linearity
+condition, the cross-Hessian may still be well-defined, but it does not necessarily factor through
+$\mathrm{Cov}_{L\mid X}(L,L)$ in this simple form. Hence the rank of $H_{A,B}$ may no longer directly
+identify the dimension of the separating latent set.
+
+A simple case where the local linearity condition holds exactly is the linear Gaussian measurement model.
+Suppose
+\begin{equation}
+    A=\Lambda_A L+\epsilon_A, \qquad \epsilon_A\sim \mathcal N(0,\Sigma_A),
+\end{equation}
+where $\Sigma_A$ is positive definite. Then
+\begin{equation}
+    \log p(A\mid L) = -\frac{1}{2} (A-\Lambda_A L)^\top \Sigma_A^{-1} (A-\Lambda_A L) + C,
+\end{equation}
+where $C$ does not depend on $A$ or $L$. Taking the derivative with respect to $A$ gives
+\begin{equation}
+    \frac{\partial \log p(A\mid L)}{\partial A} = -\Sigma_A^{-1}(A-\Lambda_A L) = -\Sigma_A^{-1}A+\Sigma_A^{-1}\Lambda_A L.
+\end{equation}
+Thus the conditional score is exactly affine in $L$, with
+\begin{equation}
+    u_A(A)=-\Sigma_A^{-1}A, \qquad \mathbf V_A(A)=\Sigma_A^{-1}\Lambda_A.
+\end{equation}
+Similarly, if
+\begin{equation}
+    B=\Lambda_B L+\epsilon_B, \qquad \epsilon_B\sim \mathcal N(0,\Sigma_B),
+\end{equation}
+then
+\begin{equation}
+    \frac{\partial \log p(B\mid L)}{\partial B} = -\Sigma_B^{-1}B+\Sigma_B^{-1}\Lambda_B L,
+\end{equation}
+so
+\begin{equation}
+    u_B(B)=-\Sigma_B^{-1}B, \qquad \mathbf V_B(B)=\Sigma_B^{-1}\Lambda_B.
+\end{equation}
+Therefore, the local linearity condition includes the classical linear Gaussian measurement model as an
+exact special case.
+
+More generally, the condition can also be approximately satisfied under nonlinear measurement mechanisms.
+Consider, for example,
+\begin{equation}
+    A=h_A(L)+\epsilon_A, \qquad \epsilon_A\sim \mathcal N(0,\Sigma_A),
+\end{equation}
+where $h_A$ is a nonlinear function. Then
+\begin{equation}
+    \log p(A\mid L) = -\frac{1}{2} (A-h_A(L))^\top \Sigma_A^{-1} (A-h_A(L)) + C,
+\end{equation}
+and hence
+\begin{equation}
+    \frac{\partial \log p(A\mid L)}{\partial A} = -\Sigma_A^{-1}A+\Sigma_A^{-1}h_A(L).
+\end{equation}
+Although this score is not globally affine in $L$ when $h_A$ is nonlinear, it can be locally approximated by
+an affine function. Around a point $L_0$, Taylor expansion gives
+\begin{equation}
+    h_A(L) = h_A(L_0) + J_A(L_0)(L-L_0) + R_A(L),
+\end{equation}
+where $J_A(L_0)$ is the Jacobian of $h_A$ at $L_0$ and $R_A(L)$ is the higher-order remainder. Substituting
+this expansion into the conditional score yields
+\begin{equation}
+    \frac{\partial \log p(A\mid L)}{\partial A} = -\Sigma_A^{-1}A + \Sigma_A^{-1}h_A(L_0) + \Sigma_A^{-1}J_A(L_0)(L-L_0) + \Sigma_A^{-1}R_A(L).
+\end{equation}
+Equivalently,
+\begin{equation}
+    \frac{\partial \log p(A\mid L)}{\partial A} = \widetilde u_A(A,L_0) + \widetilde{\mathbf V}_A(L_0)L + \Sigma_A^{-1}R_A(L),
+\end{equation}
+where
+\begin{equation}
+    \widetilde{\mathbf V}_A(L_0)=\Sigma_A^{-1}J_A(L_0),
+\end{equation}
+and the remaining term $\Sigma_A^{-1}R_A(L)$ measures the deviation from exact local linearity. Thus, when
+the posterior distribution $p(L\mid X)$ is concentrated near $L_0$, or when the curvature of $h_A$ is small in
+the relevant region, the remainder term is small and the conditional score is approximately affine in $L$.
+The same argument applies to group $B$.
+
+This explains why the local linearity condition can be reasonable even when the measurement functions are
+nonlinear. It is sufficient that the conditional score is well approximated by an affine function over the
+latent region that contributes most to the posterior. In practice, this approximation is more accurate when the
+noise level is low, the posterior over $L$ is concentrated, or the nonlinear measurement function has small
+local curvature. When the curvature or the posterior spread is large, the approximation error increases; this
+is precisely the type of deviation controlled by the empirical error analysis, where the nonlinear Taylor
+remainder contributes to the deviation between the empirical cross-Hessian and its ideal low-rank
+counterpart.
+
+A useful example showing that the local linearity condition does not require a linear measurement function is the general Post-Nonlinear (PNL) measurement model. To demonstrate the wide applicability of the local linearity condition, we consider a $4$-dimensional observation vector $X = [X_1, X_2, X_3, X_4]^\top$ generated by a single $1$-dimensional latent variable $L \in \mathbb{R}$. We assume that each $X_i$ is generated through a completely different, highly nonlinear mechanism:
+\begin{equation}
+    X_1 = \exp(a_1 L + \epsilon_1) \qquad \text{(Exponential)}
+\end{equation}
+\begin{equation}
+    X_2 = \frac{1}{a_2 L + \epsilon_2} \qquad \text{(Reciprocal)}
+\end{equation}
+\begin{equation}
+    X_3 = (a_3 L + \epsilon_3)^3 \qquad \text{(Cubic)}
+\end{equation}
+\begin{equation}
+    X_4 = \sinh(a_4 L + \epsilon_4) \qquad \text{(Hyperbolic Sine)}
+\end{equation}
+where $\epsilon_i \sim \mathcal{N}(0, \sigma_i^2)$ are mutually independent Gaussian noises, and $a_i \neq 0$ are linear coefficients.
+
+We can generalize this generation process as $X_i = g_i(a_i L + \epsilon_i)$, where $g_i(\cdot)$ is a monotonic, differentiable nonlinear function. Let $f_i = g_i^{-1}$ be the inverse function, such that $f_i(X_i) = a_i L + \epsilon_i$. By the change of variables theorem, the conditional log-density of $X_i$ given $L$ is:
+\begin{equation}
+    \log p(X_i \mid L) = -\frac{1}{2\sigma_i^2} \left( f_i(X_i) - a_i L \right)^2 + \log |f_i'(X_i)| + C_i,
+\end{equation}
+where $C_i$ is a constant independent of $X_i$ and $L$. Taking the partial derivative with respect to $X_i$ yields the conditional score function:
+\begin{equation}
+    \frac{\partial \log p(X_i \mid L)}{\partial X_i} = -\frac{1}{\sigma_i^2} \left( f_i(X_i) - a_i L \right) f_i'(X_i) + \frac{f_i''(X_i)}{f_i'(X_i)}.
+\end{equation}
+Rearranging the terms to isolate $L$, we obtain:
+\begin{equation}
+    \frac{\partial \log p(X_i \mid L)}{\partial X_i} = \underbrace{\left( \frac{f_i''(X_i)}{f_i'(X_i)} - \frac{f_i(X_i)f_i'(X_i)}{\sigma_i^2} \right)}_{u_i(X_i)} + \underbrace{\left( \frac{a_i f_i'(X_i)}{\sigma_i^2} \right)}_{V_i(X_i)} L.
+\end{equation}
+This derivation proves that for any such invertible nonlinear mapping, the conditional score function is strictly affine in $L$. That is, the condition $\partial \log p(X_i \mid L) / \partial X_i = u_i(X_i) + V_i(X_i)L$ holds exactly and globally.
+
+Applying this general principle to our four distinct nonlinear mechanisms, we explicitly derive $u_i(X_i)$ and $V_i(X_i)$ for each variable:
+\begin{itemize}
+    \item \textbf{For $X_1$ (Exponential):} The inverse is $f_1(x) = \ln x$. Thus, $f_1'(x) = 1/x$ and $f_1''(x) = -1/x^2$. Substituting these yields:
+    \begin{equation}
+        u_1(X_1) = -\frac{1}{X_1} - \frac{\ln X_1}{\sigma_1^2 X_1}, \qquad V_1(X_1) = \frac{a_1}{\sigma_1^2 X_1}.
+    \end{equation}
+    
+    \item \textbf{For $X_2$ (Reciprocal):} The inverse is $f_2(x) = 1/x$. Thus, $f_2'(x) = -1/x^2$ and $f_2''(x) = 2/x^3$. Substituting these yields:
+    \begin{equation}
+        u_2(X_2) = -\frac{2}{X_2} + \frac{1}{\sigma_2^2 X_2^3}, \qquad V_2(X_2) = -\frac{a_2}{\sigma_2^2 X_2^2}.
+    \end{equation}
+    
+    \item \textbf{For $X_3$ (Cubic):} The inverse is $f_3(x) = x^{1/3}$. Thus, $f_3'(x) = \frac{1}{3}x^{-2/3}$ and $f_3''(x) = -\frac{2}{9}x^{-5/3}$. Substituting these yields:
+    \begin{equation}
+        u_3(X_3) = -\frac{2}{3X_3} - \frac{1}{3\sigma_3^2 X_3^{1/3}}, \qquad V_3(X_3) = \frac{a_3}{3\sigma_3^2 X_3^{2/3}}.
+    \end{equation}
+    
+    \item \textbf{For $X_4$ (Hyperbolic Sine):} The inverse is $f_4(x) = \mathrm{arcsinh}(x)$. Thus, $f_4'(x) = \frac{1}{\sqrt{x^2+1}}$ and $f_4''(x) = -\frac{x}{(x^2+1)^{3/2}}$. Substituting these yields:
+    \begin{equation}
+        u_4(X_4) = -\frac{X_4}{X_4^2+1} - \frac{\mathrm{arcsinh}(X_4)}{\sigma_4^2 \sqrt{X_4^2+1}}, \qquad V_4(X_4) = \frac{a_4}{\sigma_4^2 \sqrt{X_4^2+1}}.
+    \end{equation}
+\end{itemize}
+
+In conclusion, the conditional score vector for the full observation $X$ is exactly parameterized by $\mathbf{u}(X) + \mathbf{V}(X)L$. More generally, this example illustrates that the local linearity condition is a condition on the conditional score, not on the structural equation itself. Nonlinear transformations of a linear Gaussian latent signal can still satisfy the condition exactly, provided that the induced conditional score remains affine in $L$.
+
+\section{Details of FOFC Framework}
+\label{app:fofc_details}
+
+Find One Factor Clusters (FOFC) is a clustering framework for learning pure one-factor measurement
+clusters from observed indicators. The goal is to group observed variables that are likely to share the same
+latent parent. FOFC does not assume that the number of latent variables or the cluster assignments are known
+in advance. Instead, it searches for sets of observed variables whose covariance structure is consistent with a
+one-factor measurement model.
+
+The algorithm is built on quartet tests. For a set of four observed variables, FOFC checks whether the quartet
+satisfies the rank pattern expected from a one-factor structure, which is usually implemented through
+vanishing tetrad constraints. A triple of variables is retained as a candidate pure triple if adding any other
+observed variable forms a valid one-factor quartet. These candidate triples are then merged into larger
+clusters, and the final output is obtained by selecting maximal non-overlapping clusters.
+
+\begin{algorithm}[h]
+\caption{Find One Factor Clusters (FOFC)}
+\label{alg:fofc}
+\begin{algorithmic}[1]
+\REQUIRE Observed variables $X$, quartet test
+\ENSURE Recovered measurement clusters $\mathcal C$
+
+\STATE $\mathcal T \leftarrow \emptyset$
+
+\FOR{each triple $S\subset X$ with $|S|=3$}
+    \STATE $\mathrm{Pure} \leftarrow \mathrm{TRUE}$
+    \FOR{each variable $x\in X\setminus S$}
+        \IF{\textsc{QuartetTest}$(S\cup\{x\})=\mathrm{FALSE}$}
+            \STATE $\mathrm{Pure} \leftarrow \mathrm{FALSE}$
+            \STATE \textbf{break}
+        \ENDIF
+    \ENDFOR
+    \IF{$\mathrm{Pure}=\mathrm{TRUE}$}
+        \STATE $\mathcal T \leftarrow \mathcal T\cup\{S\}$
+    \ENDIF
+\ENDFOR
+
+\STATE $\mathcal C_{\mathrm{cand}} \leftarrow \mathcal T$
+
+\FOR{each candidate cluster $C\in \mathcal C_{\mathrm{cand}}$}
+    \FOR{each variable $x\in X\setminus C$}
+        \STATE $\mathrm{Expandable} \leftarrow \mathrm{TRUE}$
+        \FOR{each pair $P\subset C$ with $|P|=2$}
+            \IF{$P\cup\{x\}\notin \mathcal T$}
+                \STATE $\mathrm{Expandable} \leftarrow \mathrm{FALSE}$
+                \STATE \textbf{break}
+            \ENDIF
+        \ENDFOR
+        \IF{$\mathrm{Expandable}=\mathrm{TRUE}$}
+            \STATE $C \leftarrow C\cup\{x\}$
+        \ENDIF
+    \ENDFOR
+\ENDFOR
+
+\STATE $\mathcal C \leftarrow \emptyset$
+
+\WHILE{$\mathcal C_{\mathrm{cand}}\neq \emptyset$}
+    \STATE Select the largest cluster $C^\star$ in $\mathcal C_{\mathrm{cand}}$
+    \STATE $\mathcal C \leftarrow \mathcal C\cup\{C^\star\}$
+    \STATE Remove from $\mathcal C_{\mathrm{cand}}$ all clusters that intersect $C^\star$
+\ENDWHILE
+
+\RETURN $\mathcal C$
+\end{algorithmic}
+\end{algorithm}
+
+Here, \textsc{QuartetTest}$(Q)$ denotes the statistical test used to decide whether a quartet $Q$ is consistent
+with a one-factor measurement structure. In the original FOFC algorithm, this is based on vanishing tetrad
+constraints. The first stage finds candidate pure triples, the second stage grows these triples into larger
+candidate clusters, and the final stage selects maximal non-overlapping clusters as the recovered measurement
+model.
+
+\section{Experiment}
+
+\subsection{Synthetic Dataset}
+\label{app:synthetic_data}
+The synthetic data were generated from a nonlinear structural equation model with latent measurement structure. For each setting, we fixed the number of latent variables \(L\) and the number of observed measurements per latent variable \(M\). We first generated a directed acyclic graph over the latent variables by sampling a random topological ordering, constructing a connected directed tree, and then optionally adding extra directed edges. Each latent edge coefficient was sampled independently from \(\mathrm{Unif}(0.7,1.3)\). Root latent variables were sampled from \(\mathrm{Unif}(a,b)\), while non-root latent variables were generated in topological order as
+
+\begin{equation}
+    Z_j=\sum_{i\in \mathrm{Pa}(j)} \beta_{ij} Z_i+\epsilon_j,\qquad 
+\epsilon_j\sim \mathcal N(0,0.2^2).
+\end{equation}
+Each latent variable \(Z_j\) then generated \(M\) pure observed measurements:
+
+\begin{equation}
+    X_{jm}=b_{jm} f_{jm}\big((m+1)Z_j\big)+\eta_{jm},\qquad
+\eta_{jm}\sim \mathcal N(0,\sigma_x^2).
+\end{equation}
+The loading coefficient \(b_{jm}\) had a random sign and magnitude sampled from \(\mathrm{Unif}(2,5)\). The nonlinear measurement function \(f_{jm}\) was chosen from \(\{\sin,\sinh,\tanh,\mathrm{softplus}\}\). In the single-function setting, all measurements in a dataset used the same nonlinear function; in the mixed setting, each measurement was assigned a function independently. The observation noise level \(\sigma_x\) was selected from a predefined grid. All datasets were generated with fixed random seeds for reproducibility, and each observed variable was standardized before evaluation. All experiments are run on nodes with 128 logical CPU cores.
+
+\subsection{Real-world Dataset}
+\label{app:real_data}
+The real-world dataset used in this study is based on the August 2025 vintage of FRED-MD, a monthly U.S. macroeconomic database introduced by McCracken and Ng (2015) as a publicly accessible and regularly updated resource for large-scale empirical macroeconomic analysis. The raw file contains monthly macroeconomic and financial indicators, together with the transformation code row provided by FRED-MD. After removing this metadata row, the sample spans January 1959 to July 2025. For our real-data experiment, we focus on a financially interpretable subset of 14 variables organized into four latent macro-financial groups: interest rates, credit conditions, foreign exchange, and stock-market/volatility conditions. The interest-rate group includes the federal funds rate, short-term Treasury bill rates, medium- and long-term Treasury yields, and the term spread; the credit group includes Baa corporate bond yields and credit spreads; the foreign-exchange group includes a trade-weighted dollar index and bilateral exchange-rate proxies; and the stock/volatility group includes the S\&P 500, a valuation proxy, and a volatility proxy. When a requested series was unavailable in the current FRED-MD vintage, we used the closest available proxy or constructed a spread from available series. The final analysis used the common non-missing sample of the selected variables, applied a first-difference preprocessing step, and evaluated the learned latent CPDAG against the domain-specified macro-financial structure.
+
+
+
+
+
+\subsection{More Experiment Results}
+\label{app:more_exp}
+\begin{table}[h]
+\centering
+\caption{Sensitivity to noise level on L4M3 with $n=3000$.}
+\label{tab:noise_sensitivity_l4m3}
+\begin{tabular}{c|c|cc}
+\toprule
+Noise & Cluster F1 & Structure F1 & Structure SHD \\
+\midrule
+1.00 & $0.7143 \pm 0.2771$ & $0.5430 \pm 0.3031$ & $2.0000 \pm 1.1466$ \\
+0.75 & $0.8663 \pm 0.2160$ & $0.7277 \pm 0.2291$ & $1.3960 \pm 1.0341$ \\
+0.50 & $0.9387 \pm 0.1475$ & $0.8469 \pm 0.1764$ & $0.9540 \pm 1.0593$ \\
+0.25 & $0.9910 \pm 0.0556$ & $0.9502 \pm 0.1088$ & $0.2820 \pm 0.5789$ \\
+0.15 & $0.9993 \pm 0.0149$ & $0.9643 \pm 0.0991$ & $0.1900 \pm 0.4923$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Sensitivity to latent variable range with $n=3000$ and noise level fixed at $0.15$.}
+\label{tab:range_sensitivity_l4m3}
+\begin{tabular}{c|c|cc}
+\toprule
+Range & Cluster F1 & Structure F1 & Structure SHD \\
+\midrule
+$[-0.5, 0.5]$ & $0.9993 \pm 0.0149$ & $0.9643 \pm 0.0991$ & $0.1900 \pm 0.4923$ \\
+$[-1, 1]$ & $0.9452 \pm 0.1320$ & $0.8268 \pm 0.2060$ & $0.8780 \pm 0.9492$ \\
+$[-1.5, 1.5]$ & $0.7543 \pm 0.2451$ & $0.6064 \pm 0.2661$ & $1.8280 \pm 1.0792$ \\
+$[-2, 2]$ & $0.6025 \pm 0.2382$ & $0.5133 \pm 0.2901$ & $2.1960 \pm 1.2201$ \\
+$[-2.5, 2.5]$ & $0.4990 \pm 0.2203$ & $0.4348 \pm 0.3102$ & $2.3980 \pm 1.1757$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The sensitivity results show that the proposed method degrades smoothly as the data-generating process becomes harder. When the observation noise increases from $0.15$ to $1.00$, the clustering F1 decreases from $0.9993$ to $0.7143$, while the skeleton F1 decreases from $0.9643$ to $0.5430$ and the skeleton SHD increases from $0.1900$ to $2.0000$. This confirms that both the Hessian-rank clustering stage and the downstream structure learning stage are affected by increased measurement noise, with the structure learning performance degrading more strongly because it depends on the quality of the recovered latent clusters and on subsequent conditional independence tests.
+
+A similar monotonic trend is observed when enlarging the latent variable range while fixing the noise level at $0.15$. Under the default range $-0.5,0.5$, the method achieves near-perfect clustering and strong skeleton recovery. As the range expands to $-2.5,2.5$, the clustering F1 drops to $0.4990$, the skeleton F1 drops to $0.4348$, and the skeleton SHD increases to $2.3980$. This suggests that larger latent ranges make the nonlinear transformations more challenging for the Hessian rank test, likely because the observations enter stronger nonlinear or saturated regimes. Overall, these results support the expected behavior: the method performs best under moderate noise and moderate latent variation, and its performance deteriorates predictably as either source of difficulty increases.
+
+
+\section{Broader Impact}
+\label{app:border}
+
+This work may help improve the interpretability of latent-variable models in domains where observed variables are noisy nonlinear measurements of hidden factors, such as economics, finance, health care, and scientific discovery. By using cross-Hessian rank constraints to identify latent dimensions and latent causal structure, the proposed method can provide more structured explanations of high-dimensional observations. However, in sensitive applications, the recovered graph should be viewed as exploratory evidence rather than definitive causal knowledge, and should be interpreted together with domain expertise and data-quality considerations.
+
+\section{Limitations}
+\label{app:limit}
+
+The current application to latent-variable location and causal discovery follows the pure measurement model setting, where observed indicators are assumed to be associated with latent variables in a structured way. More general measurement structures, such as mixed indicators, correlated measurement errors, or complex observed causal relations, may require additional algorithmic development.
+% \section{Limitation}
+
+\clearpage

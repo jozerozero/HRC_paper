@@ -1,0 +1,1140 @@
+\documentclass{article}
+
+% if you need to pass options to natbib, use, e.g.:
+%     \PassOptionsToPackage{numbers, compress}{natbib}
+% before loading neurips_2026
+
+% The authors should use one of these tracks.
+% Before accepting by the NeurIPS conference, select one of the options below.
+% 0. "default" for submission
+\usepackage{neurips_2026}
+
+\usepackage{amsmath}
+\usepackage{graphicx} 
+\usepackage{titletoc}
+\newcommand\DoToC{%
+  \startcontents
+  \printcontents{}{1}{\hrulefill\vskip0pt}
+  \vskip0pt \noindent\hrulefill
+  }
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage{booktabs}
+\usepackage{enumerate}
+\usepackage{subcaption}
+\usepackage{bbding} 
+\usepackage{enumitem}
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+\usepackage{hyperref}       % hyperlinks
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{xcolor}    
+\usepackage{algorithm}
+\usepackage{algorithmic}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit}
+
+\usepackage{ulem}
+\usepackage[table]{xcolor}
+\usepackage{colortbl}
+\usepackage{amsmath}
+% \usepackage{amsthm}
+% \usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage{makecell}
+\usepackage{algorithm}
+\usepackage{amsfonts, amssymb}
+\usepackage{algorithmic}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage[mathscr]{eucal}
+\usepackage{bm}
+\usepackage{graphicx}
+\usepackage{multirow}
+
+\usepackage{amsmath,lipsum}
+\usepackage{amssymb} 
+\usepackage{wrapfig}
+\usepackage{ulem}
+\input{math_commands.tex}
+
+\usepackage[english]{babel}
+\newtheorem{proposition}{Proposition}
+\newtheorem{theorem}{Theorem}
+\newtheorem{example}{Example}
+\newtheorem{corollary}{Corollary}[theorem]
+\newtheorem{lemma}{Lemma}
+\newtheorem{definition}{Definition}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    citecolor=teal,
+    urlcolor=cyan
+}
+% \newtheorem{corollary}{Corollary}
+\newtheorem{assumption}{Assumption}
+\setlength{\floatsep}{5pt plus 2pt minus 2pt}
+\setlength{\textfloatsep}{5pt plus 2pt minus 2pt}
+\setlength{\intextsep}{5pt plus 2pt minus 2pt}
+\usepackage{subfiles}
+\usepackage{xr}
+\definecolor{myblue}{HTML}{b2f0ff}
+\definecolor{myblue2}{HTML}{cef5ff}
+\definecolor{myblue3}{HTML}{e7faff}
+
+\usepackage{xcolor}
+\newcommand{\yujia}[1]{{\textcolor{teal}{\it yujia: #1}}}
+
+
+\usepackage{todonotes}  %% haoyue
+
+% to compile a preprint version, e.g., for submission to arXiv, add add the
+% [preprint] option:
+%     \usepackage[preprint]{neurips_2025}
+
+
+% to compile a camera-ready version, add the [final] option, e.g.:
+%     \usepackage[final]{neurips_2025}
+
+
+% to avoid loading the natbib package, add option nonatbib:
+%    \usepackage[nonatbib]{neurips_2025}
+
+
+% the "default" option is equal to the "main" option, which is used for the Main Track with double-blind reviewing.
+% 1. "main" option is used for the Main Track
+%  \usepackage[main]{neurips_2026}
+% 2. "position" option is used for the Position Paper Track
+%  \usepackage[position]{neurips_2026}
+% 3. "dandb" option is used for the Datasets & Benchmarks Track
+ % \usepackage[dandb]{neurips_2026}
+% 4. "creativeai" option is used for the Creative AI Track
+%  \usepackage[creativeai]{neurips_2026}
+% 5. "sglblindworkshop" option is used for the Workshop with single-blind reviewing
+ % \usepackage[sglblindworkshop]{neurips_2026}
+% 6. "dblblindworkshop" option is used for the Workshop with double-blind reviewing
+%  \usepackage[dblblindworkshop]{neurips_2026}
+
+% After being accepted, the authors should add "final" behind the track to compile a camera-ready version.
+% 1. Main Track
+ % \usepackage[main, final]{neurips_2026}
+% 2. Position Paper Track
+%  \usepackage[position, final]{neurips_2026}
+% 3. Datasets & Benchmarks Track
+ % \usepackage[dandb, final]{neurips_2026}
+% 4. Creative AI Track
+%  \usepackage[creativeai, final]{neurips_2026}
+% 5. Workshop with single-blind reviewing
+%  \usepackage[sglblindworkshop, final]{neurips_2026}
+% 6. Workshop with double-blind reviewing
+%  \usepackage[dblblindworkshop, final]{neurips_2026}
+% Note. For the workshop paper template, both \title{} and \workshoptitle{} are required, with the former indicating the paper title shown in the title and the latter indicating the workshop title displayed in the footnote.
+% For workshops (5., 6.), the authors should add the name of the workshop, "\workshoptitle" command is used to set the workshop title.
+% \workshoptitle{WORKSHOP TITLE}
+
+% "preprint" option is used for arXiv or other preprint submissions
+ % \usepackage[preprint]{neurips_2026}
+
+% to avoid loading the natbib package, add option nonatbib:
+%    \usepackage[nonatbib]{neurips_2026}
+
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+\usepackage{hyperref}       % hyperlinks
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{microtype}      % microtypography
+\usepackage{xcolor}         % colors
+
+% Note. For the workshop paper template, both \title{} and \workshoptitle{} are required, with the former indicating the paper title shown in the title and the latter indicating the workshop title displayed in the footnote. 
+% \title{Learning the Structure of Nonlinear Latent Variable Models via Hessian Rank Constraint}
+\title{Hessian Rank Constraint for Learning Structure of Nonlinear Latent Variable Models}
+
+
+% The \author macro works with any number of authors. There are two commands
+% used to separate the names and addresses of multiple authors: \And and \AND.
+%
+% Using \And between authors leaves it to LaTeX to determine where to break the
+% lines. Using \AND forces a line break at that point. So, if LaTeX puts 3 of 4
+% authors names on the first line, and the last on the second line, try using
+% \AND instead of \And before the third author name.
+
+
+\author{%
+  David S.~Hippocampus\thanks{Use footnote for providing further information
+    about author (webpage, alternative address)---\emph{not} for acknowledging
+    funding agencies.} \\
+  Department of Computer Science\\
+  Cranberry-Lemon University\\
+  Pittsburgh, PA 15213 \\
+  \texttt{hippo@cs.cranberry-lemon.edu} \\
+  % examples of more authors
+  % \And
+  % Coauthor \\
+  % Affiliation \\
+  % Address \\
+  % \texttt{email} \\
+  % \AND
+  % Coauthor \\
+  % Affiliation \\
+  % Address \\
+  % \texttt{email} \\
+  % \And
+  % Coauthor \\
+  % Affiliation \\
+  % Address \\
+  % \texttt{email} \\
+  % \And
+  % Coauthor \\
+  % Affiliation \\
+  % Address \\
+  % \texttt{email} \\
+}
+
+
+\begin{document}
+
+
+\maketitle
+
+
+\begin{abstract}
+% Learning latent causal structure from observed data remains challenging, especially in nonlinear systems, where recent breakthroughs often rely on restrictive conditions such as linearity, invertibility, or posterior compression. To relax these conditions, we introduce the Hessian Rank Constraint (\textbf{HRC} in short). Specifically, we show that the cross-Hessian rank of the log-density of observed variables identifies the number of latent variables needed to account for the dependence between two groups of observed variables. This yields a new structural criterion for nonlinear latent causal modeling, positioning \textbf{HRC} as a foundational principle for characterizing latent structure in nonlinear systems. Building on this principle, \textbf{HRC} can be seamlessly incorporated into existing latent causal discovery frameworks, allowing classical linear pipelines to extend to nonlinear settings with minimal modification. The resulting procedure consistently recovers the measurement structure and the Markov equivalence class of latent variables. Experimental results on synthetic and real-world datasets support our theoretical claims.
+% Learning causal structure among latent variables from observed data is particularly challenging in nonlinear settings, where existing methods often depend on restrictive assumptions such as linearity, invertibility, or differentiable posterior compression. To address this challenge, we introduce the Hessian Rank Constraint (HRC), a new structural criterion for nonlinear latent causal modeling. Specifically, we show that when two groups of observed variables are conditionally independent given a latent variable set, the rank of the cross-Hessian of the log-density identifies the dimension of that latent variables. This reveals latent structure through the second-order derivative of the observed distribution and provides a nonlinear analogue of classical covariance rank constraints in linear latent variable models. Based on HRC, we provide a foundational building block that can be seamlessly incorporated into existing algorithms for causal clustering and causal discovery among latent variables. Experiments on synthetic data validate the theoretical results, and experiments on a real-world macroeconomic dataset demonstrate that the method recovers economically interpretable latent structure.
+
+% Uncovering latent variables, together with their relations from observed data, is a particular challenge, where existing methods often depend on restrictive assumptions such as linear relations and invertible mixing functions. Instead, we aim to address this problem under a completely different assumption. In particular, we assume that the first-order derivative of conditional distribution of observed variables given each latent variable is close to linear. If the noise level is not very high or the nonlinear function is not very strong, then this assumption naturally holds true. Interestingly, in this case, although the nonlinear function itself can be strong, we show that when two groups of observed variables are conditionally independent given a latent variable set, the rank of the cross-Hessian of the log-density identifies the dimension of that latent variables. Based on HRC, we can naturally produce the locations of latent variables and furthermore, by making use of the measured variables as surrogates, we can also learn the causal realtions among latent variables up to Markov Equalance class.  Experiments on synthetic data validate the theoretical results, and experiments on a real-world macroeconomic dataset demonstrate that the method recovers economically interpretable latent structure.
+
+% Uncovering latent variables and their causal relations from observed data is a fundamental yet challenging problem, as existing methods often rely on restrictive assumptions such as linear relations or invertible mixing functions. Instead, we address this problem under a completely different assumption and propose the Hessian Rank Constraint (\textbf{HRC}) as a new criterion for nonlinear latent causal modeling. In particular, we assume that the first-order derivatives of the conditional log-density of the observed variables are close to linear. This assumption only constrains the conditional log-density derivatives, allowing the mixing functions from latent variables to observed variables to remain nonlinear, and can be naturally satisfied when the noise level is low or the nonlinearity is not too strong. Interestingly, under this condition, we show that if two groups of observed variables are conditionally independent given a set of latent variables, then the rank of the Hessian of the log-density identifies the number of latent variables in the d-separating set. Based on \textbf{HRC}, we can identify the locations of latent variables and, furthermore, recover the causal relations among latent variables up to the Markov equivalence class by using the measured variables as surrogates. Experiments on synthetic and real-world datasets support the theoretical claims and recover economically interpretable latent structure.
+
+% Uncovering latent variables and their causal relations from observed data is a fundamental yet challenging problem, as existing methods often rely on restrictive assumptions such as linear relations or invertible mixing functions. We address this problem under a completely different type of assumption and propose the Hessian Rank Constraint (\textbf{HRC}) as a new criterion for nonlinear latent causal modeling. Specifically, we assume that the first-order derivatives of the conditional log-density of the observed variables with respect to the latent variables are close to linear. This assumption only constrains the conditional log-density derivatives, allowing the mixing functions from latent variables to observed variables to remain nonlinear, and can be naturally satisfied when the noise level is low or the nonlinearity is not too strong. Under this condition, we show that if two groups of observed variables are conditionally independent given a set of latent variables, then the rank of the cross-Hessian of the observed log-density identifies the number of latent variables in the d-separating set. This rank-based characterization enables us to identify the locations of latent variables and further recover the causal relations among latent variables up to the Markov equivalence class by using observed variables as surrogates. Experimental results support the theoretical claims. 
+
+Uncovering latent variables and their causal relations from observed data is a fundamental yet challenging problem. Existing methods often rely on restrictive assumptions such as linear relations or invertible mixing functions. To better address this problem under general nonlinear mixing procedures, we propose a condition called Hessian Rank Constraint (\textbf{HRC}) as a primitive rank-based tool for nonlinear latent causal discovery. In particular, we show that, interestingly, a particular rank-based property arises from the cross-Hessian of the observed-data log-density in the nonlinear case that reveals information about the latent variables and is reduced to the Tetrad constraints in the linear Gaussian case.  
+When two groups of observed variables are d-separated by a set of lower-dimensional latent variables, the rank of this cross-Hessian is equal to the dimension of latent variables, under a mild local linearity assumption on the conditional log-density derivatives. This assumption can be naturally satisfied when the noise level is low or the relevant nonlinearity is not very strong. Based on HRC, we identify the locations of latent variables and recover causal relations among latent variables up to the Markov equivalence class by using observed variables as surrogates. Experimental results on synthetic and real-world datasets support the theoretical claims. 
+% and recover economically interpretable latent structure.
+
+% We address this problem from a completely different perspective and propose the Hessian Rank Constraint (HRC) as a new criterion for nonlinear latent causal modeling. Under a local linearity assumption on the first-order derivatives of the conditional log-density with respect to the observed variables, we show that if two groups of observed variables are conditionally independent given a set of latent variables, then the rank of the cross-Hessian identifies the number of latent variables that d-separate them. This assumption is mild in regimes where the nonlinearity is not too strong or the noise level is moderate. Based on HRC, we can naturally produce the locations of latent variables and furthermore, by making use of the measured variables as surrogates, we can also learn the causal relations among latent variables up to Markov equivalence class. Experiments on synthetic data support the theory, and experiments on a real-world macroeconomic dataset demonstrate that the method recovers economically interpretable latent structure.
+% 提出一种新的约束去刻画非线性model的d分离，有隐变量的
+% 定位隐变量和学结构
+
+
+
+% Learning latent causal structure from observed data remains challenging, especially in nonlinear systems, where recent breakthroughs often rely on restrictive conditions such as linearity, invertibility, or posterior compression. To relax these conditions, we introduce the Hessian Rank Constraint (\textbf{HRC} in short). Specifically, we find that the cross-Hessian rank of the log-density of observed variables identifies the number of latent variables needed to account for the dependence between two groups of observed variables. This provides a new criterion for nonlinear latent causal modeling, establishing \textbf{HRC} as a foundational principle for characterizing latent structure in nonlinear systems. Building on this criterion, \textbf{HRC} can be seamlessly incorporated into existing latent causal discovery frameworks, allowing classical linear pipelines to extend to nonlinear settings with minimal modification. The resulting procedure consistently recovers the measurement structure and the Markov equivalence class of latent variables. Experimental results on synthetic and real-world datasets support our theoretical claims.
+
+% Experiments on synthetic and real-world datasets support the theory. 
+% Learning latent causal structure from observed data remains challenging, especially in nonlinear systems where many existing identifiability results rely on restrictive conditions such as linearity, invertibility, or posterior compression. To relax these conditions, we introduce the Hessian Rank Constraint (\textbf{HRC} in short). Specifically, we show that the rank of the cross-Hessian of the observed log-density identifies the latent dimensionality underlying the dependence between two groups of observed variables. This result provides a new criterion for nonlinear causal modeling, analogous in role to linear cross-covariance rank, for characterizing latent variable structure. Due to this analogicalness, we can readily integrate it into existing latent causal discovery methods, allowing classical linear pipelines to be extended to nonlinear settings with minimal modification. This yields a consistent procedure that recovers the measurement structure and the Markov equivalence class of latent causal relations. Experiments on synthetic and real-world datasets support the theory.
+% Discovering structure among latent variables from observed data is a fundamental challenge in causal discovery. Although current methods achieve identifiability of the latent causal model by leveraging rank constraints, they often necessitate stringent conditions, such as linearity, invertibility, and the posterior compression assumptions. To mitigate the need for these strict assumptions, we introduce the Hessian Rank Constraint (\textbf{HRC} in short). Specifically, we find that the rank of the cross-Hessian of pairs of observed variables induces the minimum number of latent variables that d-separate the two sets. This yields a nonlinear analogue of linear cross-covariance rank and establishes \textbf{HRC} as a structural criterion for nonlinear latent variable models. Building on this result, we can simply extend the classical latent causal discovery from linear to nonlinear settings, leading to a consistent procedure that recovers the measurement structure and the Markov equivalence class of latent causal relations. Experiments on synthetic and real-world datasets support the theory.
+
+% We introduce the Hessian Rank Constraint (\textbf{HRC} in short), a method for causal discovery under the general nonlinear process. We show that, when dependence among observed variables is mediated by latent variables, the rank of the cross-Hessian of the log-density of observed variables identifies the dimension of the latent variables. This yields a nonlinear analogue of linear cross-covariance rank and establishes \textbf{HRC} as a structural criterion for nonlinear latent variable models. Building on this result, we derive observable rank-based criteria for two fundamental tasks in latent causal discovery: identifying pure measurement models and characterizing conditional independence relations among latent variables. These results extend classical latent causal discovery pipelines beyond the linear setting, leading to a consistent procedure that recovers both the measurement structure and the Markov equivalence class of latent causal relations. Experiments on synthetic and real-world datasets support the theoretical results of our method.
+% This paper is concerned with the causal discovery of latent variable models in nonlinear systems. Traditional methods heavily rely on cross-covariance structures such as vanishing tetrads, which restricts their applicability to linear settings. This leaves open the critical question of how to reliably discover pure measurement models when causal mechanisms are nonlinear. In this paper, we bridge this gap by proving that the rank of the cross-Hessian matrix over observed variables exactly determines the dimensionality of the latent space mediating their dependence. By establishing the cross-Hessian rank as a rigorous nonlinear counterpart to linear cross-covariance rank, we seamlessly extend existing constraint-based methods to nonlinear settings. Our framework is provably point-wise consistent and recovers the correct Markov equivalence class of the underlying latent structure. Finally, we leverage automatic differentiation to provide a scalable implementation, with experiments validating our theoretical guarantees.
+% Causal discovery of latent variable models remains fundamentally challenging in nonlinear systems. Existing constraint-based approaches for learning measurement models, identifying which observed variables are generated by which latent confounders, rely heavily on cross-covariance structures, such as vanishing tetrads, restricting them to linear settings. This leaves open the critical question of how to reliably discover pure measurement models when causal mechanisms are nonlinear. In this paper, we bridge this gap by proving that the rank of a suitable cross-Hessian matrix over observed variables exactly determines the dimensionality of the latent space mediating their dependence. By establishing Cross-Hessian Rank (CHR) as a rigorous nonlinear counterpart to linear cross-covariance rank, we develop a principled, distribution-free structural search algorithm. Our method seamlessly replaces traditional linear oracles with a CHR-based conditional independence test, allowing us to accurately cluster observed variables into pure nonlinear measurement models. Under suitable regularity conditions, the proposed structure learning procedure is provably point-wise consistent. Furthermore, by leveraging modern automatic differentiation frameworks, our theoretical formulation translates into a highly scalable algorithm. Experiments on synthetic and real-world datasets validate our identifiability guarantees and demonstrate strong empirical performance in discovering nonlinear latent structures.
+\end{abstract}
+
+
+
+\section{Introduction}
+% 1. 因果发现是什么，其中一个重要的任务是学习隐变量之间的结构
+% 2. 现有的方法分类
+% 3. 这些方法以来严重的假设，例如xxxx
+% 4. 提出我们的方法
+
+% 直接转折一次，开头直接说causal Discovery with latent variable (含有隐变量是经典的工作), 
+% Causal discovery aims to infer causal relationships from observational data \citep{spirtes2000causation,pearl2019seven}. But most classical methods \citep{spirtes2000causation,chickering2002optimal,shimizu2006linear} assume the absence of latent confounders, an assumption often violated in practice. To address this challenge, prior work has developed methods such as FCI and its variants \citep{spirtes2000causation,pearl2000causality,zhang2008completeness,colombo2012learning,akbari2021recursive}, which leverage conditional independence information to recover causal structure in the presence of latent confounding. However, while these methods can reveal hidden confounders, they offer limited insight into the causal relationships among the latent variables themselves. As a result, learning causal structure among latent variables has become an important direction in causal discovery, often under the assumption that observed variables are not directly adjacent \citep{silva2006learning,kummerfeld2016causal}.
+
+% Discovering causal structure in the presence of latent confounders is one of the most challenging problems in causal discovery. Existing methods, such as FCI and its variants \citep{spirtes2000causation,pearl2000causality,zhang2008completeness,colombo2012learning,akbari2021recursive}, use conditional independence information to recover causal structure under latent confounding. However, these methods offer limited insight into causal relationships among latent variables, which has motivated growing interest in latent causal structure learning, often under the assumption that observed variables are not directly adjacent \citep{silva2006learning,kummerfeld2016causal}.
+
+% Recovering causal structure among latent variables typically requires additional structural or parametric assumptions, such as linearity or discreteness. Existing approaches leverage a range of statistical properties, including rank constraints \citep{silva2006learning,kummerfeld2016causal,huang2022latent,xie2022identification,dong2023versatile}, higher-order moments \citep{shimizu2009estimation,cai2019triad,xie2020generalized,adams2021identification,chen2022identification}, matrix decomposition \citep{anandkumar2013learning,chen2025identification}, copula-based formulations \citep{cui2018learning}, multi-domain information \citep{zeng2021causal,li2023causal,sturma2023unpaired,zhang2024causal}, and mixture-based oracles \citep{kivva2021learning}. Despite these differences, most existing methods rely on linear measurement relations from latent to observed variables, which are often unrealistic in practice
+
+% To extend to the nonlinear setting, \cite{kong2023identification} first identify the latent variables on a specific type of latent variable model and further identify the structure among latent variables. However, they assume a differentiable invertible mapping between latent variables, exogenous noise, and observed variables. More recently, \citep{prashant2025differentiable} characterize nonlinear latent hierarchical structure from a different angle: they leverage the rank of the Jacobian of the conditional expectation map between groups of observed variables to infer the size of the smallest latent separator, and then use this characterization to recover the latent hierarchy.
+
+% In this work, we use another alternative perspective by introducing the Hessian Rank Constraint (\textbf{HRC}), a foundational criterion for nonlinear latent causal modeling. Specifically, we show that, when two groups of observed variables are conditionally independent given a set of latent variables, the cross-Hessian rank of the log-density identifies the dimension of the latent variables that d-separates them. As a result, \textbf{HRC} provides a basic structural principle for characterizing latent dependence. Building on this principle, \textbf{HRC} can be directly integrated into existing pipelines: it yields a cross-Hessian rank-1 criterion for FOFC-style \citep{kummerfeld2016causal} clustering of pure measurement structure, and a rank-based oracle for PC-MIMBUILD-style \citep{silva2006learning} structural discovery among latent variables. In practice, these quantities can be estimated from observed data via neural score estimation, allowing classical linear procedures to extend naturally to nonlinear settings with minimal modification. Experiment results on synthetic data and real-world dataset support our theoretical claims.
+
+% Discovering causal structure in the presence of latent confounders is one of the central and most challenging problems in causal discovery. Classical approaches, such as FCI and its variants \citep{spirtes2000causation,pearl2000causality,zhang2008completeness,colombo2012learning,akbari2021recursive}, use conditional independence information to recover aspects of the causal graph under latent confounding. However, while these methods can detect the presence of hidden common causes and characterize equivalence classes over observed variables, they provide limited insight into the causal relationships among the latent variables themselves. This limitation has motivated a growing line of work on latent causal structure learning, often under the assumption that observed variables are leaves in the graph and are not directly adjacent \citep{silva2006learning,kummerfeld2016causal}.
+
+Discovering causal structure in the presence of causally-related latent confounders is one of the central and most challenging problems in causal discovery. Classical approaches, such as FCI and its variants \citep{spirtes2000causation,pearl2000causality,zhang2008completeness,colombo2012learning,akbari2021recursive,mokhtarian2025recursive}, use conditional independence information to recover aspects of the causal graph under latent confounding. However, these methods do not determine the number and the locations of latent variables, which has motivated a growing line of work on causal discovery among latent variables \citep{silva2006learning,kummerfeld2016causal}.
+
+Recovering causal structure among latent variables is typically studied in settings where observed variables are leaves in the graph and are not directly adjacent. Within this setting, existing approaches rely on additional structural or distributional assumptions and exploit a variety of statistical signatures, including rank constraints \citep{silva2006learning,kummerfeld2016causal,huang2022latent,xie2022identification,dong2023versatile}, higher-order moments \citep{shimizu2009estimation,cai2019triad,xie2020generalized,adams2021identification,chen2022identification}, matrix decomposition \citep{anandkumar2013learning,chen2025identification}, copula-based formulations \citep{cui2018learning}, multi-domain information \citep{zeng2021causal,li2023causal,sturma2023unpaired,zhang2024causal}, and mixture-based oracles \citep{kivva2021learning,kivva2022identifiability}. Despite their methodological diversity, most of these methods still rely on restrictive assumptions, such as linear measurement relations from latent to observed variables or discrete latent variables. These assumptions may be hard to satisfy in real-world scenarios, where observed variables are often generated through general nonlinear processes. Please refer to Appendix \ref{app:related_works} for further discussion of related work on causal discovery in the presence of latent variables.
+
+
+Extending causal discovery among latent variables to the general nonlinear setting remains relatively underexplored, and most of them focus on a special class of hierarchical latent-structure discovery problems. In this direction, \citet{kong2023identification} first identifies hierarchical latent variables under a specific nonlinear latent variable model and then recovers the structure among them. However, they assume that latent variables are deterministic functions of measured variables. This assumption is often violated, for instance, if each measured variable has its own noise. More recently, \citet{prashant2025differentiable} study the nonlinear latent hierarchical model from a different perspective. Specifically, they leverage the rank of the Jacobian of the conditional expectation mapping between groups of observed variables to infer the size of separating latent sets and recover the latent structures. Nevertheless, they assume the existence of a function of the measured variables with the same dimensionality of the latent variables to make them conditionally independent. 
+Although these works mark important steps, they primarily focus on a specific class of hierarchical latent-structure discovery problems and rely on restrictive assumptions. For causal discovery among latent variables under general nonlinear mixing processes, a more primitive tool is still urgently needed. 
+% analogous to tetrad or rank constraints in linear latent variable models.
+% In summary, identifying causal structure among latent variables under suitable conditions remains a difficult problem.
+
+% 假设内容-》这个假设不弱-〉基于这个假设的结果-》这个结果有多牛逼-〉下游任务
+
+% This problem cannot be properly solved without any further assumptions. To this end, we assume that the first-order derivatives of the conditional log-density of the observed variables with respect to the latent variables are approximately linear for each value of the latent variables. Note that this assumption only constrains the first-order derivatives of the conditional log-density of the observed variables, so the mixing functions from latent variables to observed variables can still be nonlinear. Moreover, this assumption can be naturally satisfied when the noise level is low or the relevant nonlinearity is not too strong. Interestingly, under this assumption, when two groups of observed variables are conditionally independent given a latent variables, the rank of the cross-Hessian of the observed log-density identifies the dimension of the separating latent variables. This result motivates the Hessian Rank Constraint (\textbf{HRC}) as a rank-based criterion for nonlinear latent causal modeling. In the special case of linear measurement models, \textbf{HRC} reduces to the familiar rank-deficiency constraint used in latent causal discovery \citep{huang2022latent}.
+
+Accordingly, in this paper, we propose a primitive tool for causal discovery among latent variables under general nonlinear mixing procedures. In linear latent variable models, Tetrad constraints characterize rank deficiencies in cross-covariance matrices \citep{huang2022latent}. Interestingly, we show that an analogous rank-based property also arises in the nonlinear setting. Specifically, if two groups of observed variables are d-separated by a lower-dimensional set of latent variables, then the cross-Hessian of the observed-data log-density has rank equal to the dimension of the separating latent variables, under a mild local linearity assumption that holds for the conditional log-density derivatives. Furthermore, this assumption is compatible with the nonlinear mixing procedure from latent to observed variables and is naturally satisfied in regimes with low noise or moderate nonlinearity. Taken together, these observations lead to the Hessian Rank Constraint (\textbf{HRC}), a primitive rank-based criterion for nonlinear latent causal discovery.
+
+
+% In particular, when two groups of observed variables are d-separated by a set of lower-dimensional latent variables, the rank of the cross-Hessian of the observed-data log-density is equal to the dimension of the latent variables, under a mild local linearity assumption on the conditional log-density derivatives. Moreover, this assumption still allows nonlinear mixing functions from latent variables to observed variables and can be naturally satisfied when the noise level is low or the relevant nonlinearity is not too strong. We formulate this condition as Hessian Rank Constraint (\textbf{HRC}), which serves as a primitive rank-based criterion for nonlinear latent causal discovery.
+
+% Accordingly, this paper develops a basic rank-based criterion for causal discovery with latent variables under general nonlinear mixing. In linear latent variable models, Tetrad constraints characterize rank deficiencies in cross-covariance matrices \citep{huang2022latent}. We show that a counterpart of this phenomenon emerges beyond the linear case through higher-order information in the observed distribution. Specifically, if two groups of observed variables are d-separated by a lower-dimensional set of latent variables, then the cross-Hessian of the observed-data log-density has rank equal to the dimension of the separating latent variables, provided that a mild local linearity condition holds for the conditional log-density derivatives. This condition does not require the latent-to-observed mixing functions to be linear; rather, it is compatible with nonlinear mixing and is naturally satisfied in regimes with low noise or moderate nonlinearity. We refer to this property as the Hessian Rank Constraint (\textbf{HRC}), which provides a primitive rank-based criterion for nonlinear latent causal discovery.
+
+% a primitive rank-based criterion for nonlinear latent causal modeling, which includes the linear case as a special case. 
+
+Moreover, our proposed causal discovery method can identify the locations of latent variables and recover causal relations among latent variables up to the Markov equivalence class by using measured variables as surrogates. Moreover, it can also be seamlessly incorporated with minimal modification into existing causal clustering methods for one-factor measurement models \citep{kummerfeld2016causal} and into PC-style rank-based causal discovery among latent variables \citep{silva2006learning,dong2023versatile}. Experiments on synthetic data support our theoretical results, and experiments on a real-world macroeconomic dataset show that the proposed approach recovers economically interpretable latent structure, highlighting its potential for practical nonlinear latent causal discovery.
+
+% their key differentiability condition assumes that, for any group of observed and latent variables, the dependence of the latent variables on the observed variables can be captured by a differentiable low-dimensional representation. In summary, identifying causal structure among latent variables under suitable conditions remains a difficult problem.
+
+% Certainly, this general problem cannot be properly solved without any assumption on the the mixing process. Interestingly, we notice that if the first-order derivative of the conditional distribution is approximately linear for each value of latent variables, although the functions from latent variables to observed variables can be strongly nonlinear, the rank of the cross-Hessian of the log-density identifies the dimension of that latent variables, when two groups of observed variables are conditionally independent given a latent variable set. In particular, if the noise level is low or the nonlinearity is not too strong, the aforementioned assumption usually holds true. As a result, we introduce the Hessian Rank Constraint (HRC) as a basic criterion for nonlinear latent causal modeling, which contains the rank deficiency method of linear causal discovery of latent variables as a special case. Furthermore, based on this criterion, we can discover not only the location of the latent variables, but also identify the general nonlinear measurement model up to Markov equivalence class. More broadly, our method can be seamlessly incorporated into existing causal clustering in one-factor measurement models \citep{kummerfeld2016causal}, as well as a rank-based constraint for PC-style causal discovery among latent variables \citep{silva2006learning} with minimal modification. Experimental results on synthetic data support our theoretical results, and results on a real-world macroeconomic dataset further show that the proposed approach can recover economically interpretable latent structure, highlighting its potential in real-world applications.
+
+% we can discover not only the location of the latent variables, but also the correlation among latent variables of the measurement model. 
+
+% In this work, we propose an alternative perspective based on the second-order derivatives of the log-density of the observed variables and introduce the Hessian Rank Constraint (HRC), a basic criterion for nonlinear latent causal modeling. Specifically, we show that when two groups of observed variables are conditionally independent given a latent variable set, the rank of the cross-Hessian of the log-density identifies the dimension of that latent variables. In this sense, the proposed HRC can be viewed as a nonlinear analogue of the classical covariance rank constraints underlying tetrad-based methods in linear latent causal models \citep{glymour1988exploring,spirtes2000causation}.
+
+% More broadly, the proposed HRC serves as a foundational building block for nonlinear latent causal discovery and can be naturally integrated into existing discovery pipelines. In particular, it yields a cross-Hessian rank-one criterion for causal clustering in one-factor measurement models \citep{kummerfeld2016causal}, as well as a rank-based constraint for PC-style causal discovery among latent variables \citep{silva2006learning}. From a practical perspective, the cross-Hessian matrix can be estimated directly from observed data by first constructing an estimate of the observational density via kernel density estimation and then computing the corresponding Hessian. This makes it possible to extend classical procedures originally developed for linear settings to the nonlinear regime with only minimal modification. Experimental results on synthetic data support our theoretical results, and results on a real-world macroeconomic dataset further show that the proposed approach can recover economically interpretable latent structure, highlighting its potential in real-world applications.
+
+% To extend to the nonlinear setting, \cite{kong2023identification} first identify the latent variables on a specific type of latent variable model and further identify the structure among latent variables. More recently, \cite{prashant2024differentiable} propose to leverage the rank of the Jacobian of the conditional expectation function as an identifiability criterion for nonlinear latent models and further propose a differentiable method to recover the latent structure. Please refer to Appendix X for further discussion of related works.
+
+% 我们从另外一个角度说PPP这个工作， rank of the Jacobian of the function 
+
+% 我们提出了在分布的角度
+
+% More recently, \cite{prashant2024differentiable} further harness the posterior compression assumption, which requires that the dependence of latent variables on observations can be fully captured by a differentiable low-dimensional representation. Please refer to Appendix X for further discussion of related works.
+
+% Although current methods demonstrate the appealing identifiability results, they often impose strict conditions on the data-generating process and the relationship between latent and observed variables. Specifically, the conventional Tetrad condition-based methods \citep{silva2006learning,kummerfeld2016causal} usually assume a linear process from latent to observed variables, which is usually violated in real-world applications. Furthermore, \cite{kong2023identification} identify the distribution of latent variables, subsequently identifying the causal relationships among latent variables. However, the aforementioned result assumes a differentiable invertible mapping between latent variables, exogenous noise and observed variables. What's more, \cite{prashant2024differentiable} requires that the dependence of latent variables on observations can be fully captured by a differentiable low-dimensional representation. These conditions are often too restrictive to be met, highlighting the need for a more general approach to identifying structure among latent variables.
+
+% Although existing methods have established strong identifiability results, they often rely on restrictive assumptions on the data-generating process and on how latent variables are related to observations. For example, tetrad-based methods \citep{silva2006learning,kummerfeld2016causal} typically assume linear measurement relations from latent to observed variables, an assumption that is often violated in practice. In the nonlinear setting, \citet{kong2023identification} first identify the latent-variable distribution and then recover the causal structure among latent variables, but they assumes a differentiable invertible mapping between latent variables, exogenous noise, and observed variables. More recently, \citet{prashant2024differentiable} extend latent causal discovery to nonlinear latent hierarchical models, \textcolor{blue}{but their identifiability theory relies on a posterior compression condition requiring the dependence of latent variables on observations to be fully captured by a differentiable low-dimensional representation.} Such assumptions may fail in more general latent-variable models, highlighting the need for a more general approach to identifying causal structure among latent variables.
+
+% In this work, we aim to relax these restrictive assumptions by introducing the Hessian Rank Constraint (\textbf{HRC}), a new criterion for nonlinear latent causal modeling. Specifically, we show that the cross-Hessian rank of the log-density over two groups of observed variables identifies the number of latent variables required to explain their dependence. This gives a new principle for characterizing latent structure in nonlinear systems and generalizes rank-based latent causal discovery beyond the linear setting. Moreover, \textbf{HRC} can be directly integrated into existing pipelines: it provides a cross-Hessian rank-1 criterion for identifying pure measurement clusters, and a rank-based oracle for testing conditional independence among latent variables, which together enable recovery of both the measurement structure and the Markov equivalence class of the latent causal graph. In practice, these quantities can be estimated from observed variables via neural score estimation, allowing classical linear procedures to extend naturally to nonlinear settings with minimal modification.
+
+% In this work, we aim to relax these restrictive assumptions by introducing the Hessian Rank Constraint (\textbf{HRC}), a foundational criterion for nonlinear latent causal modeling. Specifically, we show that, when two groups of observed variables are conditionally independent given a set of latent variables, the cross-Hessian rank of the log-density identifies the dimension of the latent variables that d-separates them. In this sense, \textbf{HRC} plays a role in nonlinear latent causal discovery analogous to that of tetrad and rank constraints in the linear setting, providing a basic structural principle for characterizing latent dependence. Building on this principle, \textbf{HRC} can be directly integrated into existing pipelines: it yields a cross-Hessian rank-1 criterion for FOFC-style \citep{kummerfeld2016causal} clustering of pure measurement structure, and a rank-based oracle for PC-MIMBUILD-style \citep{silva2006learning} structural discovery among latent variables. In practice, these quantities can be estimated from observed data via neural score estimation, allowing classical linear procedures to extend naturally to nonlinear settings with minimal modification. Experiment results on synthetic data and real-world datasets verify the effectiveness of our theoretical results.
+
+% Our main contributions are summarized as follows:
+% \begin{itemize}[leftmargin=*]
+%     \item We introduce the \textbf{HRC} as a foundational criterion for nonlinear latent causal modeling, providing a principled way to characterize latent structure from observed variables.
+%     \item We show that \textbf{HRC} can be incorporated into existing latent causal discovery pipelines, enabling nonlinear extensions of both measurement clustering and latent structural discovery.
+% \end{itemize}
+
+\section{Preliminary}
+% 1. notation: 定义符号（参考yujia的论文）
+% 预备知识：d分离，
+% 2. 问题定义：数据生成过程，所以L和X这么生成，不用强调非纯
+% 最后加一句话我们主要想做，通过观测x来推断L之间的结构比如是否存在，以及他们的关系，提出一种新的分离准则来做xxx
+
+% faithfulness不要放这儿，放后面
+
+% Denote by $\mathcal{G}:=(\mathrm{V}_{\mathcal{G}}, \mathrm{E}_{\mathcal{G}})$ a directed acyclic graph (DAG) where $\mathrm{V}_{\mathcal{G}} := \mathrm{L}_{\mathcal{G}} \cup \mathrm{X}_{\mathcal{G}}$ contains a set of $n+m$ random variables, with $n$ latent variables $\mathrm{L}_{\mathcal{G}}:=\{L_i\}_{i=1}^n$ and $m$ observed variables $\mathrm{X}_{\mathcal{G}}:=\{X_i\}_{i=1}^m$ \footnote{Throughout the paper, we use “observed variables” and “measured variables” interchangeably to refer to variables directly available in the data.}. $\mathrm{E}_{\mathcal{G}}$  denotes the set of edges representing causal relations and $\epsilon_{V_i}$ represents the independent noise term. Based on the definition of the aforementioned notations, the variables follow the data generation process as follows:
+% \begin{equation}
+% \begin{split}
+%     L_i = f_L(\text{Pa}(L_i), \epsilon_{L_i}), \quad
+%     X_j = f_X(\text{Pa}(X_j), \epsilon_{X_j}),
+% \end{split}
+% \end{equation}
+% where $\textbf{Pa}(\cdot)$ represents the set of parent variables of a given node in $\mathcal{G}$. Note that the $\text{Pa}(L_i)\subseteq \mathrm{L}_{\mathcal{G}}$ and $\text{Pa}(X_j) \subseteq \mathrm{L}_{\mathcal{G}} \cup \mathrm{X}_{\mathcal{G}}$, implying that causal relations among observed variables are allowed. Based on the data generation process, our goal is threefold: 1) First, we aim to identify statistical signatures in the observed distribution that reflect latent separation under general nonlinear processes. 2) We aim to identify the locations of latent variables, namely, which groups of observed variables are associated with the same latent variables. 3) we aim to recover the causal relations among latent variables up to the Markov equivalence class.
+
+Denote by $\mathcal{G}:=(\mathrm{V}, \mathrm{E})$ a directed acyclic graph (DAG), where $\mathrm{V} := \mathrm{L} \cup \mathrm{X}$ consists of $n+m$ random variables. Here, $\mathrm{L}:=\{L_i\}_{i=1}^n$ denotes the set of $n$ latent variables, and $\mathrm{X}:=\{X_i\}_{i=1}^m$ denotes the set of $m$ observed variables.\footnote{Throughout the paper, we use ``observed variables'' and ``measured variables'' interchangeably to refer to variables directly available in the data.} The edge set $\mathrm{E}$ represents causal relations, and $\epsilon_{V_i}$ denotes the independent noise term associated with variable $V_i$. Further notation details are provided in Appendix \ref{app:notation}. The variables are generated via the following nonlinear latent variable model:
+\begin{equation}
+\small
+ L_i = f_{L_i}(\mathrm{Pa}(L_i), \epsilon_{L_i}), \quad
+    X_j = f_{X_j}(\mathrm{Pa}(X_j), \epsilon_{X_j}),
+\end{equation}
+where $f_{L_i}$ and $f_{X_j}$ denote the general nonlinear functions and $\mathrm{Pa}(\cdot)$ denotes the set of parent variables of a given node in $\mathcal{G}$. Note that $\mathrm{Pa}(L_i)\subseteq \mathrm{L}$ and $\mathrm{Pa}(X_j) \subseteq \mathrm{V}$. Thus, latent variables are allowed to cause observed variables, and causal relations among observed variables are also allowed, but observed variables cannot be ancestors of latent variables. Such a data generation process provides a general formulation of the latent-variable causal models commonly considered in prior works \citep{silva2006learning,kummerfeld2016causal}, while allowing a general nonlinear process.
+
+% Based on this data generation process, our goal is progressive threefold. First, we aim to seek a criterion from the distribution of observed variables that reflects latent separation under general nonlinear processes. Building on such a criterion, we then aim to identify the locations of latent variables, namely, which groups of observed variables are associated with the same latent variables. Finally, based on the aforementioned location result, we aim to recover the causal relations among latent variables up to the Markov equivalence class.
+
+% Based on this data generation process, our goal is threefold. First, we seek a criterion from the observed distribution that reflects latent separation under general nonlinear processes. Second, we use this criterion to identify the locations of latent variables, i.e., which groups of observed variables are associated with the same latent variables. Finally, we aim to recover the causal relations among latent variables up to the Markov equivalence class.
+
+Based on this data generation process, our goal is twofold. First, we seek a criterion from the observed distribution that reflects latent separation under general nonlinear processes. Second, we use this criterion for latent causal discovery: we identify the locations of latent variables, i.e., which groups of observed variables are associated with the same latent variables, and then recover the causal relations among the latent variables up to the Markov equivalence class.
+% 1. propose 一个新的分离的crition，which刻画隐变量之间的xxxx，在nonlinear下
+% 2. show这个crition既能够location latent，又可以learn structure，在标准的测量模型下
+
+% We consider the latent nonlinear causal model defined as follows: 
+
+% \begin{definition}
+% (Latent Nonlinear Causal Model) Suppose a directed acyclic graph $\mathcal{G}:=(\mathrm{V}_{\mathcal{G}}, \mathrm{E}_{\mathcal{G}})$, where each variables $V_i \in \mathrm{V}_{\mathcal{G}}$ is generated following a nonlinear causal structural model:
+% \begin{equation}
+% V_i = g_i(\text{Pa}_{\mathcal{G}}(V_i), \epsilon_{V_i}),
+% \end{equation}
+% where $\mathrm{V}_{\mathcal{G}} := \mathrm{L}_{\mathcal{G}} \cup \mathrm{X}_{\mathcal{G}}$ contains a set of $n+m$ random variables, with $n$ latent variables $\mathrm{L}_{\mathcal{G}}:=\{L_i\}_{i=1}^n$ and $m$ observed variables $\mathrm{X}:=\{X_i\}_{i=1}^m$. $\text{Pa}_{\mathcal{G}}(V_i)$ denotes the parent set of $V_i$, $g_i$ denotes the nonlinear function, and $\epsilon_{V_i}$ represents the independent noise term.
+% \end{definition}
+
+% \begin{definition}
+% (\textbf{Measurement Model})
+% \end{definition}
+
+% \begin{definition}
+% (\textbf{Treks})
+% \end{definition}
+
+% \begin{theorem}
+% \textbf{(Conditional Independence and D-separation \citep{pearl2014probabilistic})} Under the Markov and faithfulness assumption, for disjoint sets of variables $\mathbf{A}, \mathbf{B},$ and $\mathbf{C}$, $\mathbf{C}$ d-separates $\mathbf{A}$ and $\mathbf{B}$ in graph $\mathcal{G}$, iff $\mathbf{A}  \perp\!\!\!\perp \mathbf{B}|\mathbf{C}$ holds for every distribution in the graphical model associated to $\mathcal{G}$.
+% \end{theorem}
+
+
+% \clearpage
+\section{Cross-Hessian Rank Constraint}
+
+% In this section, we first seek a criterion from observed variables that reflects latent separation. In the linear setting, rank constraints provide one of the most useful observable signatures for latent separation \citep{spirtes2000causation}. Specifically, when two groups of observed variables $A$ and $B$ are d-separated by a set of latent variables $\mathrm{L}$, this induces a low-rank factorization of the cross-covariance matrix, where the rank is controlled by the dimension of the separating latent set.
+
+% In this section, we seek an observable criterion that reflects latent separation. In linear latent variable models, rank constraints provide a useful statistical signature for this purpose \citep{silva2006learning,spirtes2000causation}. Specifically, as shown in Figure \ref{fig:latent-separation}, when two groups of observed variables $A$ and $B$ are d-separated by a set of latent variables $\mathrm{L}$, the cross-covariance matrix between $A$ and $B$ admits a low-rank factorization whose rank reflects the dimension of $\mathrm{L}$ under non-degeneracy conditions. However, it cannot be directly extended to the nonlinear process, as the covariance of observed variables cannot capture nonlinear association. This motivates us to consider the cross-Hessian of the observed log-density, which captures local score-level interactions between two observed groups and, under latent separation, is expected to inherit a low-dimensional structure mediated by the separating latent variables. Therefore, instead of relying on cross-covariance, we use derivatives of the observed log-density, whose cross-Hessian captures local interactions between two observed groups. The next question is what condition is needed for this intuition to become an exact rank characterization. We answer this through a local linearity as follows.
+
+% 这个section，我们先讨论xxx，然后在xxx
+% In this section, we seek a criterion that reflects latent separation. 
+% In linear latent variable models, rank constraints provide a useful statistical signature for this purpose \citep{silva2006learning,spirtes2000causation}. 
+% Specifically, as illustrated in Figure~\ref{fig:latent-separation}, when two groups of observed variables $A$ and $B$ are d-separated by a set of latent variables $\mathrm{L}$, the cross-covariance matrix between $A$ and $B$ admits a low-rank factorization whose rank reflects the dimension of $\mathrm{L}$ under non-degeneracy conditions. 
+% However, this covariance-rank argument cannot be directly extended to nonlinear processes, since the covariance of observed variables only captures linear associations. 
+
+\begin{wrapfigure}{r}{0.33\textwidth}
+\centering
+\vspace{-35pt}
+\scalebox{0.55}{
+\begin{tikzpicture}[
+    >={Stealth[length=4mm,width=2.8mm]},
+    line width=1pt,
+    latent/.style={
+        draw,
+        circle,
+        minimum size=13mm,
+        inner sep=0pt,
+        font=\Large\bfseries
+    },
+    obs/.style={
+        draw,
+        circle,
+        minimum size=13mm,
+        inner sep=0pt,
+        fill=gray!20,
+        font=\Large\bfseries
+    },
+    groupbox/.style={
+        draw,
+        rounded corners,
+        dashed,
+        inner sep=7pt
+    }
+]
+
+% latent variable
+\node[latent] (L1) at (2.4,0) {$L_1$};
+
+% observed variables
+\node[obs] (X1) at (-0.6,-2.2) {$X_1$};
+\node[obs] (X2) at ( 1.6,-2.2) {$X_2$};
+\node[obs] (X3) at ( 3.2,-2.2) {$X_3$};
+\node[obs] (X4) at ( 5.4,-2.2) {$X_4$};
+
+% latent to observed
+\draw[->] (L1) -- (X1);
+\draw[->] (L1) -- (X2);
+\draw[->] (L1) -- (X3);
+\draw[->] (L1) -- (X4);
+
+% within-group observed causal relations
+\draw[->] (X1) -- (X2);
+\draw[->] (X4) -- (X3);
+
+% group boxes
+\node[
+    groupbox,
+    fit=(X1)(X2),
+    label={[font=\Large]below:{$A=\{X_1,X_2\}$}}
+] {};
+
+\node[
+    groupbox,
+    fit=(X3)(X4),
+    label={[font=\Large]below:{$B=\{X_3,X_4\}$}}
+] {};
+
+\end{tikzpicture}
+}
+\vspace{-5pt}
+\caption{A causal graph where the latent variable $L_1$ d-separates two observed groups, $A=\{X_1,X_2\}$ and $B=\{X_3,X_4\}$}
+\label{fig:latent-separation}
+\vspace{-20pt}
+\end{wrapfigure}
+In this section, we develop the Hessian Rank Constraint (HRC). We first introduce how to leverage the cross-Hessian rank to identify the latent dimension (Theorem \ref{thm:latent-dimension}). Moreover, we derive a Cross-Hessian constraint for detecting such d-separation relations (Theorem \ref{thm:cross-hessian-constraints}). Furthermore, we discuss empirical rank identifiability when local linearity holds only approximately (Theorem \ref{the:error_bound} and \ref{the:empirical_rank_id}). Finally, we show implementation of Hessian rank estimation.
+
+% 5/5:改成hessian rank dificiency
+\vspace{-1mm}
+\subsection{Latent Dimension Identification}
+\vspace{-1mm}
+% In linear latent variable models, d-separation by latent variables induces low-rank cross-covariance constraints that can reveal the latent dimension \citep{silva2006learning,spirtes2000causation}. Since covariance captures only linear associations, we instead use the cross-Hessian of the observed log-density to characterize local interactions between observed groups.
+% Under latent separation, such interactions should be mediated by the separating latent variables, suggesting that the cross-Hessian can inherit a low-dimensional structure from the latent separator. 
+% The next question is what condition is needed for this intuition to become an exact rank characterization. We answer this through the local linearity assumption as follows.
+% In linear setting, d-separation by latent variables induces low-rank cross-covariance constraints that can reveal the latent dimension \citep{spearman1928pearson,silva2006learning,Sullivant-T-separation}. Since covariance captures only linear associations, it does not directly characterize the dependence induced by nonlinear measurement processes. We therefore consider the cross-Hessian of the log-density of the observed variables. In particular, When two observed groups are d-separated by a set of latent variables, the cross-Hessian dependence between them is mediated by these latent variables and can therefore become low-rank. For example, as shown in Figure~\ref{fig:latent-separation}, the latent variable $L_1$ d-separates $A=\{X_1,X_2\}$ and $B=\{X_3,X_4\}$, implying $\operatorname{rank}(\mathbf{H}_{A,B})=1$. For a rigorously identifiability results, we first introduce the faithfulness assumption \citep{huang2022latent,dong2023versatile} regarding cross-Hessian.
+In the linear setting, d-separation by latent variables induces rank deficiency in the cross-covariance matrix, a property that can reveal the latent dimension \citep{spearman1928pearson,silva2006learning,Sullivant-T-separation}. For instance, if a single latent variable d-separates two observed groups $A$ and $B$, their cross-covariance matrix $\Sigma$ is rank-deficient with $\operatorname{rank}(\Sigma_{A,B}) = 1$. However, covariance only captures linear associations, making it inadequate for nonlinear measurement processes. To address this, we demonstrate that the cross-Hessian of the log-density of observed variables shares a similar rank deficiency with the cross-covariance. Specifically, if a single latent variable d-separates two observed groups, the rank of their cross-Hessian matrix is exactly 1. For example, as shown in Figure~\ref{fig:latent-separation}, the latent variable $L_1$ d-separates $A=\{X_1,X_2\}$ and $B=\{X_3,X_4\}$, implying $\operatorname{rank}(\mathbf{H}_{A,B})=1$. To establish rigorous identifiability results, we first introduce the faithfulness assumption \citep{huang2022latent,dong2023versatile} regarding the cross-Hessian.
+
+% 5.5 rank difficeny在协方差可以怎么做，不要口述结果，尽量放一些结果哦，3.1这样说：线性下rank difficency可以学隐变量维度，such as例子，就是举一个rank(\sigma)=1
+
+% \begin{assumption}
+%     \textbf{(Cross-Hessian Faithfulness):} A probability distribution $p$ is Cross-Hessian rank faithful to $\mathcal{G}$ if every rank constraint on a Cross-Hessian matrix that holds in $p$ is entailed by every non-linear structural model with respect to $\mathcal{G}$.
+% \end{assumption}
+
+% \begin{assumption}[\textbf{Cross-Hessian Rank Faithfulness}]
+% A probability distribution $p$ is Cross-Hessian rank faithful to $\mathcal{G}$ if every rank constraint on a Cross-Hessian matrix $\mathbf{H}_{A,B}$ that holds in $p$ is strictly entailed by the graphical structure of $\mathcal{G}$. Specifically, let $\mathcal{S}$ be the set of all latent variable sets that d-separate $A$ and $B$. This assumption ensures that:
+% \begin{equation}
+%     \operatorname{rank}(\mathbf{H}_{A,B}) = \min_{L \in \mathcal{S}} \dim(L)
+% \end{equation}
+% \end{assumption}
+\begin{assumption}[\textbf{Cross-Hessian Rank Faithfulness}]
+A probability distribution $p$ is Cross-Hessian rank faithful to $\mathcal{G}$ if every rank constraint on a Cross-Hessian matrix $\mathbf{H}_{A,B}$ that holds in $p$ is strictly entailed by the graphical structure of $\mathcal{G}$. Specifically, let $\mathcal{S}$ be the set of all latent variable sets that d-separate $A$ and $B$. This assumption ensures that the algebraic rank of $\mathbf{H}_{A,B}$ is determined solely by the dimension of the minimum d-separating set, and no accidental parameter cancellations occur that would reduce the rank below the value dictated by the graph structure.
+\end{assumption}
+
+% This rules out accidental numerical cancellations of functional dependencies, ensuring that the algebraic rank accurately reflects the dimension of the minimum bottleneck in the causal graph.
+
+Faithfulness assumptions are standard in constraint-based and latent causal discovery \citep{spirtes2000causation,zhang2008completeness,silva2006learning,huang2022latent}. Here, Cross-Hessian faithfulness rules out accidental rank deficiencies, ensuring they genuinely indicate latent separation. Additionally, we require standard regularity and non-degeneracy conditions for the cross-Hessian to be well-defined.
+% 5.5 太长了可能
+\begin{assumption}[\textbf{Regularity and Non-degeneracy Conditions}]
+\label{assump:regularity}
+For two disjoint observed groups $A$ and $B$ and a separating latent set $\mathrm{L}\in\mathbb{R}^n$, we assume:
+\begin{itemize}[leftmargin=*, itemsep=0pt, topsep=1pt, parsep=1pt]
+    \item \textup{(i) Positive and Smooth Densities.} The joint distribution of $(\mathrm{X},\mathrm{L})$ and the relevant marginal and conditional densities are positive, continuous, and second-order differentiable.
+    \item \textup{(ii) Non-degenerate Latent Posterior.} The posterior distribution $p(\mathrm{L}\mid \mathrm{X})$ retains strictly positive uncertainty, such that the posterior covariance matrix $\mathrm{Cov}_{\mathrm{L}\mid \mathrm{X}}(\mathrm{L},\mathrm{L})$ is strictly positive definite.
+    \item \textup{(iii) Informative Observations.} The transformation matrices $\mathbf{V}_A(A)$ and $\mathbf{V}_B(B)$ are non-degenerate, i.e., both have full column rank $n$.
+\end{itemize}
+\end{assumption}
+Assumption~\ref{assump:regularity}-(i) is a standard smoothness condition ensuring that the observed log-density and its cross-Hessian are well-defined. Assumption~\ref{assump:regularity}-(ii) rules out posterior degeneracy: if some latent directions are deterministically resolved or collapse after conditioning on the observed variables, then they cannot be recovered from the cross-Hessian rank. Assumption~\ref{assump:regularity}-(iii) requires both observed groups to be informative about all directions of the separating latent set; otherwise, the rank may be smaller than the latent dimension simply because one group is insensitive to some latent directions. Further discussion is provided in Appendix~\ref{app:regular_non_degeneracy_condition}.
+
+Finally, we introduce the key local linearity assumption that establishes this rank characterization.
+\begin{assumption}[Local Linearity]
+\label{assump:local-linearity}
+Let $A$ and $B$ be two disjoint groups of observed variables that are conditionally independent given a latent set $L\in\mathbb{R}^n$. 
+We assume that the conditional score functions of $A$ and $B$ with respect to the observed variables are affine in the latent variables:
+\begin{equation}
+\small
+    \frac{\partial \ln p(A|\mathrm{L})}{\partial A} = \mathbf{u}_A(A) + \mathbf{V}_A(A) \mathrm{L}, \quad \frac{\partial \ln p(B|\mathrm{L})}{\partial B} = \mathbf{u}_B(B) + \mathbf{V}_B(B) \mathrm{L},
+\end{equation}
+where $u_A(A)\in\mathbb{R}^{|A|}$ and $u_B(B)\in\mathbb{R}^{|B|}$ are intercept terms, and $V_A(A)\in\mathbb{R}^{|A|\times n}$ and $V_B(B)\in\mathbb{R}^{|B|\times n}$ are slope matrices.
+\end{assumption}
+It is worth mentioning that the local linearity assumption is a condition on the first-order derivative rather than a linearity assumption on the mixing functions from latent variables to observed variables. 
+It only constrains the first-order derivatives of the conditional log-density of the observed variables with respect to the observed variables, and therefore, the mixing functions can still be nonlinear. For example, in a linear process with Gaussian noise, this condition holds exactly: if $A=\Lambda_A L+\epsilon_A$ with $\epsilon_A\sim\mathcal{N}(0,\Sigma_A)$, then $\frac{\partial \log p(A\mid L)}{\partial A}
+= -\Sigma_A^{-1}A+\Sigma_A^{-1}\Lambda_A L$,
+which is affine in $L$. Beyond the linear case, the assumption can be approximately satisfied when the noise level is low or when the relevant nonlinearity in the conditional score is not too strong. Please refer to Appendix~\ref{app:local_linearity} for further discussion of this assumption, including concrete examples and conditions under which it can hold approximately.
+In this sense, it allows nonlinear mixing mechanisms while preserving enough local structure for the cross-Hessian rank to reveal the dimension of the separating latent set.
+
+% \begin{theorem}[\textbf{Identifiability of Latent Dimensions}]
+% \label{thm:latent-dimension}
+% Let $A$ and $B$ be two disjoint groups of observed variables with $|A|,|B|\ge n$, and $\mathrm{L}\in\mathbb{R}^n$ be latent variables that d-separates $A$ and $B$ in $\mathcal{G}$. Under Assumptions 1-3, the dimension of latent variables equals the rank of the Cross-Hessian, i.e., 
+% \begin{equation}
+% \small
+%     \text{Rank}(\mathbf{H}_{A,B})=n, \quad \mathbf{H}_{A,B} = \frac{\partial^2 \ln p(\mathrm{X})}{\partial A \partial B^{\top}}.
+% \end{equation}
+% \end{theorem}
+
+\begin{theorem}[\textbf{Identifiability of Latent Dimensions}]
+\label{thm:latent-dimension}
+Let $A$ and $B$ be two disjoint groups of observed variables. Suppose there exists at least one latent set $L \in \mathbb{R}^n$ that d-separates $A$ and $B$ in $\mathcal{G}$. Let $n^*$ be the minimum dimension among all such d-separating latent sets. Under Assumptions 1--3, the rank of the Cross-Hessian matrix equals this minimum dimension:
+\begin{equation}
+% \vspace{-1mm}
+\small
+    \operatorname{rank}(\mathbf{H}_{A,B}) = n^*, \quad  \mathbf{H}_{A,B}=\frac{\partial^2 \ln p(X)}{\partial A \partial B^\top}
+\end{equation}
+ % \vspace{-1mm}
+% where $\mathbf{H}_{A,B} = \frac{\partial^2 \ln p(X)}{\partial A \partial B^\top}$.
+\end{theorem}
+\paragraph{Proof sketch and discussion.} We provide the full proof in Appendix~\ref{app:the1}. The main idea is to start from the following cross-Hessian decomposition:
+\begin{equation}
+\label{equ:hessian_decompose}
+\small
+    \mathbf{H}_{A,B}
+=
+\mathbb{E}_{\mathrm{L}\mid \mathrm{X}}
+\left[
+\frac{\partial^2 \log p(\mathrm{X}\mid \mathrm{L})}{\partial A\,\partial B^\top}
+\right]
++
+\mathrm{Cov}_{\mathrm{L}\mid \mathrm{X}}
+\left(
+\frac{\partial \log p(\mathrm{X}\mid \mathrm{L})}{\partial A},
+\frac{\partial \log p(\mathrm{X}\mid \mathrm{L})}{\partial B}
+\right).
+\end{equation}
+Since $A$ and $B$ are conditionally independent given $\mathrm{L}$, the first term of Equation~(\ref{equ:hessian_decompose}) vanishes. By Assumption~\ref{assump:local-linearity}, subtracting the posterior expectations of the affine conditional scores cancels the intercept terms and leaves linear functions of $\mathrm{L}-\mathbb{E}_{\mathrm{L}\mid\mathrm{X}}[\mathrm{L}]$, which yields
+\begin{equation}
+\small
+    \mathbf{H}_{A,B}
+=
+\mathbf{V}_A(A)\,
+\mathrm{Cov}_{\mathrm{L}\mid \mathrm{X}}(\mathrm{L},\mathrm{L})\,
+\mathbf{V}_B(B)^\top .
+\end{equation}
+By further leveraging Assumption~\ref{assump:regularity}, the posterior covariance has rank $n$, and both $\mathbf{V}_A(A)$ and $\mathbf{V}_B(B)$ have full column rank $n$. Therefore, $\operatorname{rank}(H_{A,B})=n$.
+
+% This result does not require the observed variables within each group to be mutually independent. Direct causal relations among variables inside $A$ or inside $B$ are allowed, as long as the two groups are conditionally independent given the separating latent set $\mathrm{L}$. Moreover, the linear Gaussian measurement model is a special case of our criterion, which is shown as follows.
+This result does not require within-group conditional independence given $\mathrm{L}$; direct causal relations inside $A$ or inside $B$ are allowed, as long as $\mathrm{L}$ d-separates $A$ and $B$. Moreover, the linear Gaussian measurement model is a special case, as stated in Corollary~\ref{coro1} (see Appendix~\ref{app:cor1} for the proof).
+
+% A，B内部是可以有边的，
+
+% 开头，这个section做了什么事，提出一种新的准则，能够做xxxx。before giving the theorem, we show a example,.
+% example: SEM要给（满足假设2），给出他的解析解，
+% example：给一个线性高斯。
+
+% 提出priciple的理论，为了识别性，通常需要xxx假设
+% 假设拿出来讲，一点一点分析，1，3，4假设
+% 
+
+
+\begin{corollary}
+\label{coro1}
+\textbf{(Identifiability of Latent Dimensions under Linear Gaussian Case)} Let $A$ and $B$ be two disjoint groups of observed variables generated from a latent set 
+$\mathrm{L}\in\mathbb{R}^n$ under a linear model with Gaissian indepencent noise. Suppose that $A$ and $B$ are conditionally independent given $\mathrm{L}$, and that the regularity and non-degeneracy conditions in Assumption~\ref{assump:regularity} hold. Then, the number of latent variables $n$ equals the rank of the Cross-Hessian $\mathbf{H}_{A,B} = \frac{\partial^2 \ln p(\mathrm{X})}{\partial A \partial B^{\top}}$.
+\end{corollary}
+
+Building on Theorem~\ref{thm:latent-dimension}, we further obtain a Cross-Hessian rank constraint for detecting d-separation by latent variables as shown in Theorem \ref{thm:cross-hessian-constraints}. Specifically, the rank of the Cross-Hessian $\mathbf{H}_{A,B}$ not only identifies the dimension of a set of latent variables that d-separates $A$ and $B$, but also allows us to infer that $A$ and $B$ are d-separated by an $n$-dimensional latent variable whenever $\operatorname{rank}(\mathbf{H}_{A,B})=n$.
+
+% \begin{theorem}[\textbf{Cross-Hessian Rank Constraints}]
+% \label{thm:cross-hessian-constraints}
+% Let $A$ and $B$ be two disjoint groups of observed variables with $|A|,|B|>n$, generated by a nonlinear process satisfying Assumptions 1--3. Then $A$ and $B$ are d-separated by an $n$-dimensional latent variables $\mathrm{L}\in\mathbb{R}^n$ if and only if the corresponding Cross-Hessian matrix has rank $n$, i.e., $\operatorname{rank}(\mathbf{H}_{A,B})=n.$
+% \end{theorem}
+\begin{theorem}[\textbf{Cross-Hessian Rank Constraints}]
+\label{thm:cross-hessian-constraints}
+Let $A$ and $B$ be two disjoint groups of observed variables with $|A|, |B| > n$, generated by a nonlinear process satisfying Assumptions 1--3. Then $A$ and $B$ are d-separated by a set of latent variables with minimum dimension $n^*$ if and only if the corresponding Cross-Hessian matrix has rank $n^*$, i.e., $\operatorname{rank}(\mathbf{H}_{A,B}) = n^*$.
+\end{theorem}
+
+\subsection{Identifiability under Empirical Cross-Hessian}
+% The previous results establish a theoretical rank characterization under idealized conditions. A natural next question is how far this characterization extends when the cross-Hessian is estimated from finite samples and the local linearity assumption is only approximately satisfied. We address this by quantifying the deviation between the empirical cross-Hessian and its ideal rank-n counterpart (Theorem \ref{the:error_bound}). This deviation defines an error threshold (Theorem \ref{the:empirical_rank_id}), which gives a precise boundary under which the latent dimension can still be recovered.
+The previous results give an ideal rank characterization. We next study the empirical setting, where the cross-Hessian is estimated from finite samples and local linearity may hold only approximately. We bound the deviation between the empirical cross-Hessian and its ideal rank-$n$ counterpart in Theorem~\ref{the:error_bound}, and use this bound to derive an empirical rank recovery condition in Theorem~\ref{the:empirical_rank_id}.
+
+% an empirical rank-identifiability result.
+
+\begin{theorem}
+\label{the:error_bound}
+\textbf{(Error Bound of the Empirical Cross-Hessian)} Let $\hat{\mathbf{H}}_{A,B}$ be the empirical cross-Hessian matrix and $\mathbf{H}_{A,B}$ be the ideal rank-n matrix evaluated under perfect local linearity. The estimation error matrix is defined as $E = \hat{\mathbf{H}}_{A,B} - \mathbf{H}_{A,B}$. We further assume that:
+\begin{itemize}[leftmargin=*, itemsep=0pt, topsep=1pt, parsep=1pt]
+\item \textbf{(A4 Hessian Lipschitz Continuity.)} Given a specific $\dot{\mathbf{L}}$ with radius $\delta$, the score function $s_i(\mathbf{X}, \mathbf{L}) = \frac{\partial \ln p(\mathbf{X}|\mathbf{L})}{\partial X_i}$ has a locally Lipschitz continuous Hessian. Specifically, for any $\mathbf{L}^{(1)}, \mathbf{L}^{(2)} \in \mathcal{B}(\dot{\mathbf{L}}, \delta)$, there exists a positive \text{Hessian Lipschitz constant} $M_i$ such that:
+\begin{equation}
+\small
+||\nabla^2_{\mathbf{L}} s_i(X_i, \mathbf{L}^{(1)}) - \nabla^2_{\mathbf{L}} s_i(X_i, \mathbf{L}^{(2)})||_2 \leq M_i ||\mathbf{L}^{(1)} - \mathbf{L}^{(2)}||_2.
+\end{equation}
+\item \textbf{(A5 Bounded Local Sampling.)} The $K$ Monte-Carlo samples $\{{\mathbf{L}^{(k)}}|_{k=1}^K\}$ used for empirical estimation are drawn within the local vicinity $\mathcal{B}(\dot{\mathrm{L}}, \delta)$.
+% $[ \dot{\mathbf{L}} - \delta, \dot{\mathbf{L}} + \delta ]$. 
+Thus, the maximum squared $L_2$ norm of the centered samples is strictly bounded by $4\delta^2$.
+\end{itemize}
+Let $\tilde{C}_A = [\kappa_i + \frac{1}{3}\delta M_i]_{i \in A}$ and $\tilde{C}_B = [\kappa_j + \frac{1}{3}\delta M_j]_{j \in B}$ denote the local curvature vectors, where $\kappa_i = ||\nabla^2_{\mathbf{L}} s_i(X_i, \dot{\mathbf{L}})||_2$ is denote the \text{intrinsic curvature} at $\dot{\mathbf{L}}$. For any confidence level $\eta \in (0,1)$, with probability at least $1-\eta$, the spectral norm of the error matrix $E$ is strictly bounded by a threshold $\alpha$, given exactly by:
+\begin{equation}
+\small
+\begin{split}
+    ||E||_2 \le \alpha \triangleq &\underbrace{\|V_A\|_2\|V_B\|_2\,\varepsilon_{\mathrm{MC}}(K,\eta)}_{\textbf{Monte-Carlo Estimation Error Bound}}+ \underbrace{\frac{\delta^3}{2} \left( ||\mathbf{V}_A||_2 ||\tilde{C}_B||_2 + ||\mathbf{V}_B||_2 ||\tilde{C}_A||_2 \right) + \frac{\delta^4}{4} ||\tilde{C}_A||_2 ||\tilde{C}_B||_2}_{\textbf{Non-linear Taylor Truncation Error Bound}},
+\end{split}
+\end{equation}
+where \(\varepsilon_{\mathrm{MC}}(K,\eta)\to 0\) as \(K\to\infty\).
+\end{theorem}
+The bound separates the empirical error into two parts. The first term corresponds to the Monte-Carlo estimation error, which vanishes as the number of samples increases. The remaining terms correspond to the nonlinear Taylor truncation error caused by deviations from exact local linearity. These terms are controlled by the local neighborhood radius $\delta$ and the curvature quantities $\tilde C_A,\tilde C_B$. Hence, the error can be reduced by increasing the number of samples, shrinking the local neighborhood, or restricting estimation to regions with smaller higher-order variations in the conditional log-density derivatives. Based on the error bound, we further provide the empirical rank identifiability result.
+
+% This bound provides the threshold used in the subsequent empirical rank-identifiability result.
+
+\begin{theorem}
+[Identifiability of Latent Dimensions under Empirical Cross-Hessian]
+\label{the:empirical_rank_id}
+Under the assumptions of Theorem \ref{thm:latent-dimension}, let \(\alpha\) be the error threshold
+such that, with probability at least \(1-\eta\), $\|\hat{\mathbf{H}}_{A,B}-\mathbf{H}_{A,B}\|_2 \le \alpha.$ Assume in addition that the \(n\)-th singular value of the ideal matrix satisfies $ \sigma_n(\mathbf{H}_{A,B}) > 2\alpha.$
+Then, let \(\mathrm{SVD}_\alpha(\cdot)\) denote the hard-thresholded matrix obtained by
+retaining only singular values strictly larger than \(\alpha\), with probability at least \(1-\eta\),
+\begin{equation}
+\small
+    \operatorname{rank}\!\big(\mathrm{SVD}_{\alpha}(\hat{\mathbf{H}}_{A,B})\big)=n.
+\end{equation}
+\end{theorem}
+This result shows that the Cross-Hessian rank remains identifiable from empirical estimates when the signal singular values are sufficiently separated from estimation and approximation errors.
+
+\subsection{Estimation of Cross-Hessian Rank}
+% \subsubsection{Log-Density Hessian Estimation}
+% Our method is based on the cross-Hessian matrix $\mathbf{H}_{A,B}=
+% \frac{\partial^2 \ln p(\mathrm{X})}{\partial A\,\partial B^\top}$, where $A$ and $B$ are two disjoint groups of observed variables. In practice, the population density $p(\mathrm{X})$ is unknown and must be estimated from observed variables. As a result, given samples $\{\mathrm{X}^{(i)}\}_{i=1}^N$, we use kernel density estimation (KDE) \citep{chen2017tutorial} to construct an estimator of the observational density as follows:
+% \begin{equation}
+% \small
+% \widehat p(\mathrm{X}) =
+% \frac{1}{N h^d}
+% \sum_{i=1}^N
+% K\!\left(\frac{\mathrm{X}-\mathrm{X}^{(i)}}{h}\right),
+% \end{equation}
+% where $K(\cdot)$ is a kernel function, $d$ is the dimension of observed variables, and $h$ is the bandwidth. And the empirical cross-Hessian block is then defined as
+% \begin{equation}
+% \small
+% \widehat{\mathbf{H}}_{A,B} =
+% \frac{\partial^2 \ln \widehat p(\mathrm{X})}{\partial A\,\partial B^\top}.
+% \end{equation}
+% To improve numerical stability, we compute this quantity within each local neighborhood and use the averaged cross-Hessian block as the empirical estimator for the subsequent rank test.
+
+% \subsubsection{Log-Density Hessian Estimation}
+In pratice, we first estimate $p(\mathrm{X})$ from samples $\{\mathrm{X}^{(i)}\}_{i=1}^N$ using kernel density estimation (KDE) \citep{chen2017tutorial}, and then compute the empirical cross-Hessian block:
+\begin{equation}
+\small
+\begin{aligned}
+\widehat p(\mathrm{X}) 
+=
+\frac{1}{N h^n}
+\sum_{i=1}^N
+K\!\left(\frac{\mathrm{X}-\mathrm{X}^{(i)}}{h}\right),\quad
+\widehat{\mathbf{H}}_{A,B} 
+=
+\frac{\partial^2 \ln \widehat p(\mathrm{X})}{\partial A\,\partial B^\top},
+\end{aligned}
+\end{equation}
+where $K(\cdot)$ is a kernel function and $h$ is the bandwidth. 
+% To improve numerical stability, we compute this quantity within each local neighborhood and use the averaged cross-Hessian block as the empirical estimator for the subsequent rank test
+
+Because the empirical cross-Hessian block is estimated from finite samples, small singular values may arise from estimation noise rather than true latent structure. We therefore truncate singular values below a data-driven threshold to obtain a stable numerical rank estimate. 
+
+Specifically, we estimate this threshold using a nonparametric bootstrap procedure \citep{efron1986bootstrap}. For each local neighborhood, we repeatedly resample the observations with replacement, recompute the empirical cross-Hessian block, and measure its spectral-norm deviation from the original estimate. Let $e_1,\dots,e_B$ denote the deviations from $B$ bootstrap replicates. We combine the bootstrap threshold $\tau_{\mathrm{boot}}$, defined as the $q$-th empirical quantile of these deviations, with a relative threshold $\tau_{\mathrm{rel}}=\rho\,\sigma_1(\widehat{\mathbf{H}}_{A,B})$, where $\rho>0$ and $\sigma_1(\widehat{\mathbf{H}}_{A,B})$ is the largest singular value. Finally, we can estimate the Hessian rank as follows:
+\begin{equation}
+\small
+\tau=\max\{\tau_{\mathrm{boot}},\tau_{\mathrm{rel}}\},
+\qquad
+\widehat{\operatorname{rank}}(\widehat{\mathbf{H}}_{A,B})
+=
+\#\{j:\sigma_j(\widehat{\mathbf{H}}_{A,B})>\tau\}.
+\end{equation}
+
+
+% \subsubsection{Singular-Value Truncation}
+% Because the empirical cross-Hessian block is estimated from finite samples, small singular values may arise from estimation noise rather than true latent structure. We therefore truncate singular values below a data-driven threshold to obtain a stable numerical rank estimate.
+
+% We estimate this threshold using a nonparametric bootstrap procedure \citep{efron1986bootstrap}. For each local neighborhood, we repeatedly resample the observations with replacement, recompute the empirical cross-Hessian block, and measure its spectral-norm deviation from the original estimate. Let $e_1,\dots,e_B$ denote the deviations from $B$ bootstrap replicates. We define the bootstrap threshold $\tau_{\mathrm{boot}}$ as the $q$-th empirical quantile of these deviations:
+% \begin{equation}
+%     \tau_{\mathrm{boot}}=\mathrm{Quantile}_{q}\bigl(\{e_b\}_{b=1}^B\bigr).
+% \end{equation}
+% We also introduce a relative threshold
+% \begin{equation}
+%     \tau_{\mathrm{rel}} =
+% \rho\,\sigma_1(\widehat{\mathbf{H}}_{A,B}),
+% \end{equation}
+% where $\rho>0$ is a constant and $\sigma_1(\widehat{\mathbf{H}}_{A,B})$ is the largest singular value of $\widehat{\mathbf{H}}_{A,B}$. The final threshold is
+% \[
+% \tau=\max\{\tau_{\mathrm{boot}},\tau_{\mathrm{rel}}\}.
+% \]
+% We then estimate the rank by counting the singular values of $\widehat{\mathbf{H}}_{A,B}$ that exceed $\tau$:
+% \[
+% \widehat{\mathrm{rank}}(\widehat{\mathbf{H}}_{A,B})
+% =
+% \#\{j:\sigma_j(\widehat{\mathbf{H}}_{A,B})>\tau\}.
+% \]
+% \section{Implementation: Denoising Score Matching Model}
+
+\section{Application in Learning the Structure among Latent Variables}
+
+
+% We now use the aforementioned results for causal discovery in nonlinear measurement models. Following the standard setting of one-factor measurement-model~\citep{kummerfeld2016causal}, we consider a pure measurement model in which each observed variable has at most one latent parent, has no observed parents, and has no correlated measurement error with other observed variables. We call an observed variable a pure indicator of $L_k$ if its only latent parent is $L_k$. Moreover, a set $C_k\subseteq X$ is called a pure cluster of $L_k$ if every variable in $C_k$ is a pure indicator of $L_k$; in this case, $L_k$ is called the \textit{key latent} of $C_k$. Under this setting, our application consists of two stages: first, we locate latent variables by clustering observed indicators that share the same one-dimensional key latent, replacing the classical covariance-rank constraint with the HRC rank-one constraint; second, given the estimated pure measurement model, we use pure indicators as surrogates to recover the causal structure among the latent variables up to Markov equivalence.
+
+% 5.5谨慎提measurement model
+
+% 我们用上面的工具学结构，具体来说我们focuse on
+\vspace{-1mm}
+We now use the aforementioned results for causal discovery in nonlinear measurement models \footnote{Please refer to Appendix \ref{def:measurement_model} for the definition of measurement model.}. Following the standard setting of one-factor measurement models~\citep{kummerfeld2016causal}, we consider a pure measurement model in which each observed variable has at most one latent parent, has no observed parents, and has no correlated measurement error with other observed variables. For a better understanding, the definition of pure indicator, pure cluster, and key latent is shown as:
+\begin{definition}[Pure Indicator, Pure Cluster, and Key Latent]
+\label{def:pure}
+An observed variable $X_i$ is called a \textit{pure indicator} of a latent variable $L_k$ if, in the measurement part of the graph, $L_k$ is the only latent parent of $X_i$, $X_i$ has no observed parents, and $X_i$ shares no correlated measurement error with other observed variables. A set $C_k\subseteq X$ is called a \textit{pure cluster} of $L_k$ if all variables in $C_k$ are pure indicators of $L_k$ and are not indicators of any other latent variable. In this case, $L_k$ is called the \textit{key latent} of $C_k$, since it is the common latent source underlying the cluster.
+\vspace{-2mm}
+\end{definition}
+Under this setting, our application consists of two stages: first, we locate latent variables by clustering observed indicators that share the same one-dimensional key latent, replacing the classical covariance-rank constraint with the HRC rank-one constraint; second, given the estimated pure measurement model, we use pure indicators as surrogates to recover the causal structure among the latent variables up to Markov equivalence. Note that our contribution here is not a new latent-location or causal-discovery algorithm, but the use of HRC as a new building block compatible with existing algorithms.
+
+% Under this setting, our goal is not to introduce a new clustering or causal discovery pipeline from scratch, but to show that the proposed Hessian Rank Constraint can serve as a nonlinear rank-based tool that is compatible with existing latent-variable discovery algorithms. Specifically, we demonstrate two applications: first, HRC can replace the classical covariance-rank constraint in one-factor causal clustering to locate latent variables by grouping observed indicators that share the same one-dimensional key latent; second, once a pure measurement model is obtained, HRC can be used with pure indicators as surrogates to test conditional independencies among latent variables and recover their causal structure up to Markov equivalence.
+
+
+\vspace{-1mm}
+\subsection{Locating Latent Variables via HRC Clustering}
+\vspace{-1mm}
+\begin{wrapfigure}{r}{0.6\textwidth}
+\centering
+\vspace{-8pt}
+\scalebox{0.58}{
+\begin{tikzpicture}[
+    >={Stealth[length=4mm,width=2.8mm]},
+    line width=1pt,
+    latent/.style={
+        draw,
+        circle,
+        minimum size=12mm,
+        inner sep=0pt,
+        font=\large\bfseries
+    },
+    obs/.style={
+        draw,
+        circle,
+        minimum size=11mm,
+        inner sep=0pt,
+        fill=gray!20,
+        font=\large\bfseries
+    },
+    groupbox/.style={
+        draw,
+        rounded corners,
+        dashed,
+        inner sep=6pt
+    }
+]
+
+% latent variables
+\node[latent] (L1) at (0,0) {$L_1$};
+\node[latent] (L2) at (4.8,0) {$L_2$};
+\node[latent] (L3) at (9.6,0) {$L_3$};
+
+% latent causal relations
+\draw[->] (L1) -- (L2);
+\draw[->] (L2) -- (L3);
+
+% observed variables for L1
+\node[obs] (X1) at (-1.8,-2.3) {$X_1$};
+\node[obs] (X2) at (-0.6,-2.3) {$X_2$};
+\node[obs] (X3) at ( 0.6,-2.3) {$X_3$};
+\node[obs] (X4) at ( 1.8,-2.3) {$X_4$};
+
+% observed variables for L2
+\node[obs] (X5) at (3.6,-2.3) {$X_5$};
+\node[obs] (X6) at (4.8,-2.3) {$X_6$};
+\node[obs] (X7) at (6.0,-2.3) {$X_7$};
+
+% observed variables for L3
+\node[obs] (X8)  at (8.4,-2.3) {$X_8$};
+\node[obs] (X9)  at (9.6,-2.3) {$X_9$};
+\node[obs] (X10) at (10.8,-2.3) {$X_{10}$};
+
+% measurement edges
+\draw[->] (L1) -- (X1);
+\draw[->] (L1) -- (X2);
+\draw[->] (L1) -- (X3);
+\draw[->] (L1) -- (X4);
+
+\draw[->] (L2) -- (X5);
+\draw[->] (L2) -- (X6);
+\draw[->] (L2) -- (X7);
+
+\draw[->] (L3) -- (X8);
+\draw[->] (L3) -- (X9);
+\draw[->] (L3) -- (X10);
+
+% cluster boxes
+\node[groupbox, fit=(X1)(X2)(X3)(X4)] (C1) {};
+\node[groupbox, fit=(X5)(X6)(X7)] (C2) {};
+\node[groupbox, fit=(X8)(X9)(X10)] (C3) {};
+
+% cluster labels
+\node[font=\Large] at (C1.south) [below=4pt] {$C_1$: pure cluster of $L_1$};
+\node[font=\Large] at (C2.south) [below=4pt] {$C_2$: pure cluster of $L_2$};
+\node[font=\Large] at (C3.south) [below=4pt] {$C_3$: pure cluster of $L_3$};
+
+\end{tikzpicture}
+}
+% \vspace{-5pt}
+\caption{Illustration of HRC-based latent location and latent causal discovery. The observed variables form three pure measurement clusters $C_1,C_2,C_3$, corresponding to the key latents $L_1,L_2,L_3$, respectively. The latent variables may be causally related, e.g., $L_1\to L_2\to L_3$.}
+\label{fig:hrc_location_example}
+\vspace{-5pt}
+\end{wrapfigure}
+The first task is latent-variable location, namely identifying which observed variables are associated with the same key latent. We follow the Find One Factor Clusters (FOFC in short) framework~\citep{kummerfeld2016causal} and adapt it to the nonlinear setting using the HRC constraint. At a high level, the algorithm searches over triples and quartets of observed variables. A candidate triple is retained as pure only when adding another measured variable produces the rank pattern expected from a one-factor measurement structure; otherwise, the triple is rejected as mixed. In our version, this rank pattern is tested by HRC: a quartet is accepted as a nonlinear one-factor quartet if all three pairwise partitions have cross-Hessian rank one. Retained triples are then merged into maximal clusters, each of which is interpreted as the location of one latent variable. Please refer to Appendix~\ref{app:fofc_details} for more details of the FOFC algorithm.
+
+To make this procedure concrete, we further provide an example in Figure~\ref{fig:hrc_location_example}. The observed variables form three pure clusters: $C_1=\{X_1,X_2,X_3,X_4\}$ for $L_1$, $C_2=\{X_5,X_6,X_7\}$ for $L_2$, and $C_3=\{X_8,X_9,X_{10}\}$ for $L_3$, while the latent variables themselves may be causally related, e.g., $L_1\to L_2\to L_3$. For example, the triple $\{X_1,X_2,X_3\}$ is retained because adding $X_4$ forms a rank-one quartet explained by the single key latent $L_1$; similarly, triples inside $C_2$ and $C_3$ are retained and then merged into their corresponding maximal clusters.
+% The first task is to locate latent variables by clustering observed variables that share the same key latent. We illustrate the idea using the example in Figure~\ref{fig:hrc_location_example}. The observed variables form three pure clusters: $C_1=\{X_1,X_2,X_3,X_4\}$ for $L_1$, $C_2=\{X_5,X_6,X_7\}$ for $L_2$, and $C_3=\{X_8,X_9,X_{10}\}$ for $L_3$, while the latent variables themselves may be causally related, e.g., $L_1\to L_2\to L_3$. In the original FOFC algorithm ~\citep{kummerfeld2016causal}, the search is based on pure triples and quartets: a candidate triple is retained only when adding another measured variable yields the rank pattern expected from a one-factor measurement structure; otherwise, the triple is rejected as mixed. Following the same algorithmic logic, our nonlinear version keeps the FOFC search procedure but replaces the original covariance rank constraint with the HRC rank-one constraint. Specifically, a quartet is accepted as a nonlinear one-factor quartet if all three pairwise partitions have cross-Hessian rank one. For example, the triple $\{X_1,X_2,X_3\}$ is retained because adding $X_4$ forms a rank-one quartet explained by the single key latent $L_1$; similarly, triples inside $C_2$ and $C_3$ are retained and then merged into their corresponding maximal clusters.
+
+
+% The above clustering procedure is justified by two theoretical guarantees. The first one follows directly from Theorem~2. For a quartet of observed variables generated by the same one-dimensional key latent, each pairwise split is separated through that latent variable, and Theorem~2 implies that the corresponding cross-Hessian block has rank one. Therefore, if all three pairwise partitions of a quartet satisfy the rank-one HRC condition, the quartet provides observable evidence that these variables share a common key latent. Thus, HRC provides a nonlinear replacement for the covariance-rank criterion used in classical FOFC. 
+
+% The second guarantee is the uniqueness of the key latent. The second guarantee is the uniqueness of the key latent. Based on Definition~\ref{def:pure}, the following lemma ensures that the latent explanation of a recovered pure cluster is unique.
+% 5.5 这儿Algorithmically, we only replace the covariance-rank constraint in FOFC with the HRC rank-one constraint.去掉，后续的措辞改一下
+% Algorithmically, we only replace the covariance-rank constraint in FOFC with the HRC rank-one constraint.
+% Theoretically, this replacement still preserves the identifiability guarantees needed for latent-variable location. Specifically, the above clustering procedure is justified by two theoretical guarantees. The first guarantee follows directly from Theorem~\ref{thm:cross-hessian-constraints}. For a quartet of observed variables generated by the same one-dimensional key latent, each pairwise split is separated through that latent variable, and Theorem~\ref{thm:cross-hessian-constraints} implies that the corresponding cross-Hessian block has rank one. Therefore, if all three pairwise partitions of a quartet satisfy the rank-one HRC condition, the quartet provides observable evidence that these variables share a common key latent. Thus, HRC provides a nonlinear counterpart of the covariance-rank criterion used in classical FOFC. The second guarantee is the uniqueness of the key latent. Based on Definition~\ref{def:pure}, the following lemma ensures that the latent variable of a recovered pure cluster is unique. 
+The above clustering procedure is justified by two theoretical guarantees. First, Theorem~\ref{thm:cross-hessian-constraints} connects the rank-one HRC condition with a one-dimensional separating latent variable. In particular, suppose a group of observed variables is generated by the same one-dimensional key latent. Then, whenever we split these observed variables into two disjoint subsets, their dependence is mediated by this single latent variable. Theorem~\ref{thm:cross-hessian-constraints} therefore implies that the corresponding cross-Hessian block should have rank one. Hence, checking the rank-one HRC condition provides observable evidence that the variables in a candidate cluster share the same key latent. This gives a nonlinear analogue of the rank-based test used in classical FOFC. Second, once such a cluster is recovered, its latent explanation should be unique. Otherwise, the same observed cluster could be assigned to multiple different latent variables, making the recovered measurement model ambiguous. Based on Definition~\ref{def:pure}, the following lemma ensures that the key latent of a recovered pure cluster is unique.
+% Together, these two guarantees make the latent-location results of HRC clustering reliable.
+
+
+% The second one is the uniqueness of the key latent. To state it in our notation, recall that a latent variable $L_k$ is called a key latent for a cluster $C\subseteq X$ if it d-separates the variables in $C$ from the relevant remaining observed variables in the measurement model. The following lemma ensures that such a latent explanation is unique.
+
+% \begin{lemma}[Uniqueness of the Key Latent]
+% Let $C\subseteq X$ be a set of observed variables with $|C|\geq 2$, and suppose that $L_1$ is a key latent for $C$. Under the faithfulness and non-degeneracy conditions of the measurement model, there does not exist another latent variable $L_2\neq L_1$, with $L_2$ not perfectly correlated with $L_1$, such that $L_2$ is also a key latent for the same cluster $C$.
+% \end{lemma}
+
+
+% \begin{definition}[Key Latent]
+% Let $C\subseteq X$ be a set of observed variables. A latent variable $L_k\in L$ is called a key latent for $C$ if $L_k$ is the unique latent bottleneck that explains the dependence among the variables in $C$. More precisely, every variable in $C$ is a pure indicator of $L_k$, and for any observed variable $X_r\in X\setminus C$ that is not an indicator of $L_k$, the variables in $C$ are separated from $X_r$ through $L_k$ in the measurement part of the graph.
+% \end{definition}
+
+% For example, in Figure~\ref{fig:hrc_location_example}, $L_1$ is the key latent for $C_1=\{X_1,X_2,X_3,X_4\}$, $L_2$ is the key latent for $C_2=\{X_5,X_6,X_7\}$, and $L_3$ is the key latent for $C_3=\{X_8,X_9,X_{10}\}$. The purpose of the clustering step is precisely to recover these clusters and assign each of them to its corresponding key latent. Finally, we provide the result of the uniqueness of the key latent as follows.
+% 5.5 这儿改成proposition or theorem
+\begin{proposition}[\textbf{Uniqueness of the Key Latent} \citep{kummerfeld2016causal}]
+Let $C\subseteq X$ be a set of observed variables with $|C|\geq 2$. Suppose that $L_1$ is a key latent for $C$. Under the faithfulness and non-degeneracy conditions of the measurement model, there does not exist another latent variable $L_2\neq L_1$, with $L_2$ not perfectly correlated with $L_1$, such that $L_2$ is also a key latent for the same cluster $C$.
+\vspace{-1mm}
+\end{proposition}
+This proposition ensures that the latent explanation of a recovered pure cluster is unique up to perfect correlation. Therefore, once HRC clustering identifies a pure one-factor cluster, the cluster can be interpreted as the location of a distinct latent variable, rather than as an ambiguous group that could be assigned to multiple unrelated latents.
+
+% This lemma guarantees that once HRC clustering identifies a pure one-factor cluster, the latent variable associated with this cluster is unique up to perfect correlation. Hence, the output clusters can be interpreted as the locations of distinct latent variables, rather than ambiguous groups that could be assigned to multiple unrelated latents. Combining this uniqueness property with the rank-one characterization from Theorem~2, the first stage produces a pure measurement model that can be used as input to the latent causal discovery step.
+
+\subsection{Learning Causal Structure among Latent Variables}
+
+% After the first stage, we obtain a pure measurement model, where each recovered cluster $C_k$ is associated with a key latent variable $L_k$. The second task is to learn the causal structure among these latent variables. Since the latent variables are not directly observed, we use their pure indicators as surrogates to construct a rank-based conditional independence oracle. For example, in Figure~\ref{fig:hrc_location_example}, the recovered clusters $C_1,C_2,C_3$ correspond to $L_1,L_2,L_3$, respectively. To test whether $L_1 \perp\!\!\!\perp L_3 \mid L_2$, we may choose $A=\{X_1,X_5\}$ and $B=\{X_8,X_6\}$, where $X_1$ and $X_8$ are indicators of $L_1$ and $L_3$, and $X_5,X_6$ are two indicators of the conditioning latent $L_2$. The HRC then checks whether $\mathrm{rank}(H_{A,B})=1$, corresponding to the one-dimensional conditioning set $\{L_2\}$.
+
+% In general, let $L_i$ and $L_j$ be two latent variables, and let $Q\subseteq L\setminus\{L_i,L_j\}$ be a conditioning set with $|Q|=q$. We construct two disjoint observed groups $A$ and $B$ such that $A$ contains one pure indicator of $L_i$, $B$ contains one pure indicator of $L_j$, and both $A$ and $B$ contain one pure indicator for each latent variable in $Q$. Under the pure measurement model, $L_i$ and $L_j$ are d-separated by $Q$ if and only if the dependence between $A$ and $B$ is mediated by the $q$ latent variables in $Q$. Therefore, by HRC, the corresponding cross-Hessian block should have rank $q$.
+% After the first stage, we have located the latent variables in the sense that each recovered cluster $C_k$ provides a set of measured variables associated with the same key latent $L_k$. The second task is to learn the causal structure among these latent variables. Following the idea of MIMBuild and its PC-style variants \citep{silva2006learning}, we use the measured indicators as surrogates and test conditional independencies among latent variables through rank constraints. In our nonlinear setting, the classical covariance-rank test is replaced by the HRC rank test.
+After the first stage, each recovered cluster $C_k$ provides measured indicators associated with a key latent $L_k$. The second task is to learn the causal structure among these latent variables. We use pure indicators as observed surrogates for the corresponding latent variables. To test latent conditional independence, we construct two observed groups from these indicators and check whether their cross-Hessian rank equals the dimension of the conditioning latent variables.
+% This idea follows rank-based latent causal discovery \citep{silva2006learning}, but uses cross-Hessian rank rather than covariance rank.
+% 5.5Following the idea of MIMBuild and its PC-style variants \citep{silva2006learning}, 这句话拿掉，然后说我们的basic idea是xxxx
+%  In our nonlinear setting, the classical
+% covariance-rank test is replaced by the HRC rank test.这句话去掉，包括后面
+
+In general, to test whether two latent variables $L_i$ and $L_j$ are conditionally independent given a latent set $Q\subseteq L\setminus\{L_i,L_j\}$ with $|Q|=q$, we construct two disjoint observed groups $A$ and $B$ from their measured indicators. Specifically, $A$ contains one indicator of $L_i$, $B$ contains one indicator of $L_j$, and both $A$ and $B$ contain one indicator for each latent variable in $Q$. Thus, each conditioning latent is represented on both sides of the partition, while the two endpoint latents are represented on different sides. Keeping the original rank-based procedure, we simply replace the covariance-rank condition with the Hessian-rank condition by checking whether the cross-Hessian $H_{A,B}$ has rank $q$.
+
+For example, in Figure~\ref{fig:hrc_location_example}, the recovered clusters $C_1,C_2,C_3$ locate the key latents $L_1,L_2,L_3$, respectively. To test whether $L_1 \perp\!\!\!\perp L_3 \mid L_2$, we choose measured variables from the corresponding clusters and split them into two observed groups. Specifically, we may set $A=\{X_1,X_5\}$ and $B=\{X_8,X_6\}$, where $X_1$ and $X_8$ are indicators of the endpoint latents $L_1$ and $L_3$, while $X_5$ and $X_6$ are two indicators of the conditioning latent $L_2$ placed on different sides of the partition. We then determine whether the rank of $H_{A,B}$ equals one, corresponding to the one-dimensional conditioning set $\{L_2\}$. The validity of this surrogate rank test is formalized as follows.
+
+
+% \begin{theorem}[Latent Conditional Independence via HRC]
+% Assume a correctly identified pure nonlinear one-factor measurement model satisfying the assumptions of Theorem~2. Let $L_i$ and $L_j$ be two distinct latent variables, and let $Q\subseteq L\setminus\{L_i,L_j\}$ be a set of $q$ latent variables. Suppose that each latent variable in $Q$ has at least two pure indicators. Let $A$ and $B$ be disjoint observed groups constructed as above. Then
+% \begin{equation}
+% \small
+%     L_i \perp\!\!\!\perp L_j \mid Q
+% \quad\Longleftrightarrow\quad
+% \mathrm{rank}(H_{A,B})=q .
+% \end{equation}
+% \end{theorem}
+\begin{theorem}[Latent Conditional Independence via HRC]
+\label{thm:latent-ci-hrc}
+Assume a correctly identified pure nonlinear one-factor measurement model satisfying the assumptions of Theorem~\ref{thm:cross-hessian-constraints}. Let $L_i$ and $L_j$ be two distinct latent variables, and let $Q\subseteq L\setminus\{L_i,L_j\}$ with $|Q|=q$. Suppose that each latent variable in $Q$ has at least two pure indicators. Let $A$ and $B$ be two disjoint observed groups such that $A$ contains one pure indicator of $L_i$, $B$ contains one pure indicator of $L_j$, and each latent variable in $Q$ is represented by one pure indicator in $A$ and one pure indicator in $B$. Then
+\begin{equation}
+\small
+    L_i \perp\!\!\!\perp L_j \mid Q
+\quad\Longleftrightarrow\quad
+\mathrm{rank}(H_{A,B})=q .
+\end{equation}
+% \vspace{-3mm}
+\end{theorem}
+% 5.5Let $A$ and $B$ be disjoint observed groups constructed as above.有点模糊，A，B没有提前定义
+Proof can be found in Appendix \ref{app:the5}. This theorem provides a conditional-independence test for latent variables using only observed surrogate groups. Instead of directly testing independence among unobserved variables, we examine the rank of the cross-Hessian block between the corresponding measured indicators. When this rank equals $|Q|$, the dependence between the two observed groups is mediated only by the conditioning latent set $Q$, which corresponds to $L_i \perp\!\!\!\perp L_j\mid Q$. We then incorporate this test into a PC-style constraint-based search over the recovered latent variables, which we call HRC-PC. Its consistency guarantee is stated below.
+
+\begin{theorem}[Correctness of HRC-PC]
+Suppose the data are generated from a nonlinear latent variable model satisfying the assumptions of the HRC rank characterization, and suppose that the latent DAG satisfies the Markov and faithfulness assumptions. Suppose further that the first-stage clustering step recovers the correct pure measurement model, that the required pure indicators are available for the surrogate construction above, and that the empirical cross-Hessian rank test is consistent. Then, in the large-sample limit, HRC-PC returns the correct Markov equivalence class of the causal graph among the recovered latent variables.
+\end{theorem}
+
+% 这儿的faithfullness改成hessian faithfulness
+
+Please see Appendix~\ref{app:the6} for the proof. This theorem provides the consistency guarantee for the second stage. Once the latent variables are correctly located in the first stage, HRC-PC reduces causal discovery among latent variables to standard constraint-based search with a consistent conditional-independence test. Thus, the output is identifiable up to the Markov equivalence class.
+% \begin{algorithm}[htbp]
+% \caption{Cross-Hessian PC-MIMBUILD (CH-PC-MIMBUILD)}
+% \label{alg:ch_pc_mimbuild_main}
+% \textbf{Input:} Pure clusters $\mathbf{C} = \{C_1, \dots, C_k\}$ representing latents $\mathbf{L} = \{L_1, \dots, L_k\}$ ($|C_i| \ge 2$), Rank tolerance $\epsilon$.\\
+% \textbf{Output:} CPDAG $G_{struct}$ representing the structural model over $\mathbf{L}$.
+% \begin{algorithmic}[1]
+% \STATE $G, SepSet \gets \textsc{SkeletonDiscovery}(\mathbf{L}, \mathbf{C}, \epsilon)$
+% \STATE $G_{struct} \gets \textsc{EdgeOrientation}(G, SepSet)$
+% \RETURN $G_{struct}$
+% \end{algorithmic}
+
+% \vspace{0.2cm}
+% \textit{*Note on Procedures:}\\
+% \textit{\textsc{SkeletonDiscovery}: Iteratively tests latent conditional independencies using the Cross-Hessian rank test to find the undirected skeleton and separation sets.}\\
+% \textit{\textsc{EdgeOrientation}: Applies unshielded collider identification and Meek's rules to establish edge directions.}
+% \end{algorithm}
+\begin{table}[t]
+\centering
+\caption{Results under different functional forms.}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccccccc}
+\toprule
+& \multicolumn{2}{c}{HRC} & \multicolumn{2}{c}{Prashant et al. [2025]} & \multicolumn{2}{c}{Kong et al. [2023] } & \multicolumn{2}{c}{Silva et al. [2006]} & \multicolumn{2}{c}{Kummerfeld and Ramsey [2016]} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9} \cmidrule(lr){10-11}
+& F1$\uparrow$ & SHD$\downarrow$ & F1$\uparrow$ & SHD$\downarrow$ & F1$\uparrow$ & SHD$\downarrow$ & F1$\uparrow$ & SHD$\downarrow$ & F1$\uparrow$ & SHD$\downarrow$ \\
+\midrule
+Mixed
+& \textbf{0.985} {\scriptsize$\pm$ 0.052} & \textbf{0.093} {\scriptsize$\pm$ 0.314}
+& 0.437 {\scriptsize$\pm$ 0.326} & 2.290 {\scriptsize$\pm$ 0.907}
+& 0.274 {\scriptsize$\pm$ 0.269} & 2.953 {\scriptsize$\pm$ 1.011}
+& 0.224 {\scriptsize$\pm$ 0.284} & 3.363 {\scriptsize$\pm$ 1.276}
+& 0.120 {\scriptsize$\pm$ 0.244} & 3.060 {\scriptsize$\pm$ 0.852} \\
+Sin
+& \textbf{0.966} {\scriptsize$\pm$ 0.088} & \textbf{0.193} {\scriptsize$\pm$ 0.507}
+& 0.410 {\scriptsize$\pm$ 0.318} & 2.387 {\scriptsize$\pm$ 0.856}
+& 0.304 {\scriptsize$\pm$ 0.248} & 2.827 {\scriptsize$\pm$ 0.941}
+& 0.102 {\scriptsize$\pm$ 0.196} & 3.593 {\scriptsize$\pm$ 1.012}
+& 0.068 {\scriptsize$\pm$ 0.196} & 3.150 {\scriptsize$\pm$ 0.810} \\
+Sinh
+& \textbf{0.996} {\scriptsize$\pm$ 0.026} & \textbf{0.023} {\scriptsize$\pm$ 0.151}
+& 0.448 {\scriptsize$\pm$ 0.314} & 2.293 {\scriptsize$\pm$ 0.866}
+& 0.237 {\scriptsize$\pm$ 0.263} & 3.163 {\scriptsize$\pm$ 0.980}
+& 0.112 {\scriptsize$\pm$ 0.217} & 3.626 {\scriptsize$\pm$ 1.028}
+& 0.110 {\scriptsize$\pm$ 0.235} & 3.107 {\scriptsize$\pm$ 0.934} \\
+Softplus
+& \textbf{0.974} {\scriptsize$\pm$ 0.083} & \textbf{0.167} {\scriptsize$\pm$ 0.469}
+& 0.466 {\scriptsize$\pm$ 0.321} & 2.217 {\scriptsize$\pm$ 0.905}
+& 0.194 {\scriptsize$\pm$ 0.265} & 3.293 {\scriptsize$\pm$ 0.954}
+& 0.422 {\scriptsize$\pm$ 0.337} & 2.826 {\scriptsize$\pm$ 1.511}
+& 0.101 {\scriptsize$\pm$ 0.231} & 3.153 {\scriptsize$\pm$ 0.883} \\
+Tanh
+& \textbf{0.950} {\scriptsize$\pm$ 0.105} & \textbf{0.303} {\scriptsize$\pm$ 0.632}
+& 0.449 {\scriptsize$\pm$ 0.324} & 2.267 {\scriptsize$\pm$ 0.912}
+& 0.307 {\scriptsize$\pm$ 0.252} & 2.803 {\scriptsize$\pm$ 0.956}
+& 0.206 {\scriptsize$\pm$ 0.308} & 3.526 {\scriptsize$\pm$ 1.488}
+& 0.107 {\scriptsize$\pm$ 0.234} & 3.063 {\scriptsize$\pm$ 0.899} \\
+\midrule
+Average
+& \textbf{0.974} {\scriptsize$\pm$ 0.071} & \textbf{0.156} {\scriptsize$\pm$ 0.414}
+& 0.442 {\scriptsize$\pm$ 0.320} & 2.291 {\scriptsize$\pm$ 0.889}
+& 0.263 {\scriptsize$\pm$ 0.259} & 3.008 {\scriptsize$\pm$ 0.968}
+& 0.213 {\scriptsize$\pm$ 0.297} & 3.387 {\scriptsize$\pm$ 1.313}
+& 0.101 {\scriptsize$\pm$ 0.228} & 3.107 {\scriptsize$\pm$ 0.876} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+
+\begin{table}[t]
+\centering
+\vspace{-2mm}
+\caption{Results under different latent dimensions.}
+\renewcommand{\arraystretch}{1.15}
+\setlength{\tabcolsep}{5pt}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{c|cccccccccc}
+\toprule
+& \multicolumn{2}{c}{HRC} & \multicolumn{2}{c}{Prashant et al. [2025]} & \multicolumn{2}{c}{Kong et al. [2023]} & \multicolumn{2}{c}{Silva et al. [2006]} & \multicolumn{2}{c}{Kummerfeld and Ramsey [2016]} \\
+\cmidrule(lr){2-3} \cmidrule(lr){4-5} \cmidrule(lr){6-7} \cmidrule(lr){8-9} \cmidrule(lr){10-11}
+\makecell[c]{Dimension}
+& F1$\uparrow$ & SHD$\downarrow$
+& F1$\uparrow$ & SHD$\downarrow$
+& F1$\uparrow$ & SHD$\downarrow$
+& F1$\uparrow$ & SHD$\downarrow$
+& F1$\uparrow$ & SHD$\downarrow$ \\
+\midrule
+% 3
+% & \textbf{0.950} {\scriptsize$\pm$ 0.105} & \textbf{0.303} {\scriptsize$\pm$ 0.632}
+% & 0.449 {\scriptsize$\pm$ 0.324} & 2.267 {\scriptsize$\pm$ 0.912}
+% & 0.307 {\scriptsize$\pm$ 0.252} & 2.803 {\scriptsize$\pm$ 0.956}
+% & 0.216 {\scriptsize$\pm$ 0.263} & 3.163 {\scriptsize$\pm$ 0.990}
+% & 0.107 {\scriptsize$\pm$ 0.234} & 3.063 {\scriptsize$\pm$ 0.899} \\
+4
+& \textbf{0.962} {\scriptsize$\pm$ 0.099} & \textbf{0.203} {\scriptsize$\pm$ 0.493}
+& 0.487 {\scriptsize$\pm$ 0.259} & 2.844 {\scriptsize$\pm$ 1.505}
+& 0.502 {\scriptsize$\pm$ 0.238} & 2.404 {\scriptsize$\pm$ 1.053}
+& 0.214 {\scriptsize$\pm$ 0.297} & 3.387 {\scriptsize$\pm$ 1.313}
+& 0.254 {\scriptsize$\pm$ 0.362} & 3.500 {\scriptsize$\pm$ 1.743} \\
+6
+& \textbf{0.952} {\scriptsize$\pm$ 0.085} & \textbf{0.469} {\scriptsize$\pm$ 0.790}
+& 0.417 {\scriptsize$\pm$ 0.176} & 5.333 {\scriptsize$\pm$ 1.155}
+& 0.513 {\scriptsize$\pm$ 0.159} & 4.716 {\scriptsize$\pm$ 0.958}
+& 0.216 {\scriptsize$\pm$ 0.220} & 5.546 {\scriptsize$\pm$ 1.648}
+& 0.210 {\scriptsize$\pm$ 0.091} & 5.328 {\scriptsize$\pm$ 0.165} \\
+8
+& \textbf{0.937} {\scriptsize$\pm$ 0.100} & \textbf{0.972} {\scriptsize$\pm$ 1.021}
+& 0.264 {\scriptsize$\pm$ 0.161} & 8.688 {\scriptsize$\pm$ 1.899}
+& 0.184 {\scriptsize$\pm$ 0.130} & 8.732 {\scriptsize$\pm$ 1.244}
+& 0.204 {\scriptsize$\pm$ 0.186} & 8.807 {\scriptsize$\pm$ 2.853}
+& 0.191 {\scriptsize$\pm$ 0.061} & 8.452 {\scriptsize$\pm$ 0.337} \\
+10
+& \textbf{0.923} {\scriptsize$\pm$ 0.110} & \textbf{1.214} {\scriptsize$\pm$ 1.542}
+& 0.154 {\scriptsize$\pm$ 0.105} & 12.538 {\scriptsize$\pm$ 1.866}
+& 0.073 {\scriptsize$\pm$ 0.098} & 11.084 {\scriptsize$\pm$ 1.307}
+& 0.163 {\scriptsize$\pm$ 0.138} & 11.276 {\scriptsize$\pm$ 3.176}
+& 0.127 {\scriptsize$\pm$ 0.048} & 11.036 {\scriptsize$\pm$ 0.433} \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+
+
+\section{Experiments}
+\vspace{-1mm}
+\subsection{Synthetic Experiment}
+\vspace{-1mm}
+\textbf{Setup.} We evaluate HRC on synthetic nonlinear latent variable models with pure measurement variables. Each observed variable is generated from its latent parent through a nonlinear function. We consider five different nonlinear functions: $\sin$, $\sinh$, $\tanh$, softplus, and a mixed setting where each observed variable independently samples one function from $\{\sin,\sinh,\tanh,\text{softplus}\}$. We vary the latent dimensionality over $\{4,6,8,10\}$. For each dimension, we generate 10 random latent graph structures and run 10 random seeds for each structure. We consider sample sizes from 200 to 9{,}000. We consider two tasks. For latent variable location, we use F1 for evaluation. For latent causal discovery, we evaluate recovery of the latent Markov equivalence class using F1 and structural Hamming distance (SHD). We report the mean and standard deviation over all graph structures and random-seed combinations. Please refer to Appendix \ref{app:synthetic_data} for details of the synthetic dataset.
+
+
+
+\textbf{Baselines.} We consider different baselines for the aforementioned two tasks. For the latent-variable location task, all methods use the FOFC framework; our method replaces the original covariance-rank constraint with the proposed Hessian Rank Constraint, while the baseline keeps the classical covariance-rank test. For latent causal discovery, we compare with \cite{prashant2025differentiable,kong2023identification,kummerfeld2016causal} and \cite{silva2006learning}. These methods represent recent nonlinear latent causal discovery approaches as well as classical covariance-rank-based methods for linear latent variable models and one-factor measurement models.
+
+\begin{wrapfigure}{r}{0.35\linewidth}
+\vspace{-5mm}
+    \centering
+    \includegraphics[width=\linewidth]{figs/clustering.pdf}
+    \caption{Clustering results between Hessian Rank constraint and covariance rank constraint.}
+    \label{fig:clustering}
+    \vspace{-2mm}
+\end{wrapfigure}
+\textbf{Results and Discussion.}
+Figure 3 reports the clustering results for latent-variable location. Since both methods use the same FOFC framework, the comparison mainly reflects the effect of the rank constraint. HRC achieves higher clustering F1 than the covariance-rank baseline, suggesting that the Hessian-rank constraint provides a more suitable criterion for identifying pure measurement clusters under nonlinear measurement functions.
+
+Tables 1 and 2 report the results for causal structure learning among latent variables. HRC consistently outperforms all baselines across different nonlinear mechanisms and latent dimensions. In Table 1, HRC achieves the best results under every nonlinear measurement function, with an average F1 of 0.974 and an average SHD of 0.156, while the strongest baseline only reaches 0.442 F1 on average and has much larger SHD. This advantage remains stable across different nonlinearities, including the challenging tanh setting, indicating that HRC can capture latent structural information beyond linear covariance dependence. Figure 4 further evaluates the effect of sample size. As the number of samples increases, HRC maintains high precision, recall, and F1, while its SHD steadily decreases. In contrast, the baselines remain substantially worse across the whole sample-size range, showing that HRC benefits more effectively from additional observations in nonlinear latent causal discovery. Please refer to Appendix \ref{app:more_exp} for more experiment results regarding varying noise levels and sampling regions of latent variables.
+% Tables 1 and 2 show that HRC consistently outperforms all baselines across both nonlinear measurement functions and latent dimensions. In Table 1, HRC achieves the best results under every nonlinear mechanism, with an average F1 of 0.974 and an average SHD of 0.156, while the best-performing baseline on average reaches only 0.442 F1 with substantially larger SHD. This advantage remains stable across all tested nonlinearities, including the tanh setting, where HRC still achieves 0.950 F1 and 0.303 SHD. These results suggest that HRC captures a structural signal that is robust to heterogeneous nonlinear measurement functions.
+
+% Table 2 further shows that HRC scales favorably with latent dimensionality. From 3 to 10 latent variables, HRC maintains high F1 scores and consistently achieves the lowest SHD among all methods. Although SHD increases as the latent graph becomes larger and more complex, the degradation of HRC is much milder than that of the baselines, whose F1 scores drop in higher-dimensional settings.
+
+% Figure 2 shows that HRC also improves with sample size. As the number of samples increases from 1,000 to 9,000, HRC maintains high precision, recall, and F1, while its SHD steadily decreases. In contrast, the baselines remain substantially worse throughout the entire sample-size range. 
+% This is consistent with the intuition behind HRC: with more data, the empirical cross-Hessian estimates become more stable, leading to more reliable rank estimation and more accurate recovery of the latent Markov equivalence class.
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\textwidth]{figs/l4m3_1x4_no_errorbar_with_low_n.pdf}
+    \caption{ Causal discovery performance under different sample sizes. HRC consistently outperforms the baselines as the sample size increases.}
+    \label{fig:placeholder}
+\end{figure}
+
+
+
+\subsection{Real-world Experiments}
+
+% | 隐变量 | 中文组名 | 变量 | 中文含义 | 来源/说明 |
+% | --- | --- | --- | --- | --- |
+% | Rate | 利率组 | FEDFUNDS | 联邦基金有效利率 | FEDFUNDS |
+% | Rate | 利率组 | TB3MS | 3个月期美国国库券二级市场利率 | TB3MS |
+% | Rate | 利率组 | GS10 | 10年期美国国债收益率 | GS10 |
+% | Rate | 利率组 | GS5 | 5年期美国国债收益率 | GS5 |
+% | Rate | 利率组 | GS10TB3Mx | 10年期国债收益率与3个月国库券利率利差 | 派生：GS10 - TB3MS |
+% | Credit | 信用组 | BAA | Moody's Baa级企业债收益率 | BAA |
+% | Credit | 信用组 | BAA10YM | Baa级企业债收益率与10年期国债收益率利差 | 派生：BAA - GS10 |
+% | Credit | 信用组 | COMPAPFF | 商业票据利率与联邦基金利率利差 | 代理：COMPAPFFx |
+% | FX | 汇率组 | TWEXMMTH | 贸易加权美元指数 | 代理：TWEXAFEGSMTHx |
+% | FX | 汇率组 | EXUSEU_proxy_EXUSUKx | 美元兑欧元汇率；本数据中用美元兑英镑汇率代理 | 代理：EXUSUKx |
+% | FX | 汇率组 | EXJPUSx | 日元兑美元汇率 | EXJPUSx |
+% | StockVol | 股票/波动率组 | S&P 500 | 标准普尔500股价指数 | S&P 500 |
+% | StockVol | 股票/波动率组 | NASDAQCOM_proxy_SPPE | 纳斯达克综合指数；本数据中用标普500市盈率代理 | 代理：S&P PE ratio |
+% | StockVol | 股票/波动率组 | VXOCLSX_proxy_VIXCLSx | VXO波动率指数；本数据中用VIX收盘指数代理 | 代理：VIXCLSx |
+
+
+
+% We further validate HRC on the FRED-MD monthly macroeconomic database from the Federal Reserve Bank of St. Louis.\footnote{\url{https://www.stlouisfed.org/research/economists/mccracken/fred-databases}} Following the economic grouping of the selected variables, we construct four latent factors: an interest-rate factor measured by FEDFUNDS, TB3MS, GS10, GS5, and GS10TB3Mx; a credit factor measured by BAA, BAA10YM, and COMPAPFF; an exchange-rate factor measured by TWEXMMTH, EXUSEU, and EXJPUSx; and an equity/volatility factor measured by S\&P 500, NASDAQCOM, and VXOCLSX. When an exact series is unavailable in the FRED-MD vintage, we use the closest available proxy or construct the spread variable directly from the available series.
+
+% \begin{wrapfigure}{r}{0.65\textwidth}
+%     \centering
+%     % \vspace{-0.8em}
+%     \includegraphics[width=0.650\textwidth]{figs/real-world.pdf}
+%     \caption{Recovered latent structure on the FRED-MD macroeconomic dataset.}
+%     \label{fig:real_world}
+%     % \vspace{-1.0em}
+% \end{wrapfigure}
+% Figure~\ref{fig:real_world} shows that HRC recovers an economically interpretable latent structure. The first latent factor captures the interest-rate environment, combining short-term policy rates, Treasury yields, and the term spread. The second factor represents credit-market conditions through corporate bond yields and credit spreads. The third factor summarizes exchange-rate movements, while the fourth factor captures equity-market and volatility conditions. The learned latent graph connects the interest-rate factor to both the credit and exchange-rate factors, consistent with the role of monetary and yield-curve conditions in shaping credit risk and currency movements. The credit and exchange-rate factors are then connected to the equity/volatility factor, suggesting that stock-market conditions are jointly associated with credit-market stress and foreign-exchange movements. In the CPDAG representation, some upstream edges are left unoriented because they are Markov-equivalent from observational data alone, while the arrows into the equity/volatility factor indicate a more stable collider-type pattern recovered by the method.
+We further evaluate HRC on a real-world macroeconomic dataset, namely the FRED-MD macroeconomic database from the Federal Reserve Bank of St. Louis.\footnote{\url{https://www.stlouisfed.org/research/economists/mccracken/fred-databases}} We select 11 macroeconomic variables and group them into four latent factors according to economic domain knowledge. Specifically, FEDFUNDS, TB3MS, GS10, GS5, and GS10TB3Mx are used as indicators of an interest-rate factor; BAA, BAA10YM, and COMPAPFF are used as indicators of a credit factor; TWEXMMTH, EXUSEU, and EXJPUSx are used as indicators of an exchange-rate factor; and S\&P 500, NASDAQCOM, and VXOCLSX are used as indicators of an equity/volatility factor. Please refer to Appendix \ref{app:real_data} for more detailed information on this dataset.
+
+\begin{wrapfigure}{r}{0.65\textwidth}
+    \centering
+    \includegraphics[width=0.650\textwidth]{figs/real-world.pdf}
+    \caption{Recovered latent structure on the FRED-MD macroeconomic dataset.}
+    \label{fig:real_world}
+\end{wrapfigure}
+
+Figure~\ref{fig:real_world} shows that HRC recovers an economically interpretable latent structure. The recovered factors correspond well to the predefined economic groups, including interest rates, credit conditions, exchange rates, and equity/volatility. Moreover, the learned latent graph connects the interest-rate factor with the credit and exchange-rate factors, which is consistent with the role of monetary and yield-curve conditions in shaping credit-market and currency movements. The credit and exchange-rate factors are further connected to the equity/volatility factor, suggesting that stock-market fluctuations are jointly associated with credit stress and foreign-exchange movements. Overall, these results indicate that HRC can recover meaningful latent structures from real-world nonlinear macroeconomic data.
+
+\vspace{-1mm}
+\section{Conclusion}
+\vspace{-1mm}
+We proposed the Hessian Rank Constraint (HRC), a rank-based criterion for nonlinear latent causal discovery. HRC uses the cross-Hessian rank of the observed log-density to characterize latent separation, extending classical covariance-rank ideas beyond linear measurement models. Based on this criterion, we incorporated HRC into both latent-variable location and latent causal discovery: it can be used in the FOFC framework to recover pure measurement clusters, and further used in a PC-style procedure to learn causal relations among latent variables up to Markov equivalence. Experiments on synthetic data show that HRC consistently outperforms covariance-based methods and recent nonlinear baselines under different nonlinear functions, latent dimensions, and sample sizes. Results on the FRED-MD dataset further suggest that HRC can recover interpretable latent structures from real-world macroeconomic data.
+\clearpage
+
+\bibliographystyle{plainnat}
+\bibliography{main}
+\medskip
+\newpage
+\input{checklist.tex}
+
+{
+\small
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\input{appendix}
+
+% \section{Technical appendices and supplementary material}
+% Technical appendices with additional results, figures, graphs, and proofs may be submitted with the paper submission before the full submission deadline (see above). You can upload a ZIP file for videos or code, but do not upload a separate PDF file for the appendix. There is no page limit for the technical appendices. 
+
+% Note: Think of the appendix as ``optional reading'' for reviewers. The paper must be able to stand alone without the appendix; for example, adding critical experiments that support the main claims to an appendix is inappropriate. 
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+
+\end{document}
